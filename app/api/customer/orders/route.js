@@ -61,6 +61,7 @@ export async function GET(request) {
         pincode: order.pincode,
         items,
         subtotal: order.subtotal / 100,
+        gstAmount: (order.gstAmount || 0) / 100,
         shipping: order.shipping / 100,
         total: order.total / 100,
         paidAt: order.paidAt,

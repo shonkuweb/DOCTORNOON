@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { whatsappUrl } from "../../../lib/business.mjs";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { FiChevronDown, FiChevronLeft, FiChevronRight, FiHeart, FiImage, FiMapPin, FiMessageCircle, FiMinus, FiPackage, FiPlus, FiRefreshCw, FiTruck } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { FiCamera, FiCheckCircle, FiChevronDown, FiChevronLeft, FiChevronRight, FiHeart, FiImage, FiMapPin, FiMessageCircle, FiMinus, FiPackage, FiPlus, FiRefreshCw, FiTag, FiTruck, FiX } from "react-icons/fi";
 import { FaFacebookF, FaFire, FaStar, FaRegStar, FaTwitter } from "react-icons/fa";
 import { useCategories } from "../../hooks/useCategories";
 import { useCart } from "../../context/CartContext";
@@ -32,11 +32,16 @@ export default function ProductPage() {
   const [purchaseError, setPurchaseError] = useState('');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [activeReviewPhoto, setActiveReviewPhoto] = useState(0);
+  const reviewDialogRef = useRef(null);
   const { addItem, products, productsLoading, productsError, showCartAfterAdd } = useCart();
   const { customer } = useCustomer();
   const product = products.find(item => item.slug === slug);
 
   useEffect(() => {
+    setReviewOpen(false);
+    setActiveReviewPhoto(0);
     setQty(1); setVariantQtys({}); setPurchaseError('');
     setActiveImageIndex(0);
     setShareUrl(window.location.href);
@@ -57,6 +62,22 @@ export default function ProductPage() {
     }
   }, [slug, customer, product]);
 
+  useEffect(() => {
+    const dialog = reviewDialogRef.current;
+    if (!dialog) return;
+    if (reviewOpen) {
+      const prevOverflow = document.body.style.overflow;
+      if (!dialog.open) dialog.showModal();
+      document.body.style.overflow = 'hidden';
+      return () => {
+        if (dialog.open) dialog.close();
+        document.body.style.overflow = prevOverflow;
+      };
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [reviewOpen]);
+
   if (productsLoading) return <main className={styles.message} role="status">Loading product…</main>;
   if (productsError) return <main className={styles.message} role="alert">Unable to load this product. Please refresh to try again.</main>;
   if (!product) return <main className={styles.message}><h1>Product not found</h1><Link href="/">Back to store</Link></main>;
@@ -73,6 +94,10 @@ export default function ProductPage() {
   const rating = product.demoMetrics ? 4.4 : Number(product.rating);
   const reviewCount = product.demoMetrics ? 110 : product.reviews;
   const images = [product.image, product.image2].filter(Boolean);
+  const reviewPhotos = Array.isArray(product.reviewImages) && product.reviewImages.length > 0
+    ? product.reviewImages
+    : (product.reviewImage ? [product.reviewImage] : []);
+  const hasRealReview = reviewPhotos.length > 0 || Boolean(product.reviewText && product.reviewText.trim());
 
   const handleTouchStart = e => {
     setTouchStartX(e.touches[0].clientX);
@@ -217,7 +242,18 @@ export default function ProductPage() {
           </div>
         )}
         <section className={styles.details} aria-labelledby="product-title">
-          <div className={styles.titleRow}><h1 id="product-title">{product.title}</h1><button type="button" className={`${styles.favorite} ${favorite ? styles.saved : ''}`} aria-label={favorite ? 'Remove from wishlist' : 'Save to wishlist'} aria-pressed={favorite} onClick={toggleFavorite}><FiHeart /></button></div>
+          <div className={styles.titleRow}>
+            <div className={styles.titleBrandGroup}>
+              <h1 id="product-title">{product.title}</h1>
+              {product.brand && (
+                <span className={styles.brandBadge}>
+                  <FiTag aria-hidden="true" />
+                  {product.brand}
+                </span>
+              )}
+            </div>
+            <button type="button" className={`${styles.favorite} ${favorite ? styles.saved : ''}`} aria-label={favorite ? 'Remove from wishlist' : 'Save to wishlist'} aria-pressed={favorite} onClick={toggleFavorite}><FiHeart /></button>
+          </div>
           {product.soldLast24Hours > 0 && <p className={styles.sold}><FaFire aria-hidden="true" />{product.soldLast24Hours} sold in the last 24 hours</p>}
           <div className={styles.share}><span>Share this:</span><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><FaFacebookF /></a><a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(product.title)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter"><FaTwitter /></a></div>
           <div className={styles.rating}>
@@ -226,6 +262,9 @@ export default function ProductPage() {
           <div className={styles.price}>
             <strong>Rs. {money(effectivePrice)}</strong>
             {discount > 0 && <><del>Rs. {money(effectiveOldPrice)}</del><span>{discount}% OFF</span></>}
+            {Number(product.gstPercent) > 0 && (
+              <span className={styles.gstBadge}>+ {product.gstPercent}% GST</span>
+            )}
             {priceInfo.isStatePrice && (
               <span style={{ fontSize: '0.8rem', background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
                 Rate for {priceInfo.matchedState}
@@ -251,6 +290,17 @@ export default function ProductPage() {
           {variants.length ? <div className={styles.variants}><h2>Select options</h2>{variants.map(([variant, price]) => <div key={variant}><span>{variant}<small>Rs. {money(price)}</small></span><div className={styles.quantity}><button type="button" aria-label={`Decrease ${variant} quantity`} onClick={() => setVariantQtys(current => ({ ...current, [variant]: Math.max(0, (current[variant] || 0) - 1) }))}><FiMinus /></button><strong>{variantQtys[variant] || 0}</strong><button type="button" aria-label={`Increase ${variant} quantity`} onClick={() => setVariantQtys(current => ({ ...current, [variant]: (current[variant] || 0) + 1 }))}><FiPlus /></button></div></div>)}</div> : <div className={styles.quantityRow}><strong>Qty:</strong><div className={styles.quantity}><button type="button" aria-label="Decrease quantity" disabled={qty <= 1} onClick={() => setQty(current => Math.max(1, current - 1))}><FiMinus /></button><output aria-live="polite">{qty}</output><button type="button" aria-label="Increase quantity" onClick={() => setQty(current => current + 1)}><FiPlus /></button></div></div>}
           {purchaseError && <p role="alert" className={styles.error}>{purchaseError}</p>}
           <div className={styles.buttons}><button type="button" disabled={!product.inStock} onClick={() => { if (addSelection()) showCartAfterAdd(); }}>{product.inStock ? 'Add to Cart' : 'Sold Out'}</button><button type="button" disabled={!product.inStock} onClick={() => { if (addSelection()) router.push('/checkout'); }}>Buy It Now</button></div>
+          <div className={styles.reviewTriggerWrap}>
+            <button
+              type="button"
+              className={styles.productReviewBtn}
+              onClick={() => { setActiveReviewPhoto(0); setReviewOpen(true); }}
+            >
+              <FiCamera aria-hidden="true" />
+              <span>Product Review</span>
+              {hasRealReview && <span className={styles.reviewVerifiedPill}>Real Photo</span>}
+            </button>
+          </div>
           <PaymentMethods />
           {highlights.length > 0 && <div className={styles.highlights}>{highlights.map(([text, Icon], index) => <div key={index}><Icon aria-hidden="true" /><span>{text}</span></div>)}</div>}
           <div className={styles.accordions}>
@@ -259,6 +309,70 @@ export default function ProductPage() {
         </section>
       </div>
       {related.length > 0 && <section className={styles.related}><h2>You May Also Like</h2><div>{related.map(item => <ProductCard key={item.id} product={item} />)}</div></section>}
+      <dialog
+        ref={reviewDialogRef}
+        className={styles.reviewModal}
+        aria-labelledby="product-review-modal-title"
+        onCancel={(e) => { e.preventDefault(); setReviewOpen(false); }}
+        onClick={(e) => { if (e.target === e.currentTarget) setReviewOpen(false); }}
+      >
+        <div className={styles.reviewModalHeader}>
+          <div>
+            <span className={styles.reviewModalEyebrow}>
+              <FiCheckCircle aria-hidden="true" /> VERIFIED REAL PRODUCT CHECK
+            </span>
+            <h2 id="product-review-modal-title">{product.title} — Product Review</h2>
+          </div>
+          <button
+            type="button"
+            className={styles.reviewModalClose}
+            aria-label="Close product review"
+            onClick={() => setReviewOpen(false)}
+          >
+            <FiX aria-hidden="true" />
+          </button>
+        </div>
+        <div className={styles.reviewModalBody}>
+          {reviewPhotos.length > 0 ? (
+            <div className={styles.reviewPhotoViewer}>
+              <div className={styles.reviewMainPhoto}>
+                <img
+                  src={reviewPhotos[Math.min(activeReviewPhoto, reviewPhotos.length - 1)]}
+                  alt={`Real ${product.title} photo ${activeReviewPhoto + 1}`}
+                />
+              </div>
+              {reviewPhotos.length > 1 && (
+                <div className={styles.reviewThumbs}>
+                  {reviewPhotos.map((src, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={`${styles.reviewThumbBtn} ${idx === activeReviewPhoto ? styles.reviewThumbBtnActive : ''}`}
+                      onClick={() => setActiveReviewPhoto(idx)}
+                      aria-label={`View real photo ${idx + 1}`}
+                    >
+                      <img src={src} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className={styles.reviewEmptyPhoto}>
+              <FiImage aria-hidden="true" />
+              <p>No real review photo uploaded for this product yet.</p>
+            </div>
+          )}
+          {product.reviewText ? (
+            <div className={styles.reviewTextCard}>
+              <h3>Nursery / Customer Verification Note</h3>
+              <p>{product.reviewText}</p>
+            </div>
+          ) : (
+            <p className={styles.reviewNoText}>You can request live batch photos on WhatsApp before dispatch.</p>
+          )}
+        </div>
+      </dialog>
     </main>
   );
 }

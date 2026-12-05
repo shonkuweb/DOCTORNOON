@@ -3,10 +3,31 @@ import { randomUUID } from 'node:crypto';
 import { prisma } from '../../../lib/prisma';
 import { isAdminRequest } from '../../../lib/admin-session.mjs';
 import { uploadDataUrlToR2 } from '../../../lib/r2.mjs';
+import { MAX_SEARCH_KEYWORDS, parseSearchKeywords } from '../../../lib/product-search.mjs';
+import { normalizeGstPercent } from '../../../lib/product-pricing.mjs';
 
 export const dynamic = 'force-dynamic';
 const authorized = isAdminRequest;
 const money = value => typeof value === 'string' && /^\d+(\.\d{1,2})?$/.test(value) && Number.isFinite(Number(value)) && Number(value) <= 10000000;
+const isValidImageValue = val => {
+  if (typeof val !== 'string' || val.length > 1400000) return false;
+  if (!val) return true;
+  return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(val)
+    || /^https?:\/\/[^\s]+$/.test(val)
+    || /^\/(uploads|images)\/[^\s]+$/.test(val);
+};
+
+async function persistImageValue(val, baseSlug, suffix = '') {
+  if (!val) return null;
+  if (val.startsWith('data:image/')) {
+    try {
+      return await uploadDataUrlToR2(val, 'SabujKuthi/products', suffix ? `${baseSlug}-${suffix}` : baseSlug);
+    } catch (err) {
+      console.warn(`R2 upload failed (${suffix || 'primary'}), preserving provided image:`, err);
+    }
+  }
+  return val;
+}
 
 function publicProduct(product) {
   let adeniumOptions = null;
@@ -19,7 +40,24 @@ function publicProduct(product) {
   if (!categoryIds.length && product.categoryId) {
     categoryIds = [product.categoryId];
   }
-  return { ...product, adeniumOptions, statePricing, categoryIds };
+  const searchKeywords = parseSearchKeywords(product.searchKeywords);
+  let reviewImages = [];
+  try { reviewImages = product.reviewImages ? JSON.parse(product.reviewImages) : []; } catch {}
+  if (!Array.isArray(reviewImages)) reviewImages = [];
+  reviewImages = reviewImages.filter(img => typeof img === 'string' && img.trim());
+  if (!reviewImages.length && product.reviewImage) {
+    reviewImages = [product.reviewImage];
+  }
+  return {
+    ...product,
+    adeniumOptions,
+    statePricing,
+    categoryIds,
+    searchKeywords,
+    reviewImages,
+    reviewImage: reviewImages[0] || product.reviewImage || null,
+    gstPercent: normalizeGstPercent(product.gstPercent),
+  };
 }
 
 export async function GET(request) {
@@ -53,9 +91,26 @@ async function save(request, update) {
   if (data.inStock != null && typeof data.inStock !== 'boolean') return NextResponse.json({ error: 'Invalid stock status.' }, { status: 400 });
   if (data.isPublished != null && typeof data.isPublished !== 'boolean') return NextResponse.json({ error: 'Invalid publication status.' }, { status: 400 });
   if (data.description != null && (typeof data.description !== 'string' || data.description.length > 10000)) return NextResponse.json({ error: 'Description must be under 10,000 characters.' }, { status: 400 });
-  if (data.image != null && (typeof data.image !== 'string' || data.image.length > 1400000 || (data.image && !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data.image) && !/^https?:\/\/[^\s]+$/.test(data.image)))) return NextResponse.json({ error: 'Choose a valid JPG, PNG or WebP image.' }, { status: 400 });
-  if (data.image2 != null && (typeof data.image2 !== 'string' || data.image2.length > 1400000 || (data.image2 && !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data.image2) && !/^https?:\/\/[^\s]+$/.test(data.image2)))) return NextResponse.json({ error: 'Choose a valid JPG, PNG or WebP secondary image.' }, { status: 400 });
-  const detailFields = ['plantCare', 'deliveryReturns', 'deliveryNote', 'deliveryPincodes', 'replacementInfo', 'deliveryInfo', 'supportInfo', 'packagingInfo'];
+  if (data.brand != null && (typeof data.brand !== 'string' || data.brand.trim().length > 80)) return NextResponse.json({ error: 'Brand name must be under 80 characters.' }, { status: 400 });
+  if (data.gstPercent != null && data.gstPercent !== '') {
+    const gstNum = Number(data.gstPercent);
+    if (!Number.isFinite(gstNum) || gstNum < 0 || gstNum > 100) {
+      return NextResponse.json({ error: 'Enter a valid GST percentage between 0 and 100.' }, { status: 400 });
+    }
+  }
+  if (Array.isArray(data.searchKeywords) && data.searchKeywords.length > MAX_SEARCH_KEYWORDS) {
+    return NextResponse.json({ error: `Enter up to ${MAX_SEARCH_KEYWORDS} search keywords maximum.` }, { status: 400 });
+  }
+  if (data.image != null && !isValidImageValue(data.image)) return NextResponse.json({ error: 'Choose a valid JPG, PNG or WebP image.' }, { status: 400 });
+  if (data.image2 != null && !isValidImageValue(data.image2)) return NextResponse.json({ error: 'Choose a valid JPG, PNG or WebP secondary image.' }, { status: 400 });
+  if (data.reviewImage != null && !isValidImageValue(data.reviewImage)) return NextResponse.json({ error: 'Choose a valid JPG, PNG or WebP review image.' }, { status: 400 });
+  if (Array.isArray(data.reviewImages)) {
+    if (data.reviewImages.length > 5) return NextResponse.json({ error: 'Upload at most 5 product review images.' }, { status: 400 });
+    for (const img of data.reviewImages) {
+      if (!isValidImageValue(img)) return NextResponse.json({ error: 'Choose valid JPG, PNG or WebP review images.' }, { status: 400 });
+    }
+  }
+  const detailFields = ['plantCare', 'deliveryReturns', 'deliveryNote', 'deliveryPincodes', 'replacementInfo', 'deliveryInfo', 'supportInfo', 'packagingInfo', 'reviewText'];
   for (const key of detailFields) {
     if (data[key] != null && (typeof data[key] !== 'string' || data[key].length > 10000)) return NextResponse.json({ error: 'Product detail fields must be text under 10,000 characters.' }, { status: 400 });
   }
@@ -72,22 +127,23 @@ async function save(request, update) {
     const id = existing?.id || randomUUID();
     const title = data.title.trim();
     const baseSlug = title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'product';
-    let imageUrl = data.image || null;
-    if (imageUrl && imageUrl.startsWith('data:image/')) {
-      try {
-        imageUrl = await uploadDataUrlToR2(imageUrl, 'SabujKuthi/products', baseSlug);
-      } catch (err) {
-        console.warn('R2 upload failed, preserving provided image:', err);
+    const imageUrl = await persistImageValue(data.image || null, baseSlug);
+    const imageUrl2 = await persistImageValue(data.image2 || null, baseSlug, '2');
+    let persistedReviewImages = [];
+    if (Array.isArray(data.reviewImages)) {
+      for (let i = 0; i < data.reviewImages.length; i++) {
+        const savedImg = await persistImageValue(data.reviewImages[i], baseSlug, `review-${i + 1}`);
+        if (savedImg) persistedReviewImages.push(savedImg);
       }
+    } else if (data.reviewImage) {
+      const savedImg = await persistImageValue(data.reviewImage, baseSlug, 'review');
+      if (savedImg) persistedReviewImages.push(savedImg);
+    } else if (data.reviewImages === undefined && data.reviewImage === undefined && existing) {
+      try { persistedReviewImages = existing.reviewImages ? JSON.parse(existing.reviewImages) : []; } catch {}
+      if (!persistedReviewImages.length && existing.reviewImage) persistedReviewImages = [existing.reviewImage];
     }
-    let imageUrl2 = data.image2 || null;
-    if (imageUrl2 && imageUrl2.startsWith('data:image/')) {
-      try {
-        imageUrl2 = await uploadDataUrlToR2(imageUrl2, 'SabujKuthi/products', `${baseSlug}-2`);
-      } catch (err) {
-        console.warn('R2 upload failed for image2, preserving provided image:', err);
-      }
-    }
+    const reviewImageUrl = persistedReviewImages[0] || null;
+    const reviewImagesJson = persistedReviewImages.length > 0 ? JSON.stringify(persistedReviewImages) : null;
     const shippingScope = ['all_india', 'states', 'pincodes'].includes(data.shippingScope) ? data.shippingScope : 'all_india';
     const deliveryStates = typeof data.deliveryStates === 'string' ? data.deliveryStates.trim() || null : null;
     const deliveryPincodes = typeof data.deliveryPincodes === 'string' ? data.deliveryPincodes.trim() || null : null;
@@ -157,6 +213,13 @@ async function save(request, update) {
       statePricing: statePricingJson,
       dtdcPrice: data.dtdcPrice !== undefined ? (data.dtdcPrice != null && data.dtdcPrice !== '' ? String(Number(data.dtdcPrice)) : null) : (existing?.dtdcPrice ?? null),
       bluedartPrice: data.bluedartPrice !== undefined ? (data.bluedartPrice != null && data.bluedartPrice !== '' ? String(Number(data.bluedartPrice)) : null) : (existing?.bluedartPrice ?? null),
+      brand: data.brand !== undefined ? (typeof data.brand === 'string' && data.brand.trim() ? data.brand.trim() : null) : (existing?.brand ?? null),
+      gstPercent: data.gstPercent !== undefined ? normalizeGstPercent(data.gstPercent) : (existing?.gstPercent ?? 0),
+      searchKeywords: data.searchKeywords !== undefined
+        ? (parseSearchKeywords(data.searchKeywords).length > 0 ? JSON.stringify(parseSearchKeywords(data.searchKeywords)) : null)
+        : (existing?.searchKeywords ?? null),
+      reviewImage: reviewImageUrl,
+      reviewImages: reviewImagesJson,
       description: data.description?.trim() || null, image: imageUrl, image2: imageUrl2,
       inStock: data.inStock !== false, isPublished: data.isPublished !== false,
     };

@@ -62,6 +62,12 @@ try {
         deliveryInfo: 'TEXT',
         supportInfo: 'TEXT',
         packagingInfo: 'TEXT',
+        brand: 'TEXT',
+        gstPercent: 'REAL NOT NULL DEFAULT 0',
+        searchKeywords: 'TEXT',
+        reviewImage: 'TEXT',
+        reviewImages: 'TEXT',
+        reviewText: 'TEXT',
         soldLast24Hours: 'INTEGER',
         demoMetrics: 'BOOLEAN NOT NULL DEFAULT true',
         categoryId: 'TEXT REFERENCES Category(id) ON DELETE SET NULL',
@@ -216,6 +222,7 @@ try {
     if (!orderColumns.some(column => column.name === 'affiliateId')) db.exec('ALTER TABLE "Order" ADD COLUMN "affiliateId" TEXT');
     if (!orderColumns.some(column => column.name === 'courier')) db.exec("ALTER TABLE \"Order\" ADD COLUMN \"courier\" TEXT DEFAULT 'dtdc'");
     if (!orderColumns.some(column => column.name === 'courierCharge')) db.exec('ALTER TABLE "Order" ADD COLUMN "courierCharge" INTEGER');
+    if (!orderColumns.some(column => column.name === 'gstAmount')) db.exec('ALTER TABLE "Order" ADD COLUMN "gstAmount" INTEGER NOT NULL DEFAULT 0');
     db.exec('CREATE INDEX IF NOT EXISTS "Order_affiliateId_idx" ON "Order"("affiliateId")');
     db.exec('CREATE INDEX IF NOT EXISTS "Order_couponCode_idx" ON "Order"("couponCode")');
 

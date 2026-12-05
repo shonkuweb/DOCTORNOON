@@ -31,6 +31,12 @@ model Product {
   deliveryInfo   String?
   supportInfo    String?
   packagingInfo  String?
+  brand          String?
+  gstPercent     Float   @default(0)
+  searchKeywords String? // Stored as JSON string array of up to 10 keywords
+  reviewImage    String? // Primary real product review image URL/dataUrl
+  reviewImages   String? // Stored as JSON string array of review images
+  reviewText     String?
   soldLast24Hours Int?
   demoMetrics    Boolean @default(true)
   image          String?
@@ -105,6 +111,7 @@ model Order {
   pincode             String
   itemsJson           String
   subtotal            Int
+  gstAmount           Int      @default(0)
   shipping            Int
   total               Int
   currency            String   @default("INR")

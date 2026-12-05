@@ -12,7 +12,7 @@ import { deliveryPaise, getEffectiveShippingConfig, FREE_DELIVERY_THRESHOLD } fr
 import { checkoutPost, loadRazorpay } from "../../lib/razorpay-checkout";
 import { calculateDiscount } from "../../lib/discounts.mjs";
 import { getStateFromPincode } from "../../lib/indian-regions.mjs";
-import { getProductPriceInfo } from "../../lib/product-pricing.mjs";
+import { getProductPriceInfo, normalizeGstPercent, calculateItemGstPaise } from "../../lib/product-pricing.mjs";
 import DiscountNudgeBanner from "../components/DiscountNudgeBanner";
 import styles from "./page.module.css";
 
@@ -45,16 +45,23 @@ export default function CheckoutPage() {
 
   const effectiveItems = items.map(item => {
     const priceInfo = getProductPriceInfo(item, { state: customerState, variant: item.variant });
+    const unitAmount = Math.round(Number(priceInfo.price) * 100);
+    const gstPercent = normalizeGstPercent(item.gstPercent);
+    const gstAmount = calculateItemGstPaise(unitAmount, item.qty, gstPercent);
     return {
       ...item,
       effectivePrice: priceInfo.price,
       effectiveOldPrice: priceInfo.oldPrice,
+      unitAmount,
+      gstPercent,
+      gstAmount,
       isStatePrice: priceInfo.isStatePrice,
       matchedState: priceInfo.matchedState,
     };
   });
 
-  const subtotal = effectiveItems.reduce((sum, item) => sum + Math.round(Number(item.effectivePrice) * 100) * item.qty, 0);
+  const subtotal = effectiveItems.reduce((sum, item) => sum + item.unitAmount * item.qty, 0);
+  const gstPaise = effectiveItems.reduce((sum, item) => sum + item.gstAmount, 0);
   const discountRule = offersSettings?.discountRule;
   const subtotalRupees = Math.floor(subtotal / 100);
   const discountRupees = calculateDiscount(subtotalRupees, discountRule);
@@ -63,7 +70,7 @@ export default function CheckoutPage() {
   const dtdcShipping = deliveryPaise(subtotal, effectiveShippingConfig, 'dtdc');
   const bluedartShipping = deliveryPaise(subtotal, effectiveShippingConfig, 'bluedart');
   const shipping = courier === 'bluedart' ? bluedartShipping : dtdcShipping;
-  const total = Math.max(100, subtotal - discountPaise + shipping);
+  const total = Math.max(100, subtotal - discountPaise + gstPaise + shipping);
 
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -277,7 +284,11 @@ export default function CheckoutPage() {
                     {item.image && <img src={item.image} alt="" />}
                     <div>
                       <strong>{item.title}</strong>
-                      <span>{item.variant ? `${item.variant} · ` : ''}Qty: {item.qty}</span>
+                      <span>
+                        {item.variant ? `${item.variant} · ` : ''}
+                        Qty: {item.qty}
+                        {item.gstPercent > 0 ? ` · GST ${item.gstPercent}% (+₹${money(item.gstAmount)})` : ''}
+                      </span>
                       {item.isStatePrice && (
                         <span className={styles.statePriceBadge}>Special rate for {item.matchedState}</span>
                       )}
@@ -314,6 +325,9 @@ export default function CheckoutPage() {
 
                 <div className={styles.totals}>
                   <p><span>Items</span><strong>₹{money(subtotal)}</strong></p>
+                  {gstPaise > 0 && (
+                    <p><span>Total GST</span><strong>₹{money(gstPaise)}</strong></p>
+                  )}
                   {discountPaise > 0 && (
                     <p style={{ color: '#16a34a' }}><span>Discount ({discountRule?.title || 'Offer'})</span><strong>-₹{money(discountPaise)}</strong></p>
                   )}

@@ -132,3 +132,240 @@
   .page { max-width: 1560px; }
 }
 @media (prefers-reduced-motion: reduce) { .accordions summary svg { transition: none; } }
+
+/* Brand badge beside product title */
+.titleBrandGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ebf7ef 0%, #dcf2e4 100%);
+  border: 1px solid #a7dbb9;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.brandBadge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.gstBadge {
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Product Review verification button & modal */
+.reviewTriggerWrap {
+  margin-top: 12px;
+}
+
+.productReviewBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #26784a;
+  background: #f3fbf6;
+  color: #195e37;
+  font: 700 13px Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.productReviewBtn:hover {
+  background: #e4f6ec;
+  border-color: #1a5835;
+}
+
+.productReviewBtn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.reviewVerifiedPill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #26784a;
+  color: #fff;
+}
+
+.reviewModal {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #dce6df;
+  border-radius: 16px;
+  background: #fff;
+  color: #1f3327;
+  box-shadow: 0 24px 70px rgba(8, 36, 18, 0.25);
+  overflow: hidden;
+}
+
+.reviewModal::backdrop {
+  background: rgba(10, 31, 18, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.reviewModalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eaf0eb;
+}
+
+.reviewModalEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #1f6e43;
+}
+
+.reviewModalHeader h2 {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #16291e;
+}
+
+.reviewModalClose {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: #f1f5f2;
+  color: #55685a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.reviewModalBody {
+  padding: 20px;
+  max-height: calc(100dvh - 135px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reviewMainPhoto {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f7f2;
+  border: 1px solid #e3ebe4;
+  max-height: 440px;
+  display: grid;
+  place-items: center;
+}
+
+.reviewMainPhoto img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+}
+
+.reviewThumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.reviewThumbBtn {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #edf1e9;
+  cursor: pointer;
+}
+
+.reviewThumbBtnActive {
+  border-color: #26784a;
+}
+
+.reviewThumbBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reviewTextCard {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f6faf7;
+  border: 1px solid #dce9e0;
+}
+
+.reviewTextCard h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #1b5e3b;
+}
+
+.reviewTextCard p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #2c4034;
+  white-space: pre-wrap;
+}
+
+.reviewEmptyPhoto {
+  padding: 32px 16px;
+  border-radius: 12px;
+  background: #f6f8f5;
+  border: 1px dashed #d3ded5;
+  text-align: center;
+  color: #6c7b6f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.reviewNoText {
+  margin: 0;
+  font-size: 12.5px;
+  color: #66756a;
+  text-align: center;
+}

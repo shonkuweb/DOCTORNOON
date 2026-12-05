@@ -19,11 +19,15 @@ import {
 import { useCategories } from "../../hooks/useCategories";
 import { buildCategoryTree, flattenCategoryTree } from "../../../lib/category-tree.mjs";
 import { INDIAN_STATES } from "../../../lib/indian-regions.mjs";
+import { defaultHighlightSettings } from "../../../lib/highlight-settings.mjs";
+import { defaultBrandSettings } from "../../../lib/brand-settings.mjs";
+import { MAX_SEARCH_KEYWORDS, parseSearchKeywords, productMatchesQuery } from "../../../lib/product-search.mjs";
 import styles from "./CategoriesPanel.module.css";
 import invStyles from "./InventoryPanel.module.css";
 
 const blank = {
   title: "",
+  brand: "",
   categoryId: "",
   categoryIds: [],
   shippingScope: "all_india",
@@ -33,10 +37,15 @@ const blank = {
   bluedartPrice: "",
   price: "",
   oldPrice: "",
+  gstPercent: "",
+  searchKeywords: [],
   statePricing: {},
   description: "",
   image: "",
   image2: "",
+  reviewImage: "",
+  reviewImages: [],
+  reviewText: "",
   inStock: true,
   plantCare: "",
   deliveryReturns: "",
@@ -75,11 +84,33 @@ export default function InventoryPanel() {
   const [dragOverProdId, setDragOverProdId] = useState(null);
   const [prodDropPos, setProdDropPos] = useState(null); // 'before' | 'after'
   const [reordering, setReordering] = useState(false);
+  const [highlightOptions, setHighlightOptions] = useState(defaultHighlightSettings);
+  const [brandOptions, setBrandOptions] = useState(defaultBrandSettings.brands);
+  const [keywordInput, setKeywordInput] = useState("");
+  const [isDraggingReview, setIsDraggingReview] = useState(false);
 
   const fileRef = useRef(null);
   const fileRef2 = useRef(null);
+  const reviewFileRef = useRef(null);
   const nameRef = useRef(null);
   const imageVersion = useRef(0);
+
+  const loadStoreOptionLists = async () => {
+    try {
+      const [hRes, bRes] = await Promise.all([
+        fetch("/api/store-settings/highlights", { cache: "no-store" }),
+        fetch("/api/store-settings/brands", { cache: "no-store" }),
+      ]);
+      if (hRes.ok) {
+        const hData = await hRes.json();
+        setHighlightOptions(hData);
+      }
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        if (Array.isArray(bData?.brands)) setBrandOptions(bData.brands);
+      }
+    } catch {}
+  };
 
   const load = async () => {
     setLoading(true);
@@ -93,7 +124,13 @@ export default function InventoryPanel() {
     finally { setLoading(false); }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    loadStoreOptionLists();
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("store-settings") : null;
+    if (channel) channel.onmessage = loadStoreOptionLists;
+    return () => channel?.close();
+  }, []);
   useEffect(() => { if (form) nameRef.current?.focus(); }, [form?.id, form === null]);
 
   const openForm = product => {
@@ -114,9 +151,13 @@ export default function InventoryPanel() {
         statePricing = { ...product.statePricing };
       }
     }
+    const existingReviewImages = Array.isArray(product?.reviewImages)
+      ? product.reviewImages
+      : product?.reviewImage ? [product.reviewImage] : [];
     setForm(product ? {
       ...blank,
       ...product,
+      brand: product.brand || "",
       categoryIds: catIds,
       categoryId: product.categoryId || catIds[0] || "",
       shippingScope: product.shippingScope || (product.deliveryPincodes ? "pincodes" : "all_india"),
@@ -126,12 +167,18 @@ export default function InventoryPanel() {
       bluedartPrice: product.bluedartPrice != null ? String(product.bluedartPrice) : "",
       price: product.price || "",
       oldPrice: product.oldPrice || "",
+      gstPercent: product.gstPercent != null && Number(product.gstPercent) > 0 ? String(product.gstPercent) : "",
+      searchKeywords: parseSearchKeywords(product.searchKeywords),
       statePricing: statePricing || {},
       image: product.image || "",
       image2: product.image2 || "",
+      reviewImage: existingReviewImages[0] || "",
+      reviewImages: existingReviewImages,
+      reviewText: product.reviewText || "",
       description: product.description || "",
       ...Object.fromEntries(["plantCare", "deliveryReturns", "deliveryNote", "replacementInfo", "deliveryInfo", "supportInfo", "packagingInfo", "soldLast24Hours"].map(key => [key, product[key] ?? ""]))
     } : { ...blank });
+    setKeywordInput("");
     setNewStateName("");
     setNewStatePrice("");
     setNewStateOldPrice("");
@@ -145,6 +192,7 @@ export default function InventoryPanel() {
     setForm(null);
     setProcessing(false);
     setError("");
+    setKeywordInput("");
     setNewStateName("");
     setNewStatePrice("");
     setNewStateOldPrice("");
@@ -152,6 +200,82 @@ export default function InventoryPanel() {
     setNewStateBluedartPrice("");
     setIsDraggingPrimary(false);
     setIsDraggingSecondary(false);
+    setIsDraggingReview(false);
+  };
+
+  const addKeywordsFromInput = (rawText) => {
+    const incoming = String(rawText ?? keywordInput)
+      .split(",")
+      .map(s => s.trim().slice(0, 80))
+      .filter(Boolean);
+    if (!incoming.length) return;
+    setForm(current => {
+      if (!current) return current;
+      const existing = Array.isArray(current.searchKeywords) ? [...current.searchKeywords] : [];
+      for (const kw of incoming) {
+        if (existing.length >= MAX_SEARCH_KEYWORDS) break;
+        if (!existing.some(e => e.toLowerCase() === kw.toLowerCase())) {
+          existing.push(kw);
+        }
+      }
+      return { ...current, searchKeywords: existing };
+    });
+    setKeywordInput("");
+  };
+
+  const removeKeyword = (kwToRemove) => {
+    setForm(current => current ? {
+      ...current,
+      searchKeywords: (current.searchKeywords || []).filter(kw => kw !== kwToRemove),
+    } : current);
+  };
+
+  const processReviewFiles = async (fileList) => {
+    const files = Array.from(fileList || []);
+    if (!files.length || !form) return;
+    setError("");
+    const currentImgs = Array.isArray(form.reviewImages) ? form.reviewImages : [];
+    const remaining = Math.max(0, 5 - currentImgs.length);
+    if (remaining === 0) {
+      setError("Maximum 5 real review images allowed per product.");
+      return;
+    }
+    const batch = files.slice(0, remaining);
+    const version = ++imageVersion.current;
+    setProcessing(true);
+    const added = [];
+    try {
+      for (const file of batch) {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+          throw new Error("Choose JPG, PNG or WebP images for product reviews.");
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          throw new Error("Choose review images smaller than 10 MB.");
+        }
+        const thumbnail = await imageCompression(file, { maxSizeMB: 0.8, maxWidthOrHeight: 1200, useWebWorker: true });
+        const dataUrl = await imageCompression.getDataUrlFromFile(thumbnail);
+        added.push(dataUrl);
+      }
+      if (version === imageVersion.current) {
+        setForm(current => {
+          if (!current) return null;
+          const next = [...(current.reviewImages || []), ...added].slice(0, 5);
+          return { ...current, reviewImages: next, reviewImage: next[0] || "" };
+        });
+      }
+    } catch (err) {
+      if (version === imageVersion.current) setError(err.message || "Could not process review image.");
+    } finally {
+      if (version === imageVersion.current) setProcessing(false);
+    }
+  };
+
+  const removeReviewImage = (index) => {
+    setForm(current => {
+      if (!current) return null;
+      const next = (current.reviewImages || []).filter((_, i) => i !== index);
+      return { ...current, reviewImages: next, reviewImage: next[0] || "" };
+    });
   };
 
   const addStatePricing = () => {
@@ -250,6 +374,12 @@ export default function InventoryPanel() {
     try {
       const payload = {
         ...form,
+        brand: form.brand ? String(form.brand).trim() : null,
+        gstPercent: form.gstPercent != null && String(form.gstPercent).trim() !== "" ? Number(form.gstPercent) : 0,
+        searchKeywords: Array.isArray(form.searchKeywords) ? form.searchKeywords : [],
+        reviewImages: Array.isArray(form.reviewImages) ? form.reviewImages : [],
+        reviewImage: (Array.isArray(form.reviewImages) && form.reviewImages[0]) || form.reviewImage || null,
+        reviewText: form.reviewText || "",
         categoryId: form.categoryId || form.categoryIds[0],
         categoryIds: form.categoryIds,
         dtdcPrice: form.dtdcPrice != null && String(form.dtdcPrice).trim() !== "" ? String(form.dtdcPrice).trim() : null,
@@ -332,11 +462,9 @@ export default function InventoryPanel() {
   // Filtered product set
   const filteredProducts = products.filter(p => {
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      const titleMatch = p.title.toLowerCase().includes(q);
       const catIds = Array.isArray(p.categoryIds) ? p.categoryIds : [p.categoryId].filter(Boolean);
-      const catMatch = categories.some(c => catIds.includes(c.id) && c.name.toLowerCase().includes(q));
-      if (!titleMatch && !catMatch) return false;
+      const catNames = categories.filter(c => catIds.includes(c.id)).map(c => c.name);
+      if (!productMatchesQuery(p, searchQuery, catNames)) return false;
     }
     if (selectedCatFilter) {
       const catIds = Array.isArray(p.categoryIds) ? p.categoryIds : [p.categoryId].filter(Boolean);
@@ -484,6 +612,25 @@ export default function InventoryPanel() {
               onChange={event => change("title", event.target.value)}
             />
 
+            {/* Brand Name Dropdown */}
+            <div style={{ marginBottom: 14 }}>
+              <label className={styles.label} htmlFor="product-brand">Brand Name (Optional)</label>
+              <select
+                className={styles.nameInput}
+                id="product-brand"
+                value={form.brand || ""}
+                onChange={event => change("brand", event.target.value)}
+              >
+                <option value="">— Select brand name —</option>
+                {Array.from(new Set([...(brandOptions || []), ...(form.brand ? [form.brand] : [])])).map(b => (
+                  <option key={b} value={b}>{b}</option>
+                ))}
+              </select>
+              <p className={styles.hint} style={{ marginTop: 4 }}>
+                Pre-configure brand choices in Store Settings → Brand Names. Selected brand is highlighted beside the product name.
+              </p>
+            </div>
+
             {/* Hierarchical Multi-Category Selector */}
             <label className={styles.label}>Category Assignment</label>
             <p className={styles.hint} style={{ marginTop: -4, marginBottom: 10 }}>
@@ -526,7 +673,7 @@ export default function InventoryPanel() {
               })}
             </div>
 
-            <div className={styles.formColumns}>
+            <div className={styles.formColumns} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
               <div>
                 <label className={styles.label} htmlFor="product-price">Selling price (₹)</label>
                 <input className={styles.nameInput} id="product-price" type="number" min="0" max="10000000" step="0.01" required value={form.price} onChange={event => change("price", event.target.value)} placeholder="0.00" />
@@ -535,6 +682,81 @@ export default function InventoryPanel() {
                 <label className={styles.label} htmlFor="product-old-price">Original price (₹, optional)</label>
                 <input className={styles.nameInput} id="product-old-price" type="number" min="0" max="10000000" step="0.01" value={form.oldPrice} onChange={event => change("oldPrice", event.target.value)} placeholder="Before discount" />
               </div>
+              <div>
+                <label className={styles.label} htmlFor="product-gst-percent">GST (% on price, optional)</label>
+                <input
+                  className={styles.nameInput}
+                  id="product-gst-percent"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value={form.gstPercent ?? ""}
+                  onChange={event => change("gstPercent", event.target.value)}
+                  placeholder="e.g. 5, 12, 18 (or 0)"
+                />
+                {Number(form.gstPercent) > 0 && Number(form.price) > 0 && (
+                  <p className={styles.hint} style={{ marginTop: 4, color: "#1c5e39" }}>
+                    +{form.gstPercent}% GST (₹{(Number(form.price) * Number(form.gstPercent) / 100).toFixed(2)}) charged at checkout
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Search Keywords (Up to 10) */}
+            <div className={invStyles.keywordsBox}>
+              <div className={invStyles.sectionHeaderRow}>
+                <h4>Similar Search Keywords (Optional)</h4>
+                <span className={invStyles.counterBadge}>
+                  {(form.searchKeywords || []).length} / {MAX_SEARCH_KEYWORDS} keywords
+                </span>
+              </div>
+              <p className={styles.hint} style={{ marginTop: 0, marginBottom: 10 }}>
+                Add up to {MAX_SEARCH_KEYWORDS} similar names, local names, or alternate search terms customers might type instead of the exact product name.
+              </p>
+              <div className={invStyles.keywordInputRow}>
+                <input
+                  type="text"
+                  className={styles.nameInput}
+                  style={{ marginBottom: 0, flex: 1 }}
+                  placeholder={(form.searchKeywords || []).length >= MAX_SEARCH_KEYWORDS ? "Maximum 10 keywords reached" : "Type a keyword (e.g. Gulab, Desert Rose) and press Enter"}
+                  maxLength={80}
+                  disabled={(form.searchKeywords || []).length >= MAX_SEARCH_KEYWORDS}
+                  value={keywordInput}
+                  onChange={e => setKeywordInput(e.target.value)}
+                  onKeyDown={e => {
+                    if (e.key === "Enter" || e.key === ",") {
+                      e.preventDefault();
+                      addKeywordsFromInput();
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  className={styles.secondary}
+                  style={{ whiteSpace: "nowrap" }}
+                  disabled={(form.searchKeywords || []).length >= MAX_SEARCH_KEYWORDS || !keywordInput.trim()}
+                  onClick={() => addKeywordsFromInput()}
+                >
+                  <FiPlus aria-hidden="true" /> Add Keyword
+                </button>
+              </div>
+              {(form.searchKeywords || []).length > 0 && (
+                <div className={invStyles.keywordChips}>
+                  {form.searchKeywords.map(kw => (
+                    <span key={kw} className={invStyles.keywordChip}>
+                      {kw}
+                      <button
+                        type="button"
+                        aria-label={`Remove keyword ${kw}`}
+                        onClick={() => removeKeyword(kw)}
+                      >
+                        <FiX aria-hidden="true" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Statewise Pricing */}
@@ -887,18 +1109,120 @@ export default function InventoryPanel() {
             ))}
 
             <h3 className={styles.fieldHeading}>Highlights below purchase buttons</h3>
+            <p className={styles.hint} style={{ marginTop: -4, marginBottom: 10 }}>
+              Select from preset options configured in Store Settings → Product Highlights.
+            </p>
             <div className={styles.formColumns}>
               {[
-                ["replacementInfo", "Replacement", "e.g. 7-day live plant guarantee"],
-                ["deliveryInfo", "Delivery", "e.g. Ships across India in 3-5 days"],
-                ["supportInfo", "Guidance", "e.g. Lifetime WhatsApp gardening advice"],
-                ["packagingInfo", "Packaging", "e.g. 5-layer corrugated ventilated box"],
-              ].map(([key, label, placeholder]) => (
-                <div key={key}>
-                  <label className={styles.label} htmlFor={`product-${key}`}>{label}</label>
-                  <input className={styles.nameInput} id={`product-${key}`} value={form[key] || ""} maxLength={10000} placeholder={placeholder} onChange={event => change(key, event.target.value)} />
+                ["replacementInfo", "Replacement", highlightOptions.replacementOptions || []],
+                ["deliveryInfo", "Delivery", highlightOptions.deliveryOptions || []],
+                ["supportInfo", "Support / Guidance", highlightOptions.supportOptions || []],
+                ["packagingInfo", "Packaging", highlightOptions.packagingOptions || []],
+              ].map(([key, label, optionsList]) => {
+                const currentValue = form[key] || "";
+                const combinedOptions = currentValue && !optionsList.includes(currentValue)
+                  ? [currentValue, ...optionsList]
+                  : optionsList;
+                return (
+                  <div key={key}>
+                    <label className={styles.label} htmlFor={`product-${key}`}>{label}</label>
+                    <select
+                      className={styles.nameInput}
+                      id={`product-${key}`}
+                      value={currentValue}
+                      onChange={event => change(key, event.target.value)}
+                    >
+                      <option value="">— None selected —</option>
+                      {combinedOptions.map(opt => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Product Review Verification (Real Image + Text) */}
+            <div className={invStyles.reviewAdminBox}>
+              <div className={invStyles.sectionHeaderRow}>
+                <h4>Product Review (Real Image &amp; Verification Note)</h4>
+                <span className={invStyles.counterBadge}>
+                  {(form.reviewImages || []).length} / 5 photos
+                </span>
+              </div>
+              <p className={styles.hint} style={{ marginTop: 0, marginBottom: 12 }}>
+                Upload real photos of this plant and a review verification note. Customers can click the &quot;Product Review&quot; button on the product page to inspect these real photos.
+              </p>
+
+              <div
+                className={`${styles.imagePicker} ${isDraggingReview ? styles.imagePickerDragging : ""}`}
+                onDragOver={(e) => { e.preventDefault(); setIsDraggingReview(true); }}
+                onDragEnter={(e) => { e.preventDefault(); setIsDraggingReview(true); }}
+                onDragLeave={(e) => { e.preventDefault(); setIsDraggingReview(false); }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setIsDraggingReview(false);
+                  if (e.dataTransfer.files?.length) processReviewFiles(e.dataTransfer.files);
+                }}
+              >
+                <div>
+                  <input
+                    ref={reviewFileRef}
+                    className={styles.fileInput}
+                    type="file"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp"
+                    aria-label="Upload product review images"
+                    disabled={processing || (form.reviewImages || []).length >= 5}
+                    onChange={e => {
+                      const files = Array.from(e.target.files || []);
+                      e.target.value = "";
+                      if (files.length) processReviewFiles(files);
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className={styles.secondary}
+                    disabled={processing || (form.reviewImages || []).length >= 5}
+                    onClick={() => reviewFileRef.current?.click()}
+                  >
+                    <FiUpload aria-hidden="true" />
+                    {processing ? "Preparing…" : (form.reviewImages || []).length >= 5 ? "Max 5 images uploaded" : "Upload review image(s)"}
+                  </button>
+                  <p className={styles.hint}>Drag &amp; drop or choose up to 5 real JPG/PNG/WebP photos</p>
                 </div>
-              ))}
+              </div>
+
+              {(form.reviewImages || []).length > 0 && (
+                <div className={invStyles.reviewThumbsGrid}>
+                  {form.reviewImages.map((imgUrl, idx) => (
+                    <div key={imgUrl.slice(0, 32) + idx} className={invStyles.reviewThumbItem}>
+                      <img src={imgUrl} alt={`Real product review ${idx + 1}`} />
+                      <button
+                        type="button"
+                        className={invStyles.reviewThumbRemove}
+                        aria-label={`Remove review photo ${idx + 1}`}
+                        onClick={() => removeReviewImage(idx)}
+                      >
+                        <FiX aria-hidden="true" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div style={{ marginTop: 14 }}>
+                <label className={styles.label} htmlFor="product-review-text">Product Review / Verification Text</label>
+                <textarea
+                  className={styles.nameInput}
+                  id="product-review-text"
+                  rows={3}
+                  maxLength={10000}
+                  value={form.reviewText || ""}
+                  placeholder="e.g. Actual nursery batch photo from our greenhouse showing healthy rootstock and double blooms."
+                  onChange={event => change("reviewText", event.target.value)}
+                />
+              </div>
             </div>
 
             <label className={styles.label} htmlFor="product-sold-count">Sold in last 24 hours (optional)</label>
@@ -1189,6 +1513,16 @@ export default function InventoryPanel() {
                         {(product.dtdcPrice || product.bluedartPrice) && (
                           <span className={invStyles.shippingPill} style={{ background: "#fef3c7", color: "#92400e", border: "1px solid #fde68a" }}>
                             🚚 {product.dtdcPrice ? `DTDC ₹${product.dtdcPrice}` : "DTDC ₹40"} · {product.bluedartPrice ? `BD ₹${product.bluedartPrice}` : "BD ₹90"}
+                          </span>
+                        )}
+                        {product.brand && (
+                          <span className={invStyles.shippingPill} style={{ background: "#f3e8ff", color: "#6b21a8", border: "1px solid #e9d5ff" }}>
+                            🏷 {product.brand}
+                          </span>
+                        )}
+                        {Number(product.gstPercent) > 0 && (
+                          <span className={invStyles.shippingPill} style={{ background: "#f1f5f9", color: "#334155", border: "1px solid #cbd5e1" }}>
+                            GST {product.gstPercent}%
                           </span>
                         )}
                       </div>

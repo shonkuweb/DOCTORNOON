@@ -6,12 +6,12 @@ import { FiArrowRight, FiChevronRight, FiFileText, FiHeadphones, FiMail, FiMapPi
 import { FaWhatsapp } from "react-icons/fa";
 
 const contactUrl = whatsappUrl;
-const careLinks = [
-  ["Help & Support", FiHeadphones],
-  ["Shipping Info", FiPackage],
-  ["Returns & Refunds", FiRefreshCw],
-  ["Privacy Policy", FiShield],
-  ["Terms & Conditions", FiFileText],
+const policyLinks = [
+  ["Help & Support", "/contact", FiHeadphones],
+  ["Shipping & Delivery Policy", "/shipping-policy", FiPackage],
+  ["Cancellation & Refund Policy", "/refund-policy", FiRefreshCw],
+  ["Privacy Policy", "/privacy-policy", FiShield],
+  ["Terms & Conditions", "/terms-and-conditions", FiFileText],
 ];
 
 export default function SiteFooter() {
@@ -51,11 +51,11 @@ export default function SiteFooter() {
                   ))}
                 </ul>
               </nav>
-              <nav aria-label="Customer care">
-                <h2>Customer Care</h2>
+              <nav aria-label="Policies and customer care">
+                <h2>Policies &amp; Support</h2>
                 <ul>
-                  {careLinks.map(([label, Icon]) => (
-                    <li key={label}><a href={contactUrl(`Hello, I'd like information about ${label.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer"><Icon aria-hidden="true" />{label}</a></li>
+                  {policyLinks.map(([label, href, Icon]) => (
+                    <li key={href}><Link href={href}><Icon aria-hidden="true" />{label}</Link></li>
                   ))}
                 </ul>
               </nav>

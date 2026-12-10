@@ -1,14 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { FiArrowRight } from "react-icons/fi";
-import { HERO_SLIDES } from "../../lib/doctornoon-catalog.mjs";
 import { useStoreSettings } from "../context/StoreSettingsContext";
 import styles from "./HeroBanner.module.css";
 
 export default function HeroBanner() {
-  const router = useRouter();
   const { heroSettings } = useStoreSettings();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);
@@ -17,11 +13,15 @@ export default function HeroBanner() {
 
   const adminDesktop = (heroSettings?.desktopHeroImages || heroSettings?.heroImages || []).filter(Boolean);
   const adminMobile = (heroSettings?.mobileHeroImages || []).filter(Boolean);
-  const slides = HERO_SLIDES.map((slide, idx) => ({
-    ...slide,
-    desktopImage: adminDesktop[idx] || slide.image,
-    mobileImage: adminMobile[idx] || adminDesktop[idx] || slide.image,
+  const slideCount = Math.max(adminDesktop.length, adminMobile.length);
+
+  const slides = Array.from({ length: slideCount }, (_, idx) => ({
+    id: `hero-slide-${idx}`,
+    desktopImage: adminDesktop[idx] || adminMobile[idx],
+    mobileImage: adminMobile[idx] || adminDesktop[idx],
   }));
+
+  const safeIndex = slides.length > 0 ? currentIndex % slides.length : 0;
 
   useEffect(() => {
     if (slides.length <= 1 || isPaused) return;
@@ -30,6 +30,10 @@ export default function HeroBanner() {
     }, 5200);
     return () => clearInterval(timerRef.current);
   }, [slides.length, isPaused]);
+
+  if (slides.length === 0) {
+    return null;
+  }
 
   const handleTouchStart = (e) => {
     setIsPaused(true);
@@ -48,21 +52,10 @@ export default function HeroBanner() {
     setTouchStartX(null);
   };
 
-  const handleCtaClick = (slide) => {
-    if (slide.productSlug) {
-      const shopEl = document.getElementById("shop");
-      if (shopEl) {
-        shopEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-    }
-    router.push("/collection");
-  };
-
   return (
     <section
       className={styles.heroWrap}
-      aria-label="Doctor Noon Featured Oral Detox"
+      aria-label="Featured Store Banners"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -71,10 +64,10 @@ export default function HeroBanner() {
       <div className={styles.stage}>
         <div
           className={styles.track}
-          style={{ transform: `translate3d(-${currentIndex * 100}%, 0, 0)` }}
+          style={{ transform: `translate3d(-${safeIndex * 100}%, 0, 0)` }}
         >
           {slides.map((slide, idx) => {
-            const isActive = idx === currentIndex;
+            const isActive = idx === safeIndex;
             return (
               <article
                 key={slide.id}
@@ -85,48 +78,32 @@ export default function HeroBanner() {
                   <source media="(max-width: 767px)" srcSet={slide.mobileImage} />
                   <img
                     src={slide.desktopImage}
-                    alt={`${slide.headline.join(" ")} — Doctor Noon`}
+                    alt={`Doctor Noon featured banner ${idx + 1}`}
                     className={styles.bgImage}
                     loading={idx === 0 ? "eager" : "lazy"}
                   />
                 </picture>
-                <div className={styles.scrim} aria-hidden="true" />
-                <div className={styles.content}>
-                  <h1 className={styles.title}>
-                    {slide.headline[0]}
-                    <br />
-                    {slide.headline[1]}
-                  </h1>
-                  <span className={styles.goldBar} aria-hidden="true" />
-                  <button
-                    type="button"
-                    className={styles.cta}
-                    tabIndex={isActive ? 0 : -1}
-                    onClick={() => handleCtaClick(slide)}
-                  >
-                    <span>{slide.cta}</span>
-                    <FiArrowRight aria-hidden="true" />
-                  </button>
-                </div>
               </article>
             );
           })}
         </div>
       </div>
 
-      <div className={styles.dots} role="tablist" aria-label="Hero slides">
-        {slides.map((slide, idx) => (
-          <button
-            key={slide.id}
-            type="button"
-            role="tab"
-            aria-selected={idx === currentIndex}
-            aria-label={`View slide ${idx + 1}: ${slide.headline.join(" ")}`}
-            className={`${styles.dot} ${idx === currentIndex ? styles.dotActive : ""}`}
-            onClick={() => setCurrentIndex(idx)}
-          />
-        ))}
-      </div>
+      {slides.length > 1 && (
+        <div className={styles.dots} role="tablist" aria-label="Hero slides">
+          {slides.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              role="tab"
+              aria-selected={idx === safeIndex}
+              aria-label={`View banner ${idx + 1}`}
+              className={`${styles.dot} ${idx === safeIndex ? styles.dotActive : ""}`}
+              onClick={() => setCurrentIndex(idx)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

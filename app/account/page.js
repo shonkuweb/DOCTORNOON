@@ -15,7 +15,7 @@ import {
   FiTruck,
   FiUser
 } from "react-icons/fi";
-import { FaLeaf, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { useCustomer } from "../context/CustomerContext";
 import { business } from "../../lib/business.mjs";
 import styles from "./page.module.css";
@@ -110,24 +110,6 @@ export default function AccountPage() {
         </button>
       </div>
 
-      {/* Affiliate CTA Banner */}
-      <div className={styles.affiliateCtaCard}>
-        <div className={styles.affiliateCtaLeft}>
-          <div className={styles.affiliateBadge}>
-            <FiAward />
-            <span>Creator & Partner Network</span>
-          </div>
-          <h2 className={styles.affiliateHeading}>Join Sabuj Kuthi Affiliate Programme</h2>
-          <p className={styles.affiliateSub}>
-            Share authentic gardening, rare caudex adeniums & organic fertilizers with your audience. Earn attractive commissions and exclusive discount codes for your followers.
-          </p>
-        </div>
-        <Link href="/affiliate" className={styles.affiliateJoinBtn}>
-          <span>Join Now</span>
-          <FiArrowRight />
-        </Link>
-      </div>
-
       {/* Quick Action Tiles */}
       <div className={styles.quickActions}>
         <Link href="/track-order" className={styles.actionTile}>
@@ -142,11 +124,11 @@ export default function AccountPage() {
 
         <Link href="/collection" className={styles.actionTile}>
           <div className={styles.tileIconBox}>
-            <FaLeaf />
+            <FiShoppingBag />
           </div>
           <div className={styles.tileContent}>
-            <p className={styles.tileTitle}>Plant Collection</p>
-            <span className={styles.tileDesc}>Explore nursery plants & adeniums</span>
+            <p className={styles.tileTitle}>Products Collection</p>
+            <span className={styles.tileDesc}>Explore our Ayurvedic products</span>
           </div>
         </Link>
 
@@ -156,12 +138,12 @@ export default function AccountPage() {
           rel="noopener noreferrer"
           className={styles.actionTile}
         >
-          <div className={styles.tileIconBox} style={{ background: '#ecfdf5', color: '#059669' }}>
+          <div className={styles.tileIconBox} style={{ background: '#f7f3eb', color: '#18381b' }}>
             <FaWhatsapp />
           </div>
           <div className={styles.tileContent}>
-            <p className={styles.tileTitle}>Nursery WhatsApp</p>
-            <span className={styles.tileDesc}>Chat directly with our plant experts</span>
+            <p className={styles.tileTitle}>Store WhatsApp</p>
+            <span className={styles.tileDesc}>Chat directly with our product experts</span>
           </div>
         </a>
       </div>
@@ -184,9 +166,9 @@ export default function AccountPage() {
             <FiShoppingBag />
           </div>
           <h3>No orders yet</h3>
-          <p>You haven't placed any orders with this phone number yet. Browse our lush plant catalogue!</p>
+          <p>You haven't placed any orders with this phone number yet. Browse our product catalogue!</p>
           <Link href="/collection" className="btn-modern-primary" style={{ display: 'inline-flex', width: 'auto', padding: '12px 24px' }}>
-            <span>Explore Plants</span>
+            <span>Explore Products</span>
             <FiArrowRight />
           </Link>
         </div>

@@ -19,8 +19,8 @@ import styles from "./BlogsPanel.module.css";
 const blankBlog = {
   title: "",
   slug: "",
-  category: "Plant Care",
-  author: "SabujKuthi Nursery",
+  category: "Product Care",
+  author: "Doctor Noon",
   excerpt: "",
   content: "",
   coverImage: "",
@@ -28,12 +28,11 @@ const blankBlog = {
 };
 
 const CATEGORIES = [
-  "Plant Care",
-  "Fertilizers",
-  "Gardening Tips",
-  "Adenium Care",
-  "Nursery Updates",
-  "Indoor Plants",
+  "Product Care",
+  "Oral Detox",
+  "Gum Care",
+  "Fresh Breath",
+  "Wellness Updates",
 ];
 
 export default function BlogsPanel({ active }) {
@@ -195,7 +194,7 @@ export default function BlogsPanel({ active }) {
       <div className={styles.toolbar}>
         <div>
           <h2>Blog & Article Manager</h2>
-          <p>Write gardening articles, plant care tutorials and updates for SabujKuthi customers.</p>
+          <p>Write wellness articles, product usage tutorials and updates for Doctor Noon customers.</p>
         </div>
         <button type="button" className={styles.primary} onClick={openNewForm}>
           <FiPlus aria-hidden="true" />
@@ -245,10 +244,10 @@ export default function BlogsPanel({ active }) {
       </div>
 
       {loading ? (
-        <p style={{ color: "#6a7d71", padding: "20px 0" }}>Loading blogs...</p>
+        <p style={{ color: "#666158", padding: "20px 0" }}>Loading blogs...</p>
       ) : filteredBlogs.length === 0 ? (
         <div className={styles.emptyState}>
-          <FiFileText style={{ width: 42, height: 42, color: "#8da495", marginBottom: 12 }} />
+          <FiFileText style={{ width: 42, height: 42, color: "#666158", marginBottom: 12 }} />
           <h3>No blogs found</h3>
           <p>
             {blogs.length === 0

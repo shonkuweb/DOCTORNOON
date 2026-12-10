@@ -1,7 +1,7 @@
 .page {
   padding: 20px 14px 48px;
   background: #f8f9f5;
-  color: #141a12;
+  color: #18381b;
   min-height: 80vh;
 }
 
@@ -10,19 +10,19 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 24px;
-  color: #738069;
+  color: #666158;
   font-size: 12px;
 }
 
 .breadcrumbs a {
-  color: #2e6033;
+  color: #18381b;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.15s;
 }
 
 .breadcrumbs a:hover {
-  color: #16431a;
+  color: #18381b;
   text-decoration: underline;
 }
 
@@ -40,15 +40,15 @@
   gap: 7px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: #eaf0e4;
-  color: #274b24;
+  background: #f7f3eb;
+  color: #18381b;
   font-size: 12px;
   font-weight: 600;
   margin-bottom: 12px;
 }
 
 .eyebrow svg {
-  color: #3b7c2a;
+  color: #18381b;
 }
 
 .title {
@@ -58,12 +58,12 @@
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.6px;
-  color: #131d11;
+  color: #18381b;
 }
 
 .description {
   margin: 0;
-  color: #55604d;
+  color: #18381b;
   font-size: 14.5px;
   line-height: 1.6;
 }
@@ -86,7 +86,7 @@
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #79856f;
+  color: #666158;
   width: 16px;
   height: 16px;
   pointer-events: none;
@@ -95,18 +95,18 @@
 .searchInput {
   width: 100%;
   padding: 11px 38px 11px 40px;
-  border: 1px solid #d4dfce;
+  border: 1px solid #efe9dc;
   border-radius: 999px;
   background: #ffffff;
-  color: #1a2517;
+  color: #18381b;
   font-size: 13.5px;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .searchInput:focus {
   outline: none;
-  border-color: #2d7a42;
-  box-shadow: 0 0 0 3px rgba(45, 122, 66, 0.15);
+  border-color: #18381b;
+  box-shadow: 0 0 0 3px rgba(24, 56, 27, 0.15);
 }
 
 .clearBtn {
@@ -116,7 +116,7 @@
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: #7b8872;
+  color: #666158;
   cursor: pointer;
   padding: 4px;
   display: flex;
@@ -126,8 +126,8 @@
 }
 
 .clearBtn:hover {
-  color: #162214;
-  background: #eef3ea;
+  color: #18381b;
+  background: #f7f3eb;
 }
 
 .tabGroup {
@@ -142,10 +142,10 @@
   align-items: center;
   gap: 6px;
   padding: 7px 14px;
-  border: 1px solid #d8e2d2;
+  border: 1px solid #efe9dc;
   border-radius: 999px;
   background: #ffffff;
-  color: #43543d;
+  color: #18381b;
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
@@ -153,20 +153,20 @@
 }
 
 .tabBtn:hover {
-  background: #f1f6ed;
-  border-color: #c4d4bd;
-  color: #1c3617;
+  background: #f7f3eb;
+  border-color: #dfd6c5;
+  color: #18381b;
 }
 
 .tabBtnActive {
-  background: #256b3a;
-  border-color: #256b3a;
+  background: #18381b;
+  border-color: #18381b;
   color: #ffffff;
 }
 
 .tabBtnActive:hover {
-  background: #1e592f;
-  border-color: #1e592f;
+  background: #18381b;
+  border-color: #18381b;
   color: #ffffff;
 }
 
@@ -191,7 +191,7 @@
   justify-content: space-between;
   margin-bottom: 20px;
   font-size: 13px;
-  color: #6d7865;
+  color: #666158;
 }
 
 /* Category Grid */
@@ -228,24 +228,24 @@
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border: 1px solid #e1e9dc;
+  border: 1px solid #efe9dc;
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 3px 10px rgba(35, 50, 25, 0.04);
+  box-shadow: 0 3px 10px rgba(24, 56, 27, 0.04);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(35, 50, 25, 0.09);
-  border-color: #b7cead;
+  box-shadow: 0 10px 24px rgba(24, 56, 27, 0.09);
+  border-color: #dfd6c5;
 }
 
 .cardImageLink {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 11;
-  background: linear-gradient(135deg, #eaf2e5 0%, #d8e5d0 100%);
+  background: linear-gradient(135deg, #f7f3eb 0%, #efe9dc 100%);
   position: relative;
   overflow: hidden;
   text-decoration: none;
@@ -270,7 +270,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #648a56;
+  color: #18381b;
 }
 
 .imageFallback svg {
@@ -305,13 +305,13 @@
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
-  color: #172414;
+  color: #18381b;
   letter-spacing: -0.2px;
   transition: color 0.15s;
 }
 
 .categoryTitleLink:hover .categoryTitle {
-  color: #1b632e;
+  color: #18381b;
 }
 
 .countBadge {
@@ -319,8 +319,8 @@
   align-items: center;
   padding: 4px 9px;
   border-radius: 999px;
-  background: #f0f7ec;
-  color: #2a6836;
+  background: #f7f3eb;
+  color: #18381b;
   font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -329,11 +329,11 @@
 .parentNotice {
   margin: 0 0 10px;
   font-size: 11.5px;
-  color: #7b8871;
+  color: #666158;
 }
 
 .parentNotice a {
-  color: #2c693a;
+  color: #18381b;
   text-decoration: none;
   font-weight: 600;
 }
@@ -347,7 +347,7 @@
   margin-top: 8px;
   margin-bottom: 14px;
   padding-top: 10px;
-  border-top: 1px dashed #e4ebe0;
+  border-top: 1px dashed #efe9dc;
 }
 
 .subcatHeading {
@@ -356,7 +356,7 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
-  color: #7b8772;
+  color: #666158;
   margin-bottom: 8px;
 }
 
@@ -372,23 +372,23 @@
   gap: 4px;
   padding: 4px 9px;
   border-radius: 6px;
-  background: #f3f7f0;
-  border: 1px solid #dce8d6;
-  color: #274b24;
+  background: #f7f3eb;
+  border: 1px solid #efe9dc;
+  color: #18381b;
   font-size: 12px;
   text-decoration: none;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .subcatPill:hover {
-  background: #e6f0e0;
-  border-color: #bcd4b2;
-  color: #143011;
+  background: #f7f3eb;
+  border-color: #dfd6c5;
+  color: #18381b;
 }
 
 .subcatCount {
   font-size: 10.5px;
-  color: #6b7e65;
+  color: #666158;
   font-weight: 500;
 }
 
@@ -405,8 +405,8 @@
   width: 100%;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #f4f8f1;
-  color: #1b5b29;
+  background: #f7f3eb;
+  color: #18381b;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -421,7 +421,7 @@
 
 .card:hover .viewBtn,
 .viewBtn:hover {
-  background: #256b3a;
+  background: #18381b;
   color: #ffffff;
 }
 
@@ -436,7 +436,7 @@
   padding: 50px 20px;
   text-align: center;
   background: #ffffff;
-  border: 1px solid #dfe7da;
+  border: 1px solid #efe9dc;
   border-radius: 16px;
   max-width: 580px;
   margin: 30px auto;
@@ -445,12 +445,12 @@
 .stateMessage h2 {
   margin: 0 0 10px;
   font-size: 20px;
-  color: #1a2517;
+  color: #18381b;
 }
 
 .stateMessage p {
   margin: 0;
-  color: #63705b;
+  color: #666158;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -459,7 +459,7 @@
   margin-top: 18px;
   padding: 9px 18px;
   border-radius: 999px;
-  background: #256b3a;
+  background: #18381b;
   color: #ffffff;
   border: none;
   font-size: 13px;
@@ -469,7 +469,7 @@
 }
 
 .stateMessage button:hover {
-  background: #1c532d;
+  background: #18381b;
 }
 
 @media (min-width: 768px) {

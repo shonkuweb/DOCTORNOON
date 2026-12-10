@@ -9,7 +9,7 @@
 .introHint {
   font-size: 13px;
   line-height: 1.6;
-  color: #6a7d71;
+  color: #666158;
   margin: -6px 0 16px;
 }
 
@@ -17,7 +17,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 22px;
-  border: 1px solid #dbe6dd;
+  border: 1px solid #efe9dc;
   border-radius: 14px;
   background: #ffffff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
@@ -44,8 +44,8 @@
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: #edf5ef;
-  color: #26784a;
+  background: #f7f3eb;
+  color: #18381b;
   font-size: 18px;
   flex-shrink: 0;
 }
@@ -54,7 +54,7 @@
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: #1a3225;
+  color: #18381b;
 }
 
 .sectionBadge {
@@ -65,8 +65,8 @@
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 20px;
-  background: #eaf3ed;
-  color: #236841;
+  background: #f7f3eb;
+  color: #18381b;
   letter-spacing: 0.3px;
 }
 
@@ -74,16 +74,16 @@
   margin: 0 0 16px;
   font-size: 12px;
   line-height: 1.5;
-  color: #6e8074;
+  color: #666158;
 }
 
 .emptyNotice {
   margin: 0 0 16px;
   padding: 16px 18px;
-  border: 1px dashed #cedbd1;
+  border: 1px dashed #efe9dc;
   border-radius: 10px;
   background: #fbfdfc;
-  color: #627669;
+  color: #666158;
   font-size: 12.5px;
   line-height: 1.55;
   text-align: center;
@@ -102,7 +102,7 @@
   width: 100%;
   box-sizing: border-box;
   background: #ffffff;
-  border: 1.5px solid #dee7e0;
+  border: 1.5px solid #efe9dc;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -110,7 +110,7 @@
 }
 
 .desktopCard:hover {
-  border-color: #9cbda7;
+  border-color: #dfd6c5;
 }
 
 .desktopCardHeader {
@@ -119,8 +119,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
-  background: #f4f8f5;
-  border-bottom: 1px solid #e2ebe4;
+  background: #f7f3eb;
+  border-bottom: 1px solid #efe9dc;
 }
 
 .cardInfo {
@@ -134,13 +134,13 @@
 .cardLabel {
   font-size: 12px;
   font-weight: 700;
-  color: #1c3326;
+  color: #18381b;
   white-space: nowrap;
 }
 
 .cardUrl {
   font-size: 11px;
-  color: #7b8e81;
+  color: #666158;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -154,7 +154,7 @@
   max-height: 320px;
   min-height: 160px;
   overflow: hidden;
-  background: #eef3ec;
+  background: #f7f3eb;
 }
 
 .desktopImg {
@@ -176,7 +176,7 @@
 .mobileCard {
   box-sizing: border-box;
   background: #ffffff;
-  border: 1.5px solid #dee7e0;
+  border: 1.5px solid #efe9dc;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -186,7 +186,7 @@
 }
 
 .mobileCard:hover {
-  border-color: #9cbda7;
+  border-color: #dfd6c5;
 }
 
 .mobilePreviewWrap {
@@ -194,7 +194,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #eef3ec;
+  background: #f7f3eb;
 }
 
 .mobileImg {
@@ -210,8 +210,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 10px 12px;
-  background: #f4f8f5;
-  border-top: 1px solid #e2ebe4;
+  background: #f7f3eb;
+  border-top: 1px solid #efe9dc;
 }
 
 .cardActions {
@@ -225,18 +225,18 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid #d5dfd7;
+  border: 1px solid #efe9dc;
   background: #ffffff;
-  color: #4a5d51;
+  color: #18381b;
   border-radius: 7px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .actionButton:hover:not(:disabled) {
-  background: #f0f7f2;
-  border-color: #26784a;
-  color: #26784a;
+  background: #f7f3eb;
+  border-color: #18381b;
+  color: #18381b;
 }
 
 .actionButton:disabled {
@@ -264,24 +264,24 @@
   padding: 22px 18px;
   width: 100%;
   box-sizing: border-box;
-  border: 2px dashed #c9d8ce;
+  border: 2px dashed #efe9dc;
   border-radius: 12px;
   background: #f8faf8;
   cursor: pointer;
   transition: all 0.15s ease;
   text-align: center;
-  color: #556c5e;
+  color: #666158;
 }
 
 .dropzone:hover {
-  border-color: #26784a;
-  background: #f0f7f2;
+  border-color: #18381b;
+  background: #f7f3eb;
 }
 
 .dropzoneDragging {
-  border-color: #26784a !important;
-  background: #eaf5ee !important;
-  box-shadow: 0 0 0 4px rgba(38, 120, 74, 0.18);
+  border-color: #18381b !important;
+  background: #f7f3eb !important;
+  box-shadow: 0 0 0 4px rgba(24, 56, 27, 0.18);
 }
 
 .dropzoneIcon {
@@ -290,22 +290,22 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e3eee6;
-  color: #26784a;
+  background: #efe9dc;
+  color: #18381b;
   font-size: 20px;
 }
 
 .dropzoneText strong {
   display: block;
   font-size: 13px;
-  color: #203528;
+  color: #18381b;
   margin-bottom: 3px;
 }
 
 .dropzoneText span {
   display: block;
   font-size: 11px;
-  color: #788a7e;
+  color: #666158;
 }
 
 .fileInputHidden {

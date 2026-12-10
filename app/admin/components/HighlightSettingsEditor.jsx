@@ -130,18 +130,18 @@ export default function HighlightSettingsEditor({ onSavingChange }) {
             <section
               key={key}
               style={{
-                border: "1px solid #dce6df",
+                border: "1px solid #efe9dc",
                 borderRadius: 12,
                 padding: 16,
                 background: "#fafcfa",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                <strong style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: "#1c3829" }}>
-                  <FiList aria-hidden="true" style={{ color: "#26784a" }} />
+                <strong style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: "#18381b" }}>
+                  <FiList aria-hidden="true" style={{ color: "#18381b" }} />
                   {label}
                 </strong>
-                <span style={{ fontSize: 11, color: "#687a6e" }}>
+                <span style={{ fontSize: 11, color: "#666158" }}>
                   {list.length} {list.length === 1 ? "option" : "options"}
                 </span>
               </div>
@@ -186,12 +186,12 @@ export default function HighlightSettingsEditor({ onSavingChange }) {
                         gap: 10,
                         padding: "8px 12px",
                         background: "#fff",
-                        border: "1px solid #e2ebe4",
+                        border: "1px solid #efe9dc",
                         borderRadius: 8,
                         fontSize: 13,
                       }}
                     >
-                      <span style={{ color: "#223b2c", overflowWrap: "anywhere" }}>{item}</span>
+                      <span style={{ color: "#18381b", overflowWrap: "anywhere" }}>{item}</span>
                       <button
                         type="button"
                         onClick={() => removeOption(key, item)}
@@ -213,7 +213,7 @@ export default function HighlightSettingsEditor({ onSavingChange }) {
                   ))}
                 </ul>
               ) : (
-                <p style={{ margin: 0, fontSize: 12, color: "#7d8b81", fontStyle: "italic" }}>
+                <p style={{ margin: 0, fontSize: 12, color: "#666158", fontStyle: "italic" }}>
                   No options configured yet. Add one above.
                 </p>
               )}

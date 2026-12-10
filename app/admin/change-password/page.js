@@ -62,14 +62,14 @@ export default function ChangePasswordPage() {
       
       {message.text && (
         <div style={{ 
-          background: message.type === 'error' ? 'rgba(255, 59, 48, 0.1)' : 'rgba(52, 199, 89, 0.1)', 
-          color: message.type === 'error' ? '#ff3b30' : '#34c759', 
+          background: message.type === 'error' ? 'rgba(255, 59, 48, 0.1)' : 'rgba(24, 56, 27, 0.1)', 
+          color: message.type === 'error' ? '#ff3b30' : '#18381b', 
           padding: '12px 16px', 
           borderRadius: '12px', 
           marginBottom: '24px', 
           fontSize: '0.95rem',
           fontWeight: '500',
-          border: `1px solid ${message.type === 'error' ? 'rgba(255, 59, 48, 0.2)' : 'rgba(52, 199, 89, 0.2)'}`
+          border: `1px solid ${message.type === 'error' ? 'rgba(255, 59, 48, 0.2)' : 'rgba(24, 56, 27, 0.2)'}`
         }}>
           {message.text}
         </div>
@@ -126,7 +126,7 @@ export default function ChangePasswordPage() {
             type="submit"
             disabled={loading}
             style={{
-              flex: 1, padding: '12px', background: loading ? '#2c8f3e' : '#1f6b2c', color: 'white', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: '600', transition: 'all 0.2s ease'
+              flex: 1, padding: '12px', background: loading ? '#18381b' : '#18381b', color: 'white', border: 'none', borderRadius: '8px', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: '600', transition: 'all 0.2s ease'
             }}
           >
             {loading ? 'Updating...' : 'Change Password'}

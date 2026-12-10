@@ -19,8 +19,9 @@ test('section starts hidden without sample videos', () => {
   assert.throws(()=>validateVideoSection({...defaultVideoSection,enabled:true}));
 });
 test('saved videos and order are retained when the section is disabled', () => {
-  const config=validateVideoSection({enabled:false,title:' Nursery videos ',videos:[video,{...video,id:'video-2',title:'Second video'}]});
+  const config=validateVideoSection({enabled:false,title:' Nursery videos ',videos:[video,{...video,id:'video-2',title:'Second video',instaUsername:'doctornoon.in',duration:'0:28'}]});
   assert.equal(config.title,'Nursery videos');assert.equal(config.videos.length,2);assert.equal(config.videos[1].id,'video-2');
+  assert.equal(config.videos[1].instaUsername,'@doctornoon.in');assert.equal(config.videos[1].duration,'0:28');
 });
 test('invalid captions, duplicate IDs and unsafe covers are rejected', () => {
   assert.throws(()=>validateVideoSection({enabled:true,title:'Videos',videos:[video,video]}));

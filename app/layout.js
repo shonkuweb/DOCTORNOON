@@ -2,15 +2,16 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { business, siteUrl } from "../lib/business.mjs";
 
-const description = `${business.name} in ${business.locality}, ${business.region}. Explore our plant collection and shop online. Contact ${business.phoneDisplay}.`;
+const description = `${business.name} — Power of Ayurveda. AYUSH Certified natural oral detox and Ayurvedic care formulas. Contact ${business.phoneDisplay}.`;
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${business.name} | Plants in ${business.locality}, ${business.region}`, template: `%s | ${business.name}` },
+  title: { default: `${business.name} | Power of Ayurveda — Natural Oral Care`, template: `%s | ${business.name}` },
   description,
-  keywords: [business.name, `${business.locality} nursery`, 'plant nursery West Bengal', 'buy plants online', 'garden plants'],
+  keywords: [business.name, 'Ayurvedic oral care', 'natural oral detox', 'Laung Shakti', 'Ayurvedic tooth powder'],
   authors: [{ name: business.name }], creator: business.name, publisher: business.name,
   alternates: { canonical: siteUrl },
-  openGraph: { title: business.name, description, url: siteUrl, siteName: business.name, locale: 'en_IN', type: 'website', images: [{ url: business.logo, width: 2048, height: 683, alt: business.name }] },
+  icons: { icon: business.logo, apple: business.logo },
+  openGraph: { title: business.name, description, url: siteUrl, siteName: business.name, locale: 'en_IN', type: 'website', images: [{ url: business.logo, width: 256, height: 256, alt: business.name }] },
   twitter: { card: 'summary_large_image', title: business.name, description, images: [business.logo] },
   robots: { index: true, follow: true },
 };

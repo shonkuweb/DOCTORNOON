@@ -17,9 +17,9 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>2. Product Information &amp; Live Plant Variations</h2>
+        <h2>2. Product Information &amp; Natural Variations</h2>
         <p>
-          We strive to display accurate photographs, growth sizes, and descriptions. Because plants are living botanical products, minor variations in height, branching, leaf count, and seasonal flowering stage are natural and expected. Customers may also view verified real nursery images via the <strong>Product Review</strong> button on product pages where available.
+          We strive to display accurate photographs, ingredient details, and descriptions. Because our products use natural herbal and Ayurvedic ingredients, minor variations in color or aroma between batches are natural and expected. Customers may also view verified real product images via the <strong>Product Review</strong> button on product pages where available.
         </p>
       </section>
 

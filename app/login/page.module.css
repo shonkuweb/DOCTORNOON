@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   padding: 32px 16px 48px;
-  background: linear-gradient(180deg, #f7fbf8 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #f7f3eb 0%, #ffffff 100%);
 }
 
 .authCard {
@@ -14,7 +14,7 @@
   border-radius: 24px;
   padding: 36px 32px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e2f0e4;
+  border: 1px solid #f7f3eb;
 }
 
 @media (max-width: 480px) {
@@ -31,8 +31,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #eef7f0;
-  color: #1f6b2c;
+  background: #f7f3eb;
+  color: #18381b;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -57,7 +57,7 @@
 
 .tabSwitch {
   display: flex;
-  background: #f1f5f2;
+  background: #f7f3eb;
   border-radius: 14px;
   padding: 4px;
   margin-bottom: 24px;
@@ -80,7 +80,7 @@
 
 .tabBtn.active {
   background: #ffffff;
-  color: #1f6b2c;
+  color: #18381b;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
@@ -102,9 +102,9 @@
 }
 
 .alertSuccess {
-  background: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
+  background: #f7f3eb;
+  color: #18381b;
+  border: 1px solid #efe9dc;
 }
 
 .form {
@@ -136,8 +136,8 @@
 }
 
 .phoneInputWrap:focus-within {
-  border-color: #1f6b2c;
-  box-shadow: 0 0 0 3px rgba(31, 107, 44, 0.12);
+  border-color: #18381b;
+  box-shadow: 0 0 0 3px rgba(24, 56, 27, 0.12);
 }
 
 .phonePrefix {
@@ -181,8 +181,8 @@
 }
 
 .input:focus {
-  border-color: #1f6b2c;
-  box-shadow: 0 0 0 3px rgba(31, 107, 44, 0.12);
+  border-color: #18381b;
+  box-shadow: 0 0 0 3px rgba(24, 56, 27, 0.12);
 }
 
 .passwordToggle {
@@ -206,7 +206,7 @@
 
 .submitBtn {
   margin-top: 6px;
-  background: linear-gradient(135deg, #2b933f 0%, #1a5c24 100%);
+  background: linear-gradient(135deg, #18381b 0%, #18381b 100%);
   color: #ffffff;
   border: none;
   padding: 14px 20px;
@@ -218,14 +218,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(31, 107, 44, 0.25);
+  box-shadow: 0 4px 14px rgba(24, 56, 27, 0.25);
   transition: transform 0.18s, box-shadow 0.18s;
   font-family: inherit;
 }
 
 .submitBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(31, 107, 44, 0.35);
+  box-shadow: 0 6px 20px rgba(24, 56, 27, 0.35);
 }
 
 .submitBtn:disabled {
@@ -241,7 +241,7 @@
 }
 
 .footerLink {
-  color: #1f6b2c;
+  color: #18381b;
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;

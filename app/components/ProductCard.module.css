@@ -1,61 +1,29 @@
-.card { display: flex; flex-direction: column; min-width: 0; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 18px #183b2010; }
-.imageLink { display: block; position: relative; aspect-ratio: 1; width: 100%; background: #f0f3ef; overflow: hidden; color: #809584; text-decoration: none; }
+.card { display: flex; flex-direction: column; min-width: 0; background: #ffffff; border: 1px solid #e8dfd0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(24, 56, 27, 0.04); }
+.imageLink { display: block; position: relative; aspect-ratio: 1; width: 100%; background: #f4efe6; overflow: hidden; color: #666158; text-decoration: none; }
 .imageLink img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.noImage { display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 11px; }
-.noImage svg { width: 32px; height: 32px; }
-.discount { position: absolute; left: 8px; top: 8px; padding: 5px 8px; border-radius: 999px; color: #fff; background: #E91E8C; font-size: 11px; font-weight: 700; }
-.info { display: flex; flex-direction: column; gap: 10px; padding: 11px 10px 12px; flex: 1; }
-.title { color: #222; font-size: 13px; font-weight: 600; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
-.prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; line-height: 1.4; }
-.prices strong { color: #222; font-size: 14px; }
-.prices del { color: #999; font-size: 11px; }
-.add { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 38px; margin-top: auto; padding: 10px 5px; border: 0; border-radius: 6px; background: #E91E8C; color: #fff; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; }
-.add:hover { background: #d0177b; }
+.noImage { display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 11px; }
+.noImage svg { width: 28px; height: 28px; }
+.discount { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; color: #18381b; background: #efe9dc; font-size: 10.5px; font-weight: 700; }
+.info { display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 14px; flex: 1; }
+.title { color: #18381b; font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
+.prices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; line-height: 1.4; }
+.prices strong { color: #18381b; font-size: 15px; font-weight: 800; }
+.prices del { color: #9b958a; font-size: 11.5px; }
+.add { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 36px; margin-top: auto; padding: 8px 12px; border: 0; border-radius: 999px; background: #18381b; color: #ffffff; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; transition: background-color 0.15s ease; }
+.add:hover { background: #18381b; }
 .add:disabled { color: #aaa; background: #f0f0f0; cursor: default; }
-.card a:focus-visible, .add:focus-visible { outline: 3px solid #247346; outline-offset: -3px; }
-@media (max-width: 360px) { .info { padding: 10px 8px; } .prices strong { font-size: 12px; } .prices del { font-size: 10px; } }
+.card a:focus-visible, .add:focus-visible { outline: 2px solid #18381b; outline-offset: -2px; }
+@media (max-width: 360px) { .info { padding: 10px; } .prices strong { font-size: 13px; } .prices del { font-size: 10.5px; } }
 @media (min-width: 768px) {
   .card {
-    border-radius: 14px;
-    width: 100%;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
   .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(24, 59, 32, 0.12);
-  }
-  .imageLink img {
-    transition: transform 0.35s ease;
-  }
-  .card:hover .imageLink img {
-    transform: scale(1.04);
+    transform: translateY(-2px);
+    border-color: #d4cbb9;
+    box-shadow: 0 8px 20px rgba(24, 56, 27, 0.08);
   }
   .info {
-    padding: 11px 12px 13px;
-    gap: 8px;
-  }
-  .title {
-    font-size: 13.5px;
-    line-height: 1.35;
-    transition: color 0.15s;
-  }
-  .title:hover {
-    color: #1f6b2c;
-  }
-  .prices strong {
-    font-size: 15px;
-  }
-  .prices del {
-    font-size: 11.5px;
-  }
-  .add {
-    min-height: 36px;
-    font-size: 12.5px;
-    padding: 8px 10px;
-    border-radius: 7px;
-    transition: background-color 0.15s, transform 0.15s;
-  }
-  .add:hover:not(:disabled) {
-    transform: translateY(-1px);
+    padding: 12px 14px 14px;
   }
 }

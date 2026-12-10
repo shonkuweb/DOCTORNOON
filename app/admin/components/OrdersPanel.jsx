@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiCheck, FiDownload, FiPhone, FiRefreshCw, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
-import { FaLeaf } from "react-icons/fa";
+import { FiCheck, FiDownload, FiPackage, FiPhone, FiRefreshCw, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
 import { orderStages, orderStageIndex } from "../../../lib/order-status.mjs";
 import styles from "./OrdersPanel.module.css";
 const money = value => `₹${(value / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -94,7 +93,7 @@ export default function OrdersPanel({ active }) {
     {loading?<p className={styles.empty} role="status">Loading paid orders…</p>:error?<div className={styles.empty}><p role="alert">{error}</p>{needsLogin&&<Link href="/admin/login">Sign in again</Link>}</div>:!orders.length?<div className={styles.empty}><FiShoppingBag aria-hidden="true" /><h2>No paid orders yet</h2><p>Orders appear here after payment is confirmed.</p></div>:<><p className={styles.count}>{orders.length} paid {orders.length===1?'order':'orders'}</p><div className={styles.list}>{orders.map(order=>{const stage=orderStageIndex(order.fulfillmentStatus);const initials=order.customerName.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join('').toUpperCase();return <article key={order.id} className={styles.card}>
       <button type="button" className={styles.cardOpen} aria-label={`View order ${order.receipt} for ${order.customerName}`} aria-haspopup="dialog" onClick={event=>{trigger.current=event.currentTarget;setSelectedId(order.id);}} />
       <div className={styles.cardHeader}>
-        <div><strong title={order.receipt}>#{order.receipt}</strong> · <span style={{ fontSize: '0.8rem', fontWeight: 600, color: order.courier === 'bluedart' ? '#2563eb' : '#059669' }}>{order.courier === 'bluedart' ? '⚡ Blue Dart' : '📦 DTDC'}</span><br /><span>{date(order.paidAt)}</span></div>
+        <div><strong title={order.receipt}>#{order.receipt}</strong> · <span style={{ fontSize: '0.8rem', fontWeight: 600, color: order.courier === 'bluedart' ? '#2563eb' : '#18381b' }}>{order.courier === 'bluedart' ? '⚡ Blue Dart' : '📦 DTDC'}</span><br /><span>{date(order.paidAt)}</span></div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <strong>{money(order.total)}</strong>
           {order.fulfillmentStatus === 'Delivered' && (
@@ -120,7 +119,7 @@ export default function OrdersPanel({ active }) {
         </div>
       </div>
       <div className={styles.buyer}><span className={styles.avatar}>{initials}</span><div><strong>{order.customerName}</strong><span><FiPhone aria-hidden="true" />{order.phone}</span></div>{order.paymentMode==='test'&&<em>Test</em>}</div>
-      <div className={styles.preview}><h3>ORDER ITEMS:</h3>{order.items.slice(0,2).map((item,index)=><p key={index}><FaLeaf aria-hidden="true" /><span>{item.title} (Qty: {item.qty}, {money(item.unitAmount)} each)</span></p>)}{order.items.length>2&&<span className={styles.more}>+{order.items.length-2} more items</span>}</div>
+      <div className={styles.preview}><h3>ORDER ITEMS:</h3>{order.items.slice(0,2).map((item,index)=><p key={index}><FiPackage aria-hidden="true" /><span>{item.title} (Qty: {item.qty}, {money(item.unitAmount)} each)</span></p>)}{order.items.length>2&&<span className={styles.more}>+{order.items.length-2} more items</span>}</div>
       <div className={styles.statusHeading}><h3>ORDER STATUS</h3><span className={styles.badge}><i aria-hidden="true" />{orderStages[stage].badge}</span></div>
       <OrderProgress stage={stage} />
     </article>;})}</div></>}

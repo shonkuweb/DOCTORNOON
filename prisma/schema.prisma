@@ -227,7 +227,7 @@ model BlogPost {
   content     String
   coverImage  String?
   category    String?  @default("Plant Care")
-  author      String?  @default("SabujKuthi Nursery")
+  author      String?  @default("Doctor Noon")
   isPublished Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

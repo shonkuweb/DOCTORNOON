@@ -14,13 +14,13 @@
   align-items: center;
   gap: 8px;
   font-size: 12.5px;
-  color: #7b8e81;
+  color: #666158;
   margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
 .breadcrumbs a {
-  color: #26784a;
+  color: #18381b;
   text-decoration: none;
 }
 
@@ -34,8 +34,8 @@
   gap: 6px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(38, 120, 74, 0.1);
-  color: #1a5c36;
+  background: rgba(24, 56, 27, 0.1);
+  color: #18381b;
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -46,7 +46,7 @@
 .title {
   font-size: clamp(26px, 3.2vw, 40px);
   font-weight: 800;
-  color: #13341d;
+  color: #18381b;
   line-height: 1.28;
   margin: 0 0 16px;
   letter-spacing: -0.02em;
@@ -57,7 +57,7 @@
   align-items: center;
   gap: 16px;
   font-size: 13px;
-  color: #6a7f72;
+  color: #666158;
   flex-wrap: wrap;
 }
 
@@ -74,7 +74,7 @@
   overflow: hidden;
   margin-bottom: 36px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  background: #eaf1ec;
+  background: #f7f3eb;
 }
 
 .coverBox img {
@@ -85,12 +85,12 @@
 
 .articleBody {
   background: #ffffff;
-  border: 1px solid #e1ece4;
+  border: 1px solid #efe9dc;
   border-radius: 18px;
   padding: 36px clamp(20px, 4vw, 48px);
-  box-shadow: 0 4px 20px rgba(27, 77, 40, 0.04);
+  box-shadow: 0 4px 20px rgba(24, 56, 27, 0.04);
   line-height: 1.8;
-  color: #253e2c;
+  color: #18381b;
   font-size: 16px;
   margin-bottom: 36px;
 }
@@ -98,16 +98,16 @@
 .articleBody h2 {
   font-size: 22px;
   font-weight: 700;
-  color: #15381f;
+  color: #18381b;
   margin: 32px 0 14px;
-  border-left: 3px solid #26784a;
+  border-left: 3px solid #18381b;
   padding-left: 12px;
 }
 
 .articleBody h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #1a4225;
+  color: #18381b;
   margin: 26px 0 12px;
 }
 
@@ -129,8 +129,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  background: #f0f7f2;
-  border: 1px solid #d4e7d9;
+  background: #f7f3eb;
+  border: 1px solid #efe9dc;
   border-radius: 14px;
   gap: 16px;
   flex-wrap: wrap;
@@ -139,7 +139,7 @@
 
 .shareBox strong {
   font-size: 14.5px;
-  color: #173b22;
+  color: #18381b;
 }
 
 .whatsappShare {
@@ -148,19 +148,19 @@
   gap: 8px;
   padding: 10px 18px;
   border-radius: 8px;
-  background: #25d366;
+  background: #18381b;
   color: #ffffff;
   font-weight: 700;
   font-size: 13.5px;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+  box-shadow: 0 2px 8px rgba(24, 56, 27, 0.3);
 }
 
 .backLink {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #26784a;
+  color: #18381b;
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;

@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { FiX, FiMinus, FiPlus, FiTrash2, FiShoppingBag, FiArrowRight, FiCheckCircle } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiMinus, FiPlus, FiShoppingBag, FiShoppingCart, FiTrash2 } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
 import { useStoreSettings } from "../context/StoreSettingsContext";
-import DiscountNudgeBanner from "./DiscountNudgeBanner";
 import { calculateDiscount } from "../../lib/discounts.mjs";
+import { LeafIcon, ShieldCheckBadgeIcon, TruckBadgeIcon } from "./AyurvedicIcons";
 
 export default function CartSidebar() {
   const { items: cartItems, updateQty, removeItem, isSidebarOpen, setIsSidebarOpen } = useCart();
@@ -19,12 +19,16 @@ export default function CartSidebar() {
   const itemCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
   const subtotal = cartItems.reduce((sum, i) => sum + toAmount(i.price) * i.qty, 0);
   const threshold = deliverySettings?.freeDeliveryThreshold ?? 3999;
-  const progressPercent = threshold > 0 ? Math.min(100, Math.round((subtotal / threshold) * 100)) : 100;
-  const isFreeDelivery = threshold > 0 && subtotal >= threshold;
+  const isFreeDelivery = threshold <= 0 || subtotal >= threshold || cartItems.every((i) => i.isPreviewOnly);
 
   const discountRule = offersSettings?.discountRule;
-  const discountRupees = calculateDiscount(subtotal, discountRule);
-  const estimatedTotal = Math.max(0, subtotal - discountRupees);
+  const ruleDiscount = calculateDiscount(subtotal, discountRule);
+  const mrpSavings = cartItems.reduce((sum, item) => {
+    const oldVal = toAmount(item.oldPrice || 0);
+    const priceVal = toAmount(item.price || 0);
+    return oldVal > priceVal ? sum + (oldVal - priceVal) * item.qty : sum;
+  }, 0);
+  const estimatedTotal = Math.max(0, subtotal - ruleDiscount);
 
   return (
     <>
@@ -35,151 +39,168 @@ export default function CartSidebar() {
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
-      <aside className={`cart-sidebar-modern ${isSidebarOpen ? "open" : ""}`} aria-label="Shopping Cart">
-        {/* Cart Header */}
-        <div className="cart-sidebar-head">
-          <div className="cart-title">
-            <div className="cart-title-icon-box">
-              <FiShoppingBag className="cart-title-icon" />
-            </div>
-            <div className="cart-title-text">
-              <strong>Your Cart</strong>
-              <span className="cart-item-count-pill">{itemCount} {itemCount === 1 ? 'item' : 'items'}</span>
-            </div>
-          </div>
+      <aside className={`cart-sidebar-modern dn-cart-drawer ${isSidebarOpen ? "open" : ""}`} aria-label="Shopping Cart">
+        <div className="dn-cart-top-strip">
+          <span><LeafIcon size={13} /> AYUSH CERTIFIED</span>
+          <span className="dn-cart-top-sep" aria-hidden="true">|</span>
+          <span><TruckBadgeIcon size={14} /> Free Delivery &amp; COD</span>
+        </div>
+
+        <div className="dn-cart-header">
           <button
             type="button"
-            className="close-btn-modern"
+            className="dn-cart-back-btn"
             aria-label="Close cart"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <FiX />
+            <FiArrowLeft />
           </button>
+          <div className="dn-cart-brand">
+            <strong>DOCTOR NOON<sup>®</sup></strong>
+            <small>POWER OF AYURVEDA</small>
+          </div>
+          <span className="dn-cart-header-spacer" aria-hidden="true" />
         </div>
 
-        {/* Free Delivery Bar */}
-        {cartItems.length > 0 && threshold > 0 && (
-          <div className="cart-delivery-banner">
-            <div className="delivery-banner-text">
-              {isFreeDelivery ? (
-                <span className="free-shipping-unlocked">
-                  <FiCheckCircle className="check-icon" /> You have unlocked <strong>FREE Delivery!</strong>
-                </span>
-              ) : (
-                <span>
-                  Add <strong>₹{(threshold - subtotal).toFixed(0)}</strong> more for <strong>FREE Delivery</strong>
-                </span>
-              )}
-            </div>
-            <div className="delivery-progress-track">
-              <div
-                className={`delivery-progress-fill ${isFreeDelivery ? 'complete' : ''}`}
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
+        <div className="dn-cart-hero-title">
+          <span className="dn-cart-bag-badge">
+            <FiShoppingBag aria-hidden="true" />
+          </span>
+          <div>
+            <h2>Your Cart</h2>
+            <p>{itemCount} {itemCount === 1 ? "item" : "items"} in your cart</p>
           </div>
-        )}
+        </div>
 
-        {/* Discount Nudge Banner */}
-        {cartItems.length > 0 && (
-          <div style={{ padding: '0.5rem 1rem 0' }}>
-            <DiscountNudgeBanner subtotal={subtotal} onCtaClick={() => setIsSidebarOpen(false)} />
-          </div>
-        )}
-
-        {/* Cart Body / Items */}
-        <div className="cart-sidebar-body">
+        <div className="dn-cart-body">
           {cartItems.length === 0 ? (
-            <div className="empty-cart-modern">
-              <div className="empty-cart-icon-bg">
-                <FiShoppingBag className="empty-cart-icon" />
+            <div className="dn-empty-cart">
+              <div className="dn-empty-cart-icon">
+                <FiShoppingBag />
               </div>
               <h3>Your cart is empty</h3>
-              <p>Explore our beautiful nursery collection and bring home your favorite plants!</p>
+              <p>Explore our Ayurvedic products and add your favorites.</p>
               <Link
                 href="/collection"
-                className="btn-modern-primary mt-4"
+                className="dn-cart-checkout-btn"
                 onClick={() => setIsSidebarOpen(false)}
               >
-                Browse Plants <FiArrowRight />
+                <span>Browse Products</span>
+                <FiArrowRight />
               </Link>
             </div>
           ) : (
-            <div className="cart-items-list">
-              {cartItems.map((item) => (
-                <article className="cart-item-modern" key={`${item.slug}-${item.variant || 'base'}`}>
-                  <div
-                    className={`cart-item-img ${item.imageClass || ''}`}
-                    style={item.image ? { backgroundImage: `url(${item.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
-                  />
-                  <div className="cart-item-details">
-                    <div className="cart-item-header">
-                      <p className="cart-item-title">{item.title}</p>
-                      <button
-                        type="button"
-                        className="cart-item-remove"
-                        aria-label={`Remove ${item.title} from cart`}
-                        onClick={() => removeItem(item.slug, item.variant)}
-                        title="Remove item"
-                      >
-                        <FiTrash2 />
-                      </button>
-                    </div>
-                    {item.variant && <span className="cart-item-variant">Variant: {item.variant}</span>}
-                    <div className="cart-item-bottom">
-                      <strong className="cart-item-price">₹{toAmount(item.price).toLocaleString('en-IN')}</strong>
-                      <div className="qty-control-modern" aria-label="Item quantity controls">
-                        <button
-                          type="button"
-                          aria-label="Decrease quantity"
-                          onClick={() => updateQty(item.slug, item.variant, item.qty - 1)}
-                        >
-                          <FiMinus />
-                        </button>
-                        <span>{item.qty}</span>
-                        <button
-                          type="button"
-                          aria-label="Increase quantity"
-                          onClick={() => updateQty(item.slug, item.variant, item.qty + 1)}
-                        >
-                          <FiPlus />
-                        </button>
+            <>
+              <div className="dn-cart-items-list">
+                {cartItems.map((item) => {
+                  const unitPrice = toAmount(item.price);
+                  const oldPrice = toAmount(item.oldPrice || 0);
+                  const discount = oldPrice > unitPrice ? Math.round(((oldPrice - unitPrice) / oldPrice) * 100) : 0;
+                  return (
+                    <article className="dn-cart-item-card" key={`${item.slug}-${item.variant || "base"}`}>
+                      {item.image ? (
+                        <img src={item.image} alt={item.title} className="dn-cart-item-thumb" />
+                      ) : (
+                        <div className="dn-cart-item-thumb dn-cart-item-thumb-empty">
+                          <LeafIcon size={22} />
+                        </div>
+                      )}
+                      <div className="dn-cart-item-info">
+                        <div className="dn-cart-item-head">
+                          <div>
+                            <p className="dn-cart-item-title">{item.title}</p>
+                            <span className="dn-cart-item-sub">
+                              {item.variant ? `Variant: ${item.variant}` : item.subtitle || "Ayurvedic Product"}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            className="dn-cart-remove-btn"
+                            aria-label={`Remove ${item.title} from cart`}
+                            onClick={() => removeItem(item.slug, item.variant)}
+                          >
+                            <FiTrash2 />
+                          </button>
+                        </div>
+
+                        <div className="dn-cart-item-price-row">
+                          <strong>₹{unitPrice.toLocaleString("en-IN")}</strong>
+                          {oldPrice > unitPrice && <del>₹{oldPrice.toLocaleString("en-IN")}</del>}
+                          {discount > 0 && <span className="dn-cart-off-badge">{discount}% OFF</span>}
+                        </div>
+
+                        <div className="dn-cart-qty-pill" aria-label="Item quantity controls">
+                          <button
+                            type="button"
+                            aria-label="Decrease quantity"
+                            onClick={() => updateQty(item.slug, item.variant, item.qty - 1)}
+                          >
+                            <FiMinus />
+                          </button>
+                          <span>{item.qty}</span>
+                          <button
+                            type="button"
+                            aria-label="Increase quantity"
+                            onClick={() => updateQty(item.slug, item.variant, item.qty + 1)}
+                          >
+                            <FiPlus />
+                          </button>
+                        </div>
                       </div>
-                    </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              <div className="dn-cart-summary-card">
+                <div className="dn-cart-summary-row">
+                  <span>Item Total ({itemCount})</span>
+                  <strong>₹{subtotal.toLocaleString("en-IN")}</strong>
+                </div>
+                {(ruleDiscount > 0 || mrpSavings > 0) && (
+                  <div className="dn-cart-summary-row dn-cart-discount-row">
+                    <span>{ruleDiscount > 0 ? "Discount" : "MRP Savings"}</span>
+                    <strong>- ₹{(ruleDiscount > 0 ? ruleDiscount : mrpSavings).toLocaleString("en-IN")}</strong>
                   </div>
-                </article>
-              ))}
-            </div>
+                )}
+                <div className="dn-cart-summary-row dn-cart-delivery-row">
+                  <span>Delivery</span>
+                  <strong>{isFreeDelivery ? "Free" : "At checkout"}</strong>
+                </div>
+                <div className="dn-cart-total-highlight">
+                  <span>Total Payable</span>
+                  <strong>₹{estimatedTotal.toLocaleString("en-IN")}</strong>
+                </div>
+              </div>
+
+              <div className="dn-cart-trust-strip">
+                <div>
+                  <LeafIcon size={20} />
+                  <span>Ayush<br />Certified</span>
+                </div>
+                <div>
+                  <TruckBadgeIcon size={20} />
+                  <span>Free Delivery<br />&amp; COD</span>
+                </div>
+                <div>
+                  <ShieldCheckBadgeIcon size={20} />
+                  <span>100%<br />Ayurvedic</span>
+                </div>
+              </div>
+            </>
           )}
         </div>
 
-        {/* Cart Sticky Footer - Always Fully Visible on Mobile */}
         {cartItems.length > 0 && (
-          <div className="cart-sidebar-footer">
-            <div className="cart-subtotal-row">
-              <span className="cart-subtotal-label">Subtotal</span>
-              <strong className="cart-subtotal-val">₹{subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-            </div>
-            {discountRupees > 0 && (
-              <div className="cart-subtotal-row" style={{ color: '#16a34a' }}>
-                <span className="cart-subtotal-label">Discount ({discountRule?.title || 'Offer'})</span>
-                <strong className="cart-subtotal-val">-₹{discountRupees.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-              </div>
-            )}
-            {discountRupees > 0 && (
-              <div className="cart-subtotal-row" style={{ fontWeight: 700, fontSize: '1.05rem', borderTop: '1px dashed #e2e8f0', paddingTop: '0.4rem', marginTop: '0.2rem' }}>
-                <span className="cart-subtotal-label">Estimated Total</span>
-                <strong className="cart-subtotal-val">₹{estimatedTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-              </div>
-            )}
-            <p className="tax-shipping-note">Taxes and delivery calculated at checkout.</p>
+          <div className="dn-cart-footer">
             <Link
               href="/checkout"
-              className="btn-modern-primary btn-checkout-action full-width"
+              className="dn-cart-checkout-btn"
               onClick={() => setIsSidebarOpen(false)}
             >
+              <FiShoppingCart aria-hidden="true" />
               <span>Proceed to Checkout</span>
-              <FiArrowRight className="checkout-arrow" />
+              <FiArrowRight aria-hidden="true" />
             </Link>
           </div>
         )}

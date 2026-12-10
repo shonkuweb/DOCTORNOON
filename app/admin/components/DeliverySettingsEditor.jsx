@@ -110,7 +110,7 @@ export default function DeliverySettingsEditor({ onSavingChange }) {
                 }}
               />
               <p className={styles.hint} style={{ marginTop: -16, marginBottom: 16 }}>
-                Standard shipping. Takes 5–8 days, plant condition is good.
+                Standard shipping. Takes 5–8 days, product condition is good.
               </p>
             </div>
 
@@ -162,14 +162,14 @@ export default function DeliverySettingsEditor({ onSavingChange }) {
           <div className={styles.visibility} style={{ marginTop: 8 }}>
             <div>
               <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <FiTruck aria-hidden="true" style={{ color: "#26784a" }} /> Active Courier Rules Preview
+                <FiTruck aria-hidden="true" style={{ color: "#18381b" }} /> Active Courier Rules Preview
               </label>
-              <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.6, color: "#2a4334" }}>
+              <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.6, color: "#18381b" }}>
                 <p style={{ margin: "0 0 6px" }}>
                   <strong>📦 DTDC Standard:</strong> ₹{dtdcCharge.toLocaleString("en-IN")} {threshold > 0 ? `(FREE on orders ₹${threshold.toLocaleString("en-IN")}+)` : "(FREE on all orders)"} · Takes more time, condition is good.
                 </p>
                 <p style={{ margin: 0 }}>
-                  <strong>⚡ Blue Dart Express:</strong> ₹{bluedartCharge.toLocaleString("en-IN")} {threshold > 0 ? `(Upgrade for ₹${Math.max(0, bluedartCharge - dtdcCharge).toLocaleString("en-IN")} on orders ₹${threshold.toLocaleString("en-IN")}+)` : `(₹${Math.max(0, bluedartCharge - dtdcCharge).toLocaleString("en-IN")} on all orders)`} · Fast delivery & great plant quality.
+                  <strong>⚡ Blue Dart Express:</strong> ₹{bluedartCharge.toLocaleString("en-IN")} {threshold > 0 ? `(Upgrade for ₹${Math.max(0, bluedartCharge - dtdcCharge).toLocaleString("en-IN")} on orders ₹${threshold.toLocaleString("en-IN")}+)` : `(₹${Math.max(0, bluedartCharge - dtdcCharge).toLocaleString("en-IN")} on all orders)`} · Fast delivery & great product quality.
                 </p>
               </div>
             </div>

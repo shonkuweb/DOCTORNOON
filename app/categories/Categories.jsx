@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { FaLeaf } from "react-icons/fa";
-import { FiArrowRight, FiSearch, FiX, FiLayers } from "react-icons/fi";
+import { FiArrowRight, FiGrid, FiSearch, FiX, FiLayers } from "react-icons/fi";
 import { useCategoryCatalog } from "../hooks/useCategories";
 import { useCart } from "../context/CartContext";
 import {
@@ -113,7 +112,7 @@ export default function Categories() {
       <header className={styles.header}>
         <div className={styles.headerTop}>
           <span className={styles.eyebrow}>
-            <FaLeaf aria-hidden="true" />
+            <FiGrid aria-hidden="true" />
             <span>Explore Collections</span>
           </span>
           <h1 className={styles.title}>Categories</h1>
@@ -155,7 +154,7 @@ export default function Categories() {
                 className={`${styles.tabBtn} ${viewTab === "main" ? styles.tabBtnActive : ""}`}
                 onClick={() => setViewTab("main")}
               >
-                <FaLeaf aria-hidden="true" />
+                <FiGrid aria-hidden="true" />
                 <span>Main Categories</span>
                 <span className={styles.tabBadge}>{rootCategories.length}</span>
               </button>
@@ -238,7 +237,7 @@ export default function Categories() {
                   <Link
                     href={`/category/${category.slug}`}
                     className={styles.cardImageLink}
-                    aria-label={`View plants in ${category.name}`}
+                    aria-label={`View products in ${category.name}`}
                   >
                     {category.image ? (
                       <img
@@ -250,7 +249,7 @@ export default function Categories() {
                       />
                     ) : (
                       <div className={styles.imageFallback}>
-                        <FaLeaf aria-hidden="true" />
+                        <FiGrid aria-hidden="true" />
                       </div>
                     )}
                   </Link>
@@ -264,7 +263,7 @@ export default function Categories() {
                         <h2 className={styles.categoryTitle}>{category.name}</h2>
                       </Link>
                       <span className={styles.countBadge}>
-                        {count} {count === 1 ? "plant" : "plants"}
+                        {count} {count === 1 ? "product" : "products"}
                       </span>
                     </div>
 

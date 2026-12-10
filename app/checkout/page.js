@@ -172,7 +172,7 @@ export default function CheckoutPage() {
       const checkout = new Razorpay({
         key: result.keyId, amount: result.amount, currency: result.currency,
         order_id: result.razorpayOrderId, name: business.name, description: `Order ${result.receipt}`,
-        prefill: result.customer, theme: { color: '#26784a' },
+        prefill: result.customer, theme: { color: '#18381b' },
         handler: async payment => {
           setMessage('Confirming your payment with Razorpay…');
           try {
@@ -265,7 +265,7 @@ export default function CheckoutPage() {
                         </span>
                       </div>
                       <p className={styles.courierDesc}>
-                        Fast air courier · Superior plant care quality, takes 2–4 business days.
+                        Fast air courier · Superior product care quality, takes 2–4 business days.
                       </p>
                     </div>
                   </label>
@@ -279,7 +279,7 @@ export default function CheckoutPage() {
                     <DiscountNudgeBanner subtotal={subtotal} />
                   </div>
                 )}
-                {!effectiveItems.length ? <p className={styles.empty}>Your cart is empty. <Link href="/">Browse plants</Link></p> : effectiveItems.map(item => (
+                {!effectiveItems.length ? <p className={styles.empty}>Your cart is empty. <Link href="/">Browse products</Link></p> : effectiveItems.map(item => (
                   <div className={styles.line} key={JSON.stringify([item.slug, item.variant])}>
                     {item.image && <img src={item.image} alt="" />}
                     <div>
@@ -296,40 +296,13 @@ export default function CheckoutPage() {
                     <strong>₹{money(Math.round(Number(item.effectivePrice) * 100) * item.qty)}</strong>
                   </div>
                 ))}
-                {/* Affiliate Coupon Input */}
-                <div className={styles.couponSection}>
-                  <div className={styles.couponInputRow}>
-                    <input
-                      type="text"
-                      placeholder="Coupon / Partner code..."
-                      value={couponInput}
-                      onChange={e => setCouponInput(e.target.value.toUpperCase())}
-                      className={styles.couponInput}
-                      aria-label="Partner coupon code"
-                    />
-                    <button
-                      type="button"
-                      disabled={couponBusy || !couponInput.trim()}
-                      onClick={() => validateCoupon()}
-                      className={styles.couponBtn}
-                    >
-                      {couponBusy ? 'Checking…' : 'Apply'}
-                    </button>
-                  </div>
-                  {couponMsg && (
-                    <p className={appliedCoupon ? styles.couponSuccess : styles.couponError}>
-                      {couponMsg}
-                    </p>
-                  )}
-                </div>
-
                 <div className={styles.totals}>
                   <p><span>Items</span><strong>₹{money(subtotal)}</strong></p>
                   {gstPaise > 0 && (
                     <p><span>Total GST</span><strong>₹{money(gstPaise)}</strong></p>
                   )}
                   {discountPaise > 0 && (
-                    <p style={{ color: '#16a34a' }}><span>Discount ({discountRule?.title || 'Offer'})</span><strong>-₹{money(discountPaise)}</strong></p>
+                    <p style={{ color: '#18381b' }}><span>Discount ({discountRule?.title || 'Offer'})</span><strong>-₹{money(discountPaise)}</strong></p>
                   )}
                   <p><span>Delivery ({courier === 'bluedart' ? 'Blue Dart Express' : 'DTDC Standard'})</span><strong>{shipping === 0 ? 'FREE' : `₹${money(shipping)}`}</strong></p>
                   <p className={styles.total}><span>Total payable</span><strong>₹{money(total)}</strong></p>

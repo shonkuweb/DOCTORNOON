@@ -1,19 +1,34 @@
 "use client";
 
 import { useStoreSettings } from "../context/StoreSettingsContext";
-import { FREE_DELIVERY_THRESHOLD } from "../../lib/shipping.mjs";
+import { LeafIcon, TruckBadgeIcon } from "./AyurvedicIcons";
 
 export default function AnnouncementBar() {
-  const { offersSettings, deliverySettings } = useStoreSettings();
+  const { offersSettings } = useStoreSettings();
 
-  // If announcement bar is disabled in Offers Settings, do not render
   if (offersSettings?.announcementVisible === false) {
     return null;
   }
 
   const customText = offersSettings?.announcementText?.trim();
-  const threshold = deliverySettings?.freeDeliveryThreshold ?? FREE_DELIVERY_THRESHOLD;
-  const message = customText || `Free Delivery on orders ₹${threshold.toLocaleString("en-IN")} and above 🌿`;
 
-  return <div className="announcement-bar">{message}</div>;
+  return (
+    <div className="announcement-bar" role="region" aria-label="Store highlights">
+      {customText ? (
+        <span>{customText}</span>
+      ) : (
+        <div className="announcement-badges">
+          <span className="announcement-item">
+            <LeafIcon size={15} className="announcement-icon" />
+            <span>AYUSH CERTIFIED</span>
+          </span>
+          <span className="announcement-divider" aria-hidden="true" />
+          <span className="announcement-item">
+            <TruckBadgeIcon size={16} className="announcement-icon" />
+            <span>Free Delivery &amp; COD</span>
+          </span>
+        </div>
+      )}
+    </div>
+  );
 }

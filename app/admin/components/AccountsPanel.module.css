@@ -7,7 +7,7 @@
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background: #064e3b;
+  background: #18381b;
   color: #ffffff;
   padding: 12px 20px;
   border-radius: 12px;
@@ -87,8 +87,8 @@
 }
 
 .iconEmerald {
-  background: #ecfdf5;
-  color: #059669;
+  background: #f7f3eb;
+  color: #18381b;
 }
 
 .iconBlue {
@@ -160,7 +160,7 @@
 
 .subTabActive {
   background: #ffffff;
-  color: #064e3b;
+  color: #18381b;
   font-weight: 700;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
@@ -175,7 +175,7 @@
 }
 
 .badgePillActive {
-  background: #10b981;
+  background: #18381b;
   color: #ffffff;
 }
 
@@ -246,8 +246,8 @@
 }
 
 .searchInput:focus {
-  border-color: #059669;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+  border-color: #18381b;
+  box-shadow: 0 0 0 3px rgba(24, 56, 27, 0.12);
 }
 
 /* Empty state */
@@ -320,15 +320,15 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: #ecfdf5;
-  color: #059669;
+  background: #f7f3eb;
+  color: #18381b;
   font-weight: 800;
   font-size: 17px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid #a7f3d0;
+  border: 1px solid #efe9dc;
 }
 
 .avatarBanned {
@@ -378,9 +378,9 @@
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 700;
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: #f7f3eb;
+  color: #18381b;
+  border: 1px solid #efe9dc;
 }
 
 .statusPillRecent {
@@ -391,9 +391,9 @@
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 600;
-  background: #f0fdf4;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background: #f7f3eb;
+  color: #18381b;
+  border: 1px solid #efe9dc;
 }
 
 .statusPillMuted {
@@ -426,24 +426,24 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10b981;
+  background: #18381b;
   display: inline-block;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 0 0 rgba(24, 56, 27, 0.7);
   animation: pulseGreen 1.6s infinite;
 }
 
 @keyframes pulseGreen {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    box-shadow: 0 0 0 0 rgba(24, 56, 27, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 6px rgba(24, 56, 27, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 rgba(24, 56, 27, 0);
   }
 }
 
@@ -477,7 +477,7 @@
 }
 
 .ltvValue {
-  color: #059669;
+  color: #18381b;
 }
 
 .metricBoxSub {
@@ -644,16 +644,16 @@
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
-  background: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #86efac;
+  background: #f7f3eb;
+  color: #18381b;
+  border: 1px solid #efe9dc;
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
 }
 
 .btnUnban:hover {
-  background: #dcfce7;
+  background: #f7f3eb;
 }
 
 /* Dialog Styles */
@@ -870,7 +870,7 @@
 
 .orderAmount {
   font-weight: 800;
-  color: #059669;
+  color: #18381b;
 }
 
 .orderBadge {
@@ -957,8 +957,8 @@
 }
 
 .inputField:focus {
-  border-color: #059669;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+  border-color: #18381b;
+  box-shadow: 0 0 0 3px rgba(24, 56, 27, 0.12);
 }
 
 .phoneWrap {
@@ -972,8 +972,8 @@
 }
 
 .phoneWrap:focus-within {
-  border-color: #059669;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+  border-color: #18381b;
+  box-shadow: 0 0 0 3px rgba(24, 56, 27, 0.12);
 }
 
 .phonePrefix {
@@ -1002,7 +1002,7 @@
   border-radius: 10px;
   font-size: 14px;
   font-weight: 700;
-  background: #059669;
+  background: #18381b;
   color: #ffffff;
   border: none;
   cursor: pointer;
@@ -1014,7 +1014,7 @@
 }
 
 .btnModalSave:hover {
-  background: #047857;
+  background: #18381b;
 }
 
 .btnModalSave:disabled {

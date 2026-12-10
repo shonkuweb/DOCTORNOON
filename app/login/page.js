@@ -3,7 +3,6 @@
 import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiEye, FiEyeOff, FiLock, FiPhone, FiUser, FiArrowRight, FiCheckCircle, FiAlertCircle, FiMapPin } from "react-icons/fi";
-import { FaLeaf } from "react-icons/fa";
 import { useCustomer } from "../context/CustomerContext";
 import { INDIAN_STATES, getStateFromPincode } from "../../lib/indian-regions.mjs";
 import styles from "./page.module.css";
@@ -128,18 +127,13 @@ function LoginForm() {
   return (
     <div className={styles.container}>
       <div className={styles.authCard}>
-        <div className={styles.brandBadge}>
-          <FaLeaf />
-          <span>SabujKuthi Nursery</span>
-        </div>
-
         <h1 className={styles.title}>
           {mode === "login" ? "Welcome Back" : "Create an Account"}
         </h1>
         <p className={styles.subtitle}>
           {mode === "login"
             ? "Log in with your mobile number and password to track orders and manage your account."
-            : "Sign up to track live orders, view purchase history, and enjoy smooth plant shopping."}
+            : "Sign up to track live orders, view purchase history, and enjoy smooth product shopping."}
         </p>
 
         <div className={styles.tabSwitch} role="tablist">
@@ -331,9 +325,9 @@ function LoginForm() {
                   </select>
                 </div>
                 {state && pincode.length === 6 && (
-                  <p style={{ fontSize: '0.8rem', color: '#15803d', margin: '0.35rem 0 0', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <p style={{ fontSize: '0.8rem', color: '#18381b', margin: '0.35rem 0 0', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <FiMapPin />
-                    <span>Selected for {pincode}, {state} · Used to verify plant delivery</span>
+                    <span>Selected for {pincode}, {state} · Used to verify product delivery</span>
                   </p>
                 )}
               </div>

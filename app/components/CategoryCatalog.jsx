@@ -8,13 +8,13 @@ import { getCategoryAndDescendantIds, getCategoryPath } from "../../lib/category
 import { productMatchesQuery } from "../../lib/product-search.mjs";
 import styles from "./CategoryCatalog.module.css";
 
-export default function CategoryCatalog({ categories, products, loading, error, categorySlug, searchQuery = "" }) {
+export default function CategoryCatalog({ categories, products, loading, error, categorySlug, searchQuery = "", showShopBy = true }) {
   const [activeSubcatId, setActiveSubcatId] = useState(null);
 
   const visible = categories.filter(category => category.isVisible !== false);
   const current = categorySlug ? visible.find(category => category.slug === categorySlug) : null;
 
-  if (loading) return <div id="shop" className={styles.message} role="status">Loading plants…</div>;
+  if (loading) return <div id="shop" className={styles.message} role="status">Loading products…</div>;
   if (error) return <div id="shop" className={styles.message} role="alert">Unable to load products. Please refresh to try again.</div>;
   if (categorySlug && !current) return <section id="shop" className={styles.message}><h1>Category unavailable</h1><Link href="/">Back to store</Link></section>;
 
@@ -29,7 +29,7 @@ export default function CategoryCatalog({ categories, products, loading, error, 
   const gridCategories = visible.filter(category => category.isVisibleInGrid !== false && !category.parentId);
   const sections = current ? [current] : gridCategories;
   const shopCategories = visible.filter(category => category.isVisibleInShopBy !== false);
-  const showShopByCategory = !current && !searchQuery && shopCategories.length > 0;
+  const showShopByCategory = showShopBy && !current && !searchQuery && shopCategories.length > 0;
 
   return (
     <div id="shop" className={styles.catalog}>
@@ -79,7 +79,7 @@ export default function CategoryCatalog({ categories, products, loading, error, 
       )}
 
       {!sections.length && !showShopByCategory && <p className={styles.message}>No products available yet.</p>}
-      {searchQuery && !matchingProducts.length && <p className={styles.message}>No plants match your search.</p>}
+      {searchQuery && !matchingProducts.length && <p className={styles.message}>No products match your search.</p>}
       {sections.length === 0 && showShopByCategory && <ShopByCategory categories={shopCategories} products={products} />}
 
       {sections.map((category, index) => {

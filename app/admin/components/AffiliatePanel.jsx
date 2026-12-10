@@ -1138,7 +1138,7 @@ export default function AffiliatePanel({ active }) {
                   rows={4}
                   value={warningModal.warningMessage}
                   onChange={(e) => setWarningModal({ ...warningModal, warningMessage: e.target.value })}
-                  placeholder="e.g. Please ensure you update your video descriptions to cite the official SabujKuthi nursery website..."
+                  placeholder="e.g. Please ensure you update your video descriptions to cite the official Doctor Noon website..."
                   className={styles.modalTextarea}
                 />
                 <span className={styles.fieldHelp}>

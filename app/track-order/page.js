@@ -17,18 +17,18 @@ import {
   FiTruck,
   FiUser
 } from "react-icons/fi";
-import { FaLeaf, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { whatsappUrl } from "../../lib/business.mjs";
 import { useCustomer } from "../context/CustomerContext";
 import { business } from "../../lib/business.mjs";
 import styles from "./page.module.css";
 
 const STAGE_DESCRIPTIONS = [
-  "Your order has been confirmed and verified by our nursery team.",
-  "Healthy, top-grade plant saplings are being hand-selected from our nursery beds.",
-  "Packed with moist coco-peat roots and protective, shock-absorbent corrugated packaging.",
-  "Handed over to our delivery courier partner with live-plant transit care labels.",
-  "Your healthy plants have been delivered to your doorstep. Happy gardening!"
+  "Your order has been confirmed and verified by our team.",
+  "Your products are being carefully hand-selected and quality checked.",
+  "Packed securely in protective packaging for safe transit.",
+  "Handed over to our delivery courier partner with priority care labels.",
+  "Your products have been delivered to your doorstep!"
 ];
 
 function TrackOrderContent() {
@@ -145,12 +145,12 @@ function TrackOrderContent() {
       <div className={styles.container}>
         <div className={styles.headerArea}>
           <div className={styles.badge}>
-            <FaLeaf />
-            <span>SabujKuthi Order Tracking</span>
+            <FiTruck />
+            <span>Doctor Noon Order Tracking</span>
           </div>
           <h1 className={styles.title}>Track Your Order</h1>
           <p className={styles.subtitle}>
-            Monitor your plant order from nursery selection to safe delivery at your door.
+            Monitor your product order from selection to safe delivery at your door.
           </p>
         </div>
 
@@ -160,7 +160,7 @@ function TrackOrderContent() {
           </div>
           <h2>Customer Login Required</h2>
           <p>
-            To protect customer privacy and ensure order security, you must be logged in to your SabujKuthi account to track orders.
+            To protect customer privacy and ensure order security, you must be logged in to your Doctor Noon account to track orders.
           </p>
           <div className={styles.loginGateActions}>
             <Link
@@ -186,8 +186,8 @@ function TrackOrderContent() {
     <div className={styles.container}>
       <div className={styles.headerArea}>
         <div className={styles.badge}>
-          <FaLeaf />
-          <span>SabujKuthi Nursery Live Tracking</span>
+          <FiTruck />
+          <span>Doctor Noon Live Tracking</span>
         </div>
         <h1 className={styles.title}>Track Your Order</h1>
         <p className={styles.subtitle}>
@@ -340,7 +340,7 @@ function TrackOrderContent() {
             <div className={styles.detailBox}>
               <h4 className={styles.detailBoxTitle}>
                 <FiShoppingBag />
-                <span>Plants Ordered ({orderData.items.reduce((s, i) => s + (i.qty || 1), 0)})</span>
+                <span>Products Ordered ({orderData.items.reduce((s, i) => s + (i.qty || 1), 0)})</span>
               </h4>
               <div className={styles.itemList}>
                 {orderData.items.map((item, idx) => (
@@ -366,10 +366,10 @@ function TrackOrderContent() {
           {/* WhatsApp Support Banner */}
           <div className={styles.supportBanner}>
             <p>
-              🌿 Need immediate assistance or care advice for your order <strong>{orderData.reference}</strong>?
+              Need immediate assistance or care advice for your order <strong>{orderData.reference}</strong>?
             </p>
             <a
-              href={whatsappUrl(`Hello SabujKuthi Nursery, I would like an update on my order ${orderData.reference}.`)}
+              href={whatsappUrl(`Hello Doctor Noon, I would like an update on my order ${orderData.reference}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.whatsappBtn}

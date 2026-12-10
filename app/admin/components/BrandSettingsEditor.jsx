@@ -104,7 +104,7 @@ export default function BrandSettingsEditor({ onSavingChange }) {
           type="text"
           className={styles.nameInput}
           style={{ marginBottom: 0, flex: 1 }}
-          placeholder="e.g. SabujKuthi Signature, Hybrid Thai, AgroGold"
+          placeholder="e.g. Doctor Noon Signature, Hybrid Thai, AgroGold"
           maxLength={80}
           disabled={saving}
           value={newBrand}
@@ -144,13 +144,13 @@ export default function BrandSettingsEditor({ onSavingChange }) {
                 gap: 12,
                 padding: "10px 14px",
                 background: "#fff",
-                border: "1px solid #dce6df",
+                border: "1px solid #efe9dc",
                 borderRadius: 10,
                 fontSize: 14,
               }}
             >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 600, color: "#1c3829" }}>
-                <FiTag aria-hidden="true" style={{ color: "#26784a" }} />
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontWeight: 600, color: "#18381b" }}>
+                <FiTag aria-hidden="true" style={{ color: "#18381b" }} />
                 {brand}
               </span>
               <button

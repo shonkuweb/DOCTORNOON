@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   FiAlertCircle,
   FiArrowUpRight,
-  FiAward,
   FiBox,
   FiChevronLeft,
   FiFileText,
@@ -27,7 +26,6 @@ import OrdersPanel from "./components/OrdersPanel";
 import AccountsPanel from "./components/AccountsPanel";
 import BlogsPanel from "./components/BlogsPanel";
 import StoreSettingsPanel from "./components/StoreSettingsPanel";
-import AffiliatePanel from "./components/AffiliatePanel";
 
 const tabs = [
   { id: "dashboard", label: "Dashboard", icon: FiTrendingUp },
@@ -36,7 +34,6 @@ const tabs = [
   { id: "orders", label: "Orders", icon: FiShoppingBag },
   { id: "accounts", label: "Accounts", icon: FiUsers },
   { id: "blogs", label: "Blogs", icon: FiFileText },
-  { id: "affiliate", label: "Affiliate", icon: FiAward },
   { id: "settings", label: "Store Settings", icon: FiSettings },
 ];
 
@@ -282,8 +279,6 @@ export default function AdminPage() {
                   <AccountsPanel active={activeTab === "accounts"} />
                 ) : id === "blogs" ? (
                   <BlogsPanel active={activeTab === "blogs"} />
-                ) : id === "affiliate" ? (
-                  <AffiliatePanel active={activeTab === "affiliate"} />
                 ) : id === "settings" ? (
                   <StoreSettingsPanel active={activeTab === "settings"} />
                 ) : (

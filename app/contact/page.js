@@ -13,27 +13,27 @@ export default function ContactPage() {
   return (
     <main className={styles.page}>
       <h1>Contact Us</h1>
-      <p className={styles.intro}>Have a question about our plants? Send us a message.</p>
+      <p className={styles.intro}>Have a question about our products? Send us a message.</p>
 
       <div className={styles.contactLayout}>
-        <aside className={styles.infoCol} aria-label="Nursery contact information">
+        <aside className={styles.infoCol} aria-label="Doctor Noon contact information">
           <div className={styles.infoCard}>
             <h2>{business.name}</h2>
-            <p className={styles.infoTagline}>Grow greener, live better.</p>
+            <p className={styles.infoTagline}>Power of Ayurveda — Classical Ayurvedic Dant Manjan.</p>
 
             <div className={styles.infoItems}>
               <div className={styles.infoItem}>
                 <FiMapPin className={styles.infoIcon} aria-hidden="true" />
                 <div>
-                  <strong>Nursery Location</strong>
-                  <p>{business.address}</p>
+                  <strong>Registered Office</strong>
+                  <p>{business.registeredOffice}</p>
                 </div>
               </div>
 
               <div className={styles.infoItem}>
                 <FiPhone className={styles.infoIcon} aria-hidden="true" />
                 <div>
-                  <strong>Phone / Orders</strong>
+                  <strong>Direct Helpline / WhatsApp</strong>
                   <p><a href={`tel:${business.phone}`}>{business.phoneDisplay}</a></p>
                 </div>
               </div>
@@ -56,7 +56,7 @@ export default function ContactPage() {
             </div>
 
             <a
-              href={whatsappUrl("Hello SabujKuthi Nursery, I'd like to ask a question.")}
+              href={whatsappUrl("Hello Doctor Noon, I'd like to ask a question.")}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.infoWhatsappBtn}

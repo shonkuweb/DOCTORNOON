@@ -1,236 +1,186 @@
-.container {
+.heroWrap {
+  background: #fbf7f0;
+  padding-bottom: 14px;
+}
+
+.stage {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  margin: 0;
+  height: 390px;
   overflow: hidden;
-  background: #eef3ec;
-  box-sizing: border-box;
+  background: #f4ede1;
 }
 
-/* Mobile Banner Sizing (16:9 on all mobile screens) */
-.mobileContainer {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin: 0 0 4px;
-}
-
-@media (max-width: 480px) {
-  .mobileContainer {
-    aspect-ratio: 16 / 9;
-    max-height: none;
-    min-height: unset;
-  }
-}
-
-/* Ensure any hero banner (mobile or fallback desktop) in mobile view (< 768px) is 16:9 */
-@media (max-width: 767px) {
-  .mobileContainer,
-  .desktopContainer {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: unset;
-    max-height: none;
-    margin: 0 0 4px;
-    border-radius: 0;
-    box-shadow: none;
-  }
-}
-
-/* Desktop Banner Sizing */
-.desktopContainer {
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  min-height: 260px;
-  max-height: 420px;
-}
-
-@media (min-width: 768px) {
-  .desktopContainer {
-    width: calc(100% - 32px);
-    max-width: 1680px;
-    margin: 16px auto 24px;
-    border-radius: 16px;
-    aspect-ratio: 16 / 7;
-    max-height: 480px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  }
-}
-
-@media (min-width: 1024px) {
-  .desktopContainer {
-    width: calc(100% - 48px);
-    max-width: 1760px;
-    margin: 20px auto 30px;
-    border-radius: 20px;
-    aspect-ratio: 21 / 9;
-    max-height: 540px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-  }
-}
-
-@media (min-width: 1440px) {
-  .desktopContainer {
-    width: calc(100% - 64px);
-    max-width: 1840px;
-    aspect-ratio: 24 / 9;
-    max-height: 580px;
-  }
-}
-
-/* Screen visibility classes */
-@media (max-width: 767px) {
-  .hideOnMobile {
-    display: none !important;
-  }
-}
-
-@media (min-width: 768px) {
-  .hideOnDesktop {
-    display: none !important;
-  }
-}
-
-.slides {
-  position: relative;
+.track {
+  display: flex;
   width: 100%;
   height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bgImage {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transition: opacity 0.5s ease-in-out;
-  pointer-events: none;
-}
-
-.slideActive {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.image {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 78% center;
   display: block;
 }
 
-.navButton {
+.scrim {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(247, 241, 232, 0.97) 0%,
+    rgba(247, 241, 232, 0.88) 40%,
+    rgba(247, 241, 232, 0.28) 66%,
+    rgba(247, 241, 232, 0) 88%
+  );
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px 24px;
+  max-width: 60%;
+}
+
+.title,
+.goldBar,
+.cta {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slideActive .title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+
+.slideActive .goldBar {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.14s;
+}
+
+.slideActive .cta {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(2.15rem, 6.4vw, 3.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #18381b;
+}
+
+.goldBar {
+  width: 40px;
+  height: 2.5px;
+  background: #d2ae7e;
+  border-radius: 999px;
+  margin: 18px 0 22px;
+  display: block;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   border: 0;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
+  border-radius: 999px;
+  background: #18381b;
+  color: #ffffff;
+  padding: 13px 24px;
+  font-size: 14.5px;
+  font-weight: 600;
   cursor: pointer;
-  z-index: 2;
-  transition: background 0.15s, transform 0.15s;
+  font-family: inherit;
+  box-shadow: 0 8px 20px rgba(24, 56, 27, 0.2);
 }
 
-.navButton:hover {
-  background: rgba(0, 0, 0, 0.65);
-  transform: translateY(-50%) scale(1.06);
-}
-
-.navButton svg {
-  width: 20px;
-  height: 20px;
-}
-
-.prev {
-  left: 12px;
-}
-
-.next {
-  right: 12px;
+.cta:hover {
+  background: #18381b;
+  transform: translateY(-1px);
 }
 
 .dots {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 7px;
-  z-index: 2;
-  padding: 5px 9px;
-  background: rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(4px);
-  border-radius: 20px;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 16px;
 }
 
 .dot {
-  width: 7px;
-  height: 7px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
+  width: 8px;
+  height: 8px;
   padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #ccc6ba;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .dotActive {
-  background: #fff;
-  width: 18px;
-  border-radius: 9px;
-}
-
-@media (max-width: 480px) {
-  .navButton {
-    width: 30px;
-    height: 30px;
-  }
-  .navButton svg {
-    width: 15px;
-    height: 15px;
-  }
-  .prev {
-    left: 8px;
-  }
-  .next {
-    right: 8px;
-  }
-  .dots {
-    bottom: 9px;
-    gap: 5px;
-    padding: 4px 8px;
-  }
-  .dot {
-    width: 6px;
-    height: 6px;
-  }
-  .dotActive {
-    width: 14px;
-  }
+  width: 9px;
+  height: 9px;
+  background: #18381b;
 }
 
 @media (min-width: 768px) {
-  .navButton {
-    width: 44px;
-    height: 44px;
+  .stage {
+    height: 460px;
   }
-  .navButton svg {
-    width: 24px;
-    height: 24px;
+
+  .content {
+    padding: 40px 56px;
+    max-width: 52%;
   }
-  .prev {
-    left: 18px;
+}
+
+@media (min-width: 1024px) {
+  .heroWrap {
+    padding: 0 0 18px;
   }
-  .next {
-    right: 18px;
+
+  .stage {
+    height: 520px;
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
   }
-  .dots {
-    bottom: 16px;
-    padding: 6px 12px;
+
+  .content {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px clamp(28px, 5vw, 72px);
   }
 }

@@ -30,24 +30,28 @@ export default function VideoSettingsEditor({ onSavingChange }) {
       const response = await fetch('/api/store-settings/videos', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Unable to save settings.');
-      setSettings(data); setNotice('Video section settings saved.');
+      setSettings(data); setNotice('Customer video review settings saved.');
       if (typeof BroadcastChannel !== 'undefined') { const channel = new BroadcastChannel('store-settings'); channel.postMessage('videos-updated'); channel.close(); }
     } catch (error) { setError(error.message); } finally { setSaving(false); }
   };
   if (!settings) return <div className={styles.empty}>{error ? <><p role="alert">{error}</p><button className={styles.secondary} onClick={load}>Try again</button></> : <p role="status">Loading store settings…</p>}</div>;
-  return <div className={styles.workspace}><p className={styles.hint}>Configure the homepage video section shown above customer reviews.</p>
+  return <div className={styles.workspace}><p className={styles.hint}>Configure the homepage customer review video carousel, including video links and Instagram usernames.</p>
     <form className={styles.editor} onSubmit={save} aria-label="Homepage video section settings"><fieldset className={styles.fields} disabled={saving}>
-      <div className={styles.visibility}><div><label htmlFor="videos-enabled">Show video section</label><p>Enable or hide the section without removing your saved videos.</p></div><button type="button" id="videos-enabled" role="switch" aria-label="Show video section" aria-checked={settings.enabled} className={styles.switch} onClick={() => setSettings({ ...settings, enabled: !settings.enabled })}><span /></button></div>
+      <div className={styles.visibility}><div><label htmlFor="videos-enabled">Show configured review videos</label><p>When enabled, displays your configured videos and Instagram usernames on the homepage.</p></div><button type="button" id="videos-enabled" role="switch" aria-label="Show configured review videos" aria-checked={settings.enabled} className={styles.switch} onClick={() => setSettings({ ...settings, enabled: !settings.enabled })}><span /></button></div>
       <label className={styles.label} htmlFor="video-heading" style={{ marginTop: 24 }}>Section heading</label><input id="video-heading" className={styles.nameInput} value={settings.title} required maxLength={80} onChange={event => setSettings({ ...settings, title: event.target.value })} />
       <p className={styles.hint}>Use YouTube videos/Shorts or direct MP4, WebM, OGG and M4V links. Hosted videos must allow embedding. YouTube thumbnails load automatically; a custom cover is optional.</p>
       {settings.videos.map((video, index) => <section className={styles.videoEditor} key={video.id} aria-label={`Video ${index + 1}`}><div className={styles.videoHeading}><strong>Video {index + 1}</strong><div><button type="button" className={styles.iconButton} aria-label={`Move video ${index + 1} up`} disabled={index === 0} onClick={() => move(index,-1)}><FiArrowUp /></button><button type="button" className={styles.iconButton} aria-label={`Move video ${index + 1} down`} disabled={index === settings.videos.length - 1} onClick={() => move(index,1)}><FiArrowDown /></button><button type="button" className={styles.iconButton} aria-label={`Remove video ${index + 1}`} onClick={() => setSettings(current => ({ ...current, videos: current.videos.filter(item => item.id !== video.id) }))}><FiTrash2 /></button></div></div>
         {[
-          ['title', 'Caption', 'e.g. Petrea Volubilis', 'text'], ['url', 'Video link', 'https://www.youtube.com/shorts/…', 'url'], ['posterUrl', 'Cover image URL (optional)', 'https://…', 'url'],
-        ].map(([key,label,placeholder,type]) => <div key={key}><label className={styles.label} htmlFor={`${video.id}-${key}`}>{label}</label><input className={styles.nameInput} id={`${video.id}-${key}`} type={type} value={video[key]} required={key !== 'posterUrl'} maxLength={key === 'title' ? 120 : 2000} placeholder={placeholder} onChange={event => changeVideo(video.id,key,event.target.value)} /></div>)}
+          ['title', 'Caption', 'e.g. Laung Shakti Review', 'text', true, 120],
+          ['instaUsername', 'Instagram username (optional)', 'e.g. @doctornoon.in', 'text', false, 60],
+          ['duration', 'Duration badge (optional)', 'e.g. 0:28', 'text', false, 16],
+          ['url', 'Video link', 'https://www.youtube.com/shorts/…', 'url', true, 2000],
+          ['posterUrl', 'Cover image URL (optional)', 'https://…', 'url', false, 2000],
+        ].map(([key, label, placeholder, type, required, maxLength]) => <div key={key}><label className={styles.label} htmlFor={`${video.id}-${key}`}>{label}</label><input className={styles.nameInput} id={`${video.id}-${key}`} type={type} value={video[key] || ''} required={required} maxLength={maxLength} placeholder={placeholder} onChange={event => changeVideo(video.id, key, event.target.value)} /></div>)}
         <label className={styles.label} htmlFor={`${video.id}-product`}>Linked product (optional)</label><select className={styles.nameInput} id={`${video.id}-product`} value={video.productId} onChange={event => changeVideo(video.id,'productId',event.target.value)}><option value="">No linked product</option>{products.map(product => <option key={product.id} value={product.id}>{product.title}</option>)}</select>
       </section>)}
-      {!settings.videos.length && <p className={styles.hint}>No videos added. Add your own links to create the cards.</p>}
-      <button type="button" className={styles.secondary} disabled={settings.videos.length >= 12} onClick={() => setSettings(current => ({ ...current, videos: [...current.videos, { id: crypto.randomUUID(), title: '', url: '', posterUrl: '', productId: '' }] }))}><FiPlus aria-hidden="true" />Add video</button>
+      {!settings.videos.length && <p className={styles.hint}>No videos added. Add your own video links and Instagram usernames to populate the review cards.</p>}
+      <button type="button" className={styles.secondary} disabled={settings.videos.length >= 12} onClick={() => setSettings(current => ({ ...current, videos: [...current.videos, { id: crypto.randomUUID(), title: '', instaUsername: '', duration: '', url: '', posterUrl: '', productId: '' }] }))}><FiPlus aria-hidden="true" />Add video</button>
       {error && <p className={styles.error} role="alert">{error}</p>}{notice && <p className={styles.success} role="status">{notice}</p>}
       <div className={styles.actions}><button type="submit" className={styles.primary}>{saving ? 'Saving…' : 'Save settings'}</button></div>
     </fieldset></form>

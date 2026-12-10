@@ -351,7 +351,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
   };
 
   if (loading) {
-    return <p style={{ padding: 20, color: "#6a7d71" }}>Loading navbar settings...</p>;
+    return <p style={{ padding: 20, color: "#666158" }}>Loading navbar settings...</p>;
   }
 
   return (
@@ -440,7 +440,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
 
               <div className={styles.formGrid}>
                 <div className={styles.field}>
-                  <label>Button Label (e.g. Indoor Plants, Summer Specials)</label>
+                  <label>Button Label (e.g. Oral Care, Best Sellers)</label>
                   <input
                     type="text"
                     required
@@ -554,7 +554,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
             <div key={item.id} className={styles.ctaCard}>
               <div className={styles.ctaCardTop}>
                 <div className={styles.ctaCardTitleWrap}>
-                  <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "#6a7e72" }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "#666158" }}>
                     Button Label:
                   </label>
                   <input
@@ -574,7 +574,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
                 </div>
 
                 <div className={styles.switchWrap}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: item.enabled ? "#1b5e38" : "#728479" }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: item.enabled ? "#18381b" : "#666158" }}>
                     {item.enabled ? "Visible in Navbar" : "Hidden"}
                   </span>
                   <button
@@ -592,7 +592,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
 
               <div className={styles.ctaDetailRow}>
                 <div>
-                  <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#6a7e72", marginBottom: 3 }}>
+                  <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#666158", marginBottom: 3 }}>
                     Link URL
                   </label>
                   <input
@@ -604,7 +604,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
                   />
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#6a7e72", marginBottom: 3 }}>
+                  <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#666158", marginBottom: 3 }}>
                     Collection Page Description
                   </label>
                   <input
@@ -716,7 +716,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
 
             {/* Description field for page header */}
             <div style={{ marginTop: 12 }}>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#243e2a", marginBottom: 4 }}>
+              <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#18381b", marginBottom: 4 }}>
                 Page Header Description
               </label>
               <input
@@ -739,7 +739,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
                   <p>Check the products you want to feature in this navbar collection.</p>
                 </div>
                 <div style={{ position: "relative", minWidth: 220 }}>
-                  <FiSearch style={{ position: "absolute", left: 10, top: 10, color: "#7a8d81" }} />
+                  <FiSearch style={{ position: "absolute", left: 10, top: 10, color: "#666158" }} />
                   <input
                     type="text"
                     value={assignSearch}
@@ -767,9 +767,9 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
                           alignItems: "center",
                           justifyContent: "space-between",
                           padding: "8px 12px",
-                          background: isAssigned ? "#eef8f1" : "#ffffff",
+                          background: isAssigned ? "#f7f3eb" : "#ffffff",
                           border: "1px solid",
-                          borderColor: isAssigned ? "#b8deca" : "#e3ebe5",
+                          borderColor: isAssigned ? "#efe9dc" : "#efe9dc",
                           borderRadius: 6,
                           cursor: "pointer",
                         }}
@@ -782,14 +782,14 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
                             onChange={() => {}}
                             style={{ cursor: "pointer", width: 16, height: 16 }}
                           />
-                          <span style={{ fontSize: 13, fontWeight: 600, color: "#193524" }}>
+                          <span style={{ fontSize: 13, fontWeight: 600, color: "#18381b" }}>
                             {p.title}
                           </span>
-                          <span style={{ fontSize: 12, color: "#6a7e71" }}>
+                          <span style={{ fontSize: 12, color: "#666158" }}>
                             ({p.category?.name || "General"})
                           </span>
                         </div>
-                        <span style={{ fontSize: 13, fontWeight: 700, color: "#1a5c36" }}>
+                        <span style={{ fontSize: 13, fontWeight: 700, color: "#18381b" }}>
                           ₹{p.price}
                         </span>
                       </div>
@@ -809,7 +809,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
 
             {assignedProducts.length === 0 ? (
               <div className={styles.emptyState}>
-                <FiPackage style={{ width: 44, height: 44, color: "#9cb4a5", marginBottom: 8 }} />
+                <FiPackage style={{ width: 44, height: 44, color: "#dfd6c5", marginBottom: 8 }} />
                 <p>No products assigned to this collection yet.</p>
                 <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 12 }}>
                   <button
@@ -842,7 +842,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            color: "#889e90",
+                            color: "#666158",
                           }}
                         >
                           <FiImage />
@@ -928,7 +928,7 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
                   value={editingProduct.title}
                   onChange={(e) => setEditingProduct({ ...editingProduct, title: e.target.value })}
                   className={styles.input}
-                  placeholder="e.g. Organic Rose Fertilizer 1kg"
+                  placeholder="e.g. Ayurvedic Dant Manjan 100g"
                 />
               </div>
 

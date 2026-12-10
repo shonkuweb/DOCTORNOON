@@ -14,30 +14,30 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #6a7c71;
+  color: #666158;
   margin-bottom: 24px;
 }
 
 .breadcrumbs a {
-  color: #2e6040;
+  color: #18381b;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.15s;
 }
 
 .breadcrumbs a:hover {
-  color: #173f26;
+  color: #18381b;
   text-decoration: underline;
 }
 
 .breadcrumbs span {
-  color: #1b3524;
+  color: #18381b;
   font-weight: 600;
 }
 
 .hero {
-  background: linear-gradient(135deg, #eef7f0 0%, #e3f2e7 100%);
-  border: 1px solid #d3e8d9;
+  background: linear-gradient(135deg, #f7f3eb 0%, #f7f3eb 100%);
+  border: 1px solid #efe9dc;
   border-radius: 16px;
   padding: 36px 32px;
   margin-bottom: 32px;
@@ -52,7 +52,7 @@
   bottom: -40px;
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(46, 125, 50, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(24, 56, 27, 0.08) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -62,7 +62,7 @@
   align-items: center;
   gap: 6px;
   background: #ffffff;
-  color: #216d3f;
+  color: #18381b;
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 12px;
@@ -77,7 +77,7 @@
   margin: 0 0 10px;
   font-size: 32px;
   font-weight: 800;
-  color: #153320;
+  color: #18381b;
   letter-spacing: -0.5px;
 }
 
@@ -85,7 +85,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.6;
-  color: #496353;
+  color: #18381b;
   max-width: 720px;
 }
 
@@ -95,13 +95,13 @@
   justify-content: space-between;
   margin-bottom: 24px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e7efe9;
+  border-bottom: 1px solid #f7f3eb;
 }
 
 .count {
   font-size: 14px;
   font-weight: 600;
-  color: #556c5e;
+  color: #666158;
 }
 
 .grid {
@@ -128,7 +128,7 @@
   text-align: center;
   padding: 64px 20px;
   background: #ffffff;
-  border: 1px dashed #d5e4d9;
+  border: 1px dashed #efe9dc;
   border-radius: 16px;
   margin-top: 16px;
 }
@@ -137,13 +137,13 @@
   margin: 16px 0 8px;
   font-size: 20px;
   font-weight: 700;
-  color: #1a3925;
+  color: #18381b;
 }
 
 .empty p {
   margin: 0 0 24px;
   font-size: 14px;
-  color: #6a7c71;
+  color: #666158;
 }
 
 .ctaBtn {
@@ -151,7 +151,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  background: #246a41;
+  background: #18381b;
   color: #ffffff;
   text-decoration: none;
   font-size: 14px;
@@ -161,5 +161,5 @@
 }
 
 .ctaBtn:hover {
-  background: #1b5333;
+  background: #18381b;
 }

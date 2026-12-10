@@ -19,8 +19,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #eef7f0;
-  color: #1f6b2c;
+  background: #f7f3eb;
+  color: #18381b;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -48,7 +48,7 @@
 /* Login Required Gate */
 .loginRequiredCard {
   background: #ffffff;
-  border: 1px solid #e2f0e4;
+  border: 1px solid #f7f3eb;
   border-radius: 20px;
   padding: 44px 24px;
   text-align: center;
@@ -61,8 +61,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #f0fdf4;
-  color: #1f6b2c;
+  background: #f7f3eb;
+  color: #18381b;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -97,7 +97,7 @@
 }
 
 .primaryLink {
-  background: linear-gradient(135deg, #2b933f 0%, #1a5c24 100%);
+  background: linear-gradient(135deg, #18381b 0%, #18381b 100%);
   color: #ffffff;
   padding: 12px 24px;
   border-radius: 12px;
@@ -108,13 +108,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 12px rgba(31, 107, 44, 0.2);
+  box-shadow: 0 4px 12px rgba(24, 56, 27, 0.2);
 }
 
 .secondaryLink {
   background: #ffffff;
-  color: #1f6b2c;
-  border: 1.5px solid #c2e2c8;
+  color: #18381b;
+  border: 1.5px solid #efe9dc;
   padding: 12px 24px;
   border-radius: 12px;
   font-size: 14px;
@@ -128,7 +128,7 @@
 /* Tracking Search Card */
 .trackFormCard {
   background: #ffffff;
-  border: 1px solid #e2f0e4;
+  border: 1px solid #f7f3eb;
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -172,12 +172,12 @@
 }
 
 .input:focus {
-  border-color: #1f6b2c;
-  box-shadow: 0 0 0 3px rgba(31, 107, 44, 0.12);
+  border-color: #18381b;
+  box-shadow: 0 0 0 3px rgba(24, 56, 27, 0.12);
 }
 
 .trackBtn {
-  background: linear-gradient(135deg, #2b933f 0%, #1a5c24 100%);
+  background: linear-gradient(135deg, #18381b 0%, #18381b 100%);
   color: #ffffff;
   border: none;
   padding: 12px 24px;
@@ -192,12 +192,12 @@
   height: 46px;
   font-family: inherit;
   transition: transform 0.18s, box-shadow 0.18s;
-  box-shadow: 0 4px 12px rgba(31, 107, 44, 0.2);
+  box-shadow: 0 4px 12px rgba(24, 56, 27, 0.2);
 }
 
 .trackBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(31, 107, 44, 0.3);
+  box-shadow: 0 6px 18px rgba(24, 56, 27, 0.3);
 }
 
 .trackBtn:disabled {
@@ -236,9 +236,9 @@
 }
 
 .chipBtn {
-  background: #f0fdf4;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background: #f7f3eb;
+  color: #18381b;
+  border: 1px solid #efe9dc;
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
@@ -249,14 +249,14 @@
 }
 
 .chipBtn:hover {
-  background: #1f6b2c;
+  background: #18381b;
   color: #ffffff;
 }
 
 /* Tracking Result Card */
 .resultCard {
   background: #ffffff;
-  border: 1px solid #e2f0e4;
+  border: 1px solid #f7f3eb;
   border-radius: 24px;
   padding: 28px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
@@ -292,9 +292,9 @@
 }
 
 .badgeDelivered {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+  background: #f7f3eb;
+  color: #18381b;
+  border: 1px solid #efe9dc;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -305,9 +305,9 @@
 }
 
 .badgeActive {
-  background: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
+  background: #f7f3eb;
+  color: #18381b;
+  border: 1px solid #efe9dc;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -380,23 +380,23 @@
 }
 
 .stepCompleted .stepCircle {
-  background: #1f6b2c;
+  background: #18381b;
   color: #ffffff;
-  border-color: #1f6b2c;
+  border-color: #18381b;
 }
 
 .stepCurrent .stepCircle {
-  background: #1f6b2c;
+  background: #18381b;
   color: #ffffff;
-  border-color: #1f6b2c;
-  box-shadow: 0 0 0 5px rgba(31, 107, 44, 0.2);
+  border-color: #18381b;
+  box-shadow: 0 0 0 5px rgba(24, 56, 27, 0.2);
   animation: pulseGreen 2s infinite;
 }
 
 @keyframes pulseGreen {
-  0% { box-shadow: 0 0 0 0 rgba(31, 107, 44, 0.4); }
-  70% { box-shadow: 0 0 0 8px rgba(31, 107, 44, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(31, 107, 44, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(24, 56, 27, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(24, 56, 27, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(24, 56, 27, 0); }
 }
 
 .stepLabel {
@@ -438,13 +438,13 @@
   background: #f8faf8;
   border-radius: 16px;
   padding: 18px;
-  border: 1px solid #eef2ef;
+  border: 1px solid #f7f3eb;
 }
 
 .detailBoxTitle {
   font-size: 14px;
   font-weight: 700;
-  color: #1f6b2c;
+  color: #18381b;
   margin: 0 0 10px;
   display: flex;
   align-items: center;
@@ -477,8 +477,8 @@
 
 .supportBanner {
   margin-top: 24px;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: #f7f3eb;
+  border: 1px solid #efe9dc;
   border-radius: 16px;
   padding: 16px 20px;
   display: flex;
@@ -490,13 +490,13 @@
 
 .supportBanner p {
   font-size: 13px;
-  color: #166534;
+  color: #18381b;
   margin: 0;
   font-weight: 500;
 }
 
 .whatsappBtn {
-  background: #25d366;
+  background: #18381b;
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 10px;
@@ -510,5 +510,5 @@
 }
 
 .whatsappBtn:hover {
-  background: #1eb954;
+  background: #18381b;
 }

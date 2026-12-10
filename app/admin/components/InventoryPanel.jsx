@@ -160,9 +160,9 @@ export default function InventoryPanel() {
       brand: product.brand || "",
       categoryIds: catIds,
       categoryId: product.categoryId || catIds[0] || "",
-      shippingScope: product.shippingScope || (product.deliveryPincodes ? "pincodes" : "all_india"),
-      deliveryStates: product.deliveryStates || "",
-      deliveryPincodes: product.deliveryPincodes || "",
+      shippingScope: "all_india",
+      deliveryStates: "",
+      deliveryPincodes: "",
       dtdcPrice: product.dtdcPrice != null ? String(product.dtdcPrice) : "",
       bluedartPrice: product.bluedartPrice != null ? String(product.bluedartPrice) : "",
       price: product.price || "",
@@ -366,7 +366,7 @@ export default function InventoryPanel() {
   const save = async event => {
     event.preventDefault();
     if (!form.categoryIds?.length && !form.categoryId) {
-      setError("Please select at least one category for this plant.");
+      setError("Please select at least one category for this product.");
       return;
     }
     setSaving(true);
@@ -570,7 +570,7 @@ export default function InventoryPanel() {
   return (
     <div className={styles.workspace}>
       <div className={styles.toolbar}>
-        <p>Manage the plants and products displayed in your store.</p>
+        <p>Manage the products displayed in your store.</p>
         <button
           type="button"
           className={styles.primary}
@@ -608,7 +608,7 @@ export default function InventoryPanel() {
               value={form.title}
               maxLength={120}
               required
-              placeholder="e.g. Adenium Desert Rose, Alphonso Mango Plant"
+              placeholder="e.g. Laung Shakti, Fresh Breath, Masuda Care"
               onChange={event => change("title", event.target.value)}
             />
 
@@ -696,7 +696,7 @@ export default function InventoryPanel() {
                   placeholder="e.g. 5, 12, 18 (or 0)"
                 />
                 {Number(form.gstPercent) > 0 && Number(form.price) > 0 && (
-                  <p className={styles.hint} style={{ marginTop: 4, color: "#1c5e39" }}>
+                  <p className={styles.hint} style={{ marginTop: 4, color: "#18381b" }}>
                     +{form.gstPercent}% GST (₹{(Number(form.price) * Number(form.gstPercent) / 100).toFixed(2)}) charged at checkout
                   </p>
                 )}
@@ -864,8 +864,8 @@ export default function InventoryPanel() {
                       return (
                         <tr key={st}>
                           <td><strong>{st}</strong></td>
-                          <td style={{ color: "#1b5e3b", fontWeight: 600 }}>₹{p}</td>
-                          <td style={{ color: "#78857d" }}>{op ? `₹${op}` : "—"}</td>
+                          <td style={{ color: "#18381b", fontWeight: 600 }}>₹{p}</td>
+                          <td style={{ color: "#666158" }}>{op ? `₹${op}` : "—"}</td>
                           <td style={{ color: "#0369a1" }}>{dtdc ? `₹${dtdc}` : "Default"}</td>
                           <td style={{ color: "#1d4ed8" }}>{bd ? `₹${bd}` : "Default"}</td>
                           <td style={{ textAlign: "center" }}>
@@ -895,7 +895,7 @@ export default function InventoryPanel() {
             <span className={styles.label}>Product images (up to 2)</span>
             <div className={styles.formColumns}>
               <div>
-                <span className={styles.label} style={{ fontSize: 11, color: "#68786e", marginBottom: 6 }}>Primary image</span>
+                <span className={styles.label} style={{ fontSize: 11, color: "#666158", marginBottom: 6 }}>Primary image</span>
                 <div
                   className={`${styles.imagePicker} ${isDraggingPrimary ? styles.imagePickerDragging : ""}`}
                   onDragOver={(e) => { e.preventDefault(); setIsDraggingPrimary(true); }}
@@ -925,7 +925,7 @@ export default function InventoryPanel() {
               </div>
 
               <div>
-                <span className={styles.label} style={{ fontSize: 11, color: "#68786e", marginBottom: 6 }}>Second image (optional)</span>
+                <span className={styles.label} style={{ fontSize: 11, color: "#666158", marginBottom: 6 }}>Second image (optional)</span>
                 <div
                   className={`${styles.imagePicker} ${isDraggingSecondary ? styles.imagePickerDragging : ""}`}
                   onDragOver={(e) => { e.preventDefault(); setIsDraggingSecondary(true); }}
@@ -954,95 +954,6 @@ export default function InventoryPanel() {
                 </div>
               </div>
             </div>
-
-            {/* Delivery & Shipping Scope */}
-            <h3 className={styles.fieldHeading}>Delivery & Shipping Scope</h3>
-            <div className={invStyles.shippingScopeSelector}>
-              <label className={`${invStyles.scopeOption} ${form.shippingScope === "all_india" ? invStyles.scopeOptionActive : ""}`}>
-                <input
-                  type="radio"
-                  name="shippingScope"
-                  value="all_india"
-                  checked={form.shippingScope === "all_india"}
-                  onChange={() => change("shippingScope", "all_india")}
-                />
-                <div>
-                  <strong>All India Delivery</strong>
-                  <p>Ships to all serviceable delivery pincodes across India.</p>
-                </div>
-              </label>
-
-              <label className={`${invStyles.scopeOption} ${form.shippingScope === "states" ? invStyles.scopeOptionActive : ""}`}>
-                <input
-                  type="radio"
-                  name="shippingScope"
-                  value="states"
-                  checked={form.shippingScope === "states"}
-                  onChange={() => change("shippingScope", "states")}
-                />
-                <div>
-                  <strong>Specific States Only</strong>
-                  <p>Restricted to selected states/UTs (e.g. West Bengal, Odisha).</p>
-                </div>
-              </label>
-
-              <label className={`${invStyles.scopeOption} ${form.shippingScope === "pincodes" ? invStyles.scopeOptionActive : ""}`}>
-                <input
-                  type="radio"
-                  name="shippingScope"
-                  value="pincodes"
-                  checked={form.shippingScope === "pincodes"}
-                  onChange={() => change("shippingScope", "pincodes")}
-                />
-                <div>
-                  <strong>Specific Pincodes Only</strong>
-                  <p>Only customers with exact matching pincodes can buy.</p>
-                </div>
-              </label>
-            </div>
-
-            {form.shippingScope === "states" && (
-              <div className={invStyles.statesPickerBox}>
-                <span className={styles.label} style={{ marginBottom: 4 }}>Select Allowed States / Territories</span>
-                <p className={styles.hint} style={{ margin: "0 0 10px" }}>Only customers shipping to selected states will be permitted to checkout this plant.</p>
-                <div className={invStyles.statesGrid}>
-                  {INDIAN_STATES.map(stateName => {
-                    const currentSelected = (form.deliveryStates || "").split(",").map(s => s.trim()).filter(Boolean);
-                    const isChecked = currentSelected.includes(stateName);
-                    return (
-                      <label key={stateName} className={invStyles.stateChip}>
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => {
-                            const next = isChecked
-                              ? currentSelected.filter(s => s !== stateName)
-                              : [...currentSelected, stateName];
-                            change("deliveryStates", next.join(", "));
-                          }}
-                        />
-                        <span>{stateName}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {form.shippingScope === "pincodes" && (
-              <div className={invStyles.pincodesBox}>
-                <label className={styles.label} htmlFor="delivery-pincodes">Allowed 6-digit Pincodes (comma-separated)</label>
-                <textarea
-                  className={styles.nameInput}
-                  id="delivery-pincodes"
-                  rows={3}
-                  value={form.deliveryPincodes || ""}
-                  placeholder="e.g. 700001, 721253, 700091"
-                  onChange={event => change("deliveryPincodes", event.target.value)}
-                />
-                <p className={styles.hint}>Separate multiple pincodes with commas. Customers outside these pincodes cannot place an order for this plant.</p>
-              </div>
-            )}
 
             {/* Courier Delivery Charges */}
             <div className={invStyles.courierPricingSection}>
@@ -1088,18 +999,18 @@ export default function InventoryPanel() {
                     onChange={event => change("bluedartPrice", event.target.value)}
                   />
                   <span className={styles.hint} style={{ fontSize: "0.8rem", color: "#64748b" }}>
-                    Express priority delivery (fast & great plant quality).
+                    Express priority delivery (fast & great product quality).
                   </span>
                 </div>
               </div>
             </div>
 
             <label className={styles.label} htmlFor="product-description">Description (optional)</label>
-            <textarea className={styles.nameInput} id="product-description" rows={4} maxLength={10000} value={form.description || ""} onChange={event => change("description", event.target.value)} placeholder="Tell customers about this plant" />
+            <textarea className={styles.nameInput} id="product-description" rows={4} maxLength={10000} value={form.description || ""} onChange={event => change("description", event.target.value)} placeholder="Tell customers about this product" />
 
             <h3 className={styles.fieldHeading}>Product information</h3>
             {[
-              ["plantCare", "Plant Care Tips", "Watering, sunlight, soil and other care instructions"],
+              ["plantCare", "Usage & Care Tips", "How to use, dosage, storage and care instructions"],
               ["deliveryReturns", "Delivery & Returns", "Delivery times and the return policy for this product"],
             ].map(([key, label, placeholder]) => (
               <div key={key}>
@@ -1151,7 +1062,7 @@ export default function InventoryPanel() {
                 </span>
               </div>
               <p className={styles.hint} style={{ marginTop: 0, marginBottom: 12 }}>
-                Upload real photos of this plant and a review verification note. Customers can click the &quot;Product Review&quot; button on the product page to inspect these real photos.
+                Upload real photos of this product and a review verification note. Customers can click the &quot;Product Review&quot; button on the product page to inspect these real photos.
               </p>
 
               <div
@@ -1270,7 +1181,7 @@ export default function InventoryPanel() {
             <div className={invStyles.statCard}>
               <span className={invStyles.statDotInStock} aria-hidden="true" />
               <span>In Stock:</span>
-              <strong style={{ color: "#26784a" }}>{inStockCount}</strong>
+              <strong style={{ color: "#18381b" }}>{inStockCount}</strong>
             </div>
             <div className={invStyles.statCard}>
               <span className={invStyles.statDotSoldOut} aria-hidden="true" />
@@ -1287,7 +1198,7 @@ export default function InventoryPanel() {
                 <FiSearch aria-hidden="true" />
                 <input
                   type="search"
-                  placeholder="Search plants or categories…"
+                  placeholder="Search products or categories…"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   aria-label="Search products"
@@ -1370,7 +1281,7 @@ export default function InventoryPanel() {
               </span>
               <h3>No products found</h3>
               <p>
-                No plants match your search criteria. Try modifying your search or clearing the active filters.
+                No products match your search criteria. Try modifying your search or clearing the active filters.
               </p>
               <button
                 type="button"
@@ -1392,13 +1303,6 @@ export default function InventoryPanel() {
               {filteredProducts.map((product) => {
                 const assignedCatIds = Array.isArray(product.categoryIds) ? product.categoryIds : [product.categoryId].filter(Boolean);
                 const assignedCats = categories.filter((c) => assignedCatIds.includes(c.id));
-                const scopeLabel =
-                  product.shippingScope === "states"
-                    ? "📍 Specific States"
-                    : product.shippingScope === "pincodes"
-                    ? "📮 Pincodes"
-                    : "🇮🇳 All India";
-
                 const discountPercent = getDiscountPercent(product.price, product.oldPrice);
 
                 return (
@@ -1432,7 +1336,7 @@ export default function InventoryPanel() {
                     <div className={invStyles.cardImageWrap}>
                       {!isFilterActive && (
                         <div className={invStyles.dragHandleGrid}>
-                          <span className={invStyles.dragGripIcon} title="Drag to rearrange plant">⋮⋮</span>
+                          <span className={invStyles.dragGripIcon} title="Drag to rearrange product">⋮⋮</span>
                           <div className={invStyles.stepBtns}>
                             <button
                               type="button"
@@ -1504,9 +1408,8 @@ export default function InventoryPanel() {
                             {c.name}
                           </span>
                         ))}
-                        <span className={invStyles.shippingPill}>{scopeLabel}</span>
                         {product.statePricing && Object.keys(product.statePricing).length > 0 && (
-                          <span className={invStyles.shippingPill} style={{ background: "#eaf5ee", color: "#196939" }}>
+                          <span className={invStyles.shippingPill} style={{ background: "#f7f3eb", color: "#18381b" }}>
                             🏷️ {Object.keys(product.statePricing).length} States
                           </span>
                         )}
@@ -1580,11 +1483,10 @@ export default function InventoryPanel() {
                 <thead>
                   <tr>
                     {!isFilterActive && <th style={{ width: 44, textAlign: "center" }}>Order</th>}
-                    <th>Plant</th>
+                    <th>Product</th>
                     <th>Categories</th>
                     <th>Price</th>
                     <th>Stock Status</th>
-                    <th>Shipping Scope</th>
                     <th style={{ textAlign: "right" }}>Actions</th>
                   </tr>
                 </thead>
@@ -1592,12 +1494,6 @@ export default function InventoryPanel() {
                   {filteredProducts.map((product) => {
                     const assignedCatIds = Array.isArray(product.categoryIds) ? product.categoryIds : [product.categoryId].filter(Boolean);
                     const assignedCats = categories.filter((c) => assignedCatIds.includes(c.id));
-                    const scopeLabel =
-                      product.shippingScope === "states"
-                        ? "📍 States"
-                        : product.shippingScope === "pincodes"
-                        ? "📮 Pincodes"
-                        : "🇮🇳 All India";
 
                     return (
                       <tr
@@ -1677,16 +1573,16 @@ export default function InventoryPanel() {
                         </td>
                         <td>
                           <div>
-                            <strong style={{ color: "#1a4d32", fontSize: 14 }}>
+                            <strong style={{ color: "#18381b", fontSize: 14 }}>
                               ₹{formatRupee(product.price)}
                             </strong>
                             {product.oldPrice && (
-                              <div style={{ fontSize: 11, color: "#8a968f", textDecoration: "line-through" }}>
+                              <div style={{ fontSize: 11, color: "#666158", textDecoration: "line-through" }}>
                                 ₹{formatRupee(product.oldPrice)}
                               </div>
                             )}
                             {product.statePricing && Object.keys(product.statePricing).length > 0 && (
-                              <div style={{ fontSize: 10, color: "#257a46", marginTop: 2, fontWeight: 500 }}>
+                              <div style={{ fontSize: 10, color: "#18381b", marginTop: 2, fontWeight: 500 }}>
                                 🏷️ {Object.keys(product.statePricing).length} state prices
                               </div>
                             )}
@@ -1711,15 +1607,12 @@ export default function InventoryPanel() {
                                 width: 8,
                                 height: 8,
                                 borderRadius: "50%",
-                                background: product.inStock ? "#26784a" : "#dc2626",
+                                background: product.inStock ? "#18381b" : "#dc2626",
                                 marginRight: 4,
                               }}
                             />
                             {product.inStock ? "In Stock" : "Sold Out"}
                           </button>
-                        </td>
-                        <td>
-                          <span className={invStyles.shippingPill}>{scopeLabel}</span>
                         </td>
                         <td style={{ textAlign: "right" }}>
                           <div style={{ display: "inline-flex", gap: 6 }}>

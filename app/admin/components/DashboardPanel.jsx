@@ -101,8 +101,8 @@ export default function DashboardPanel({ active }) {
     : "";
 
   const metricColors = {
-    revenue: { stroke: "#26784a", fill: "rgba(38, 120, 74, 0.15)", unit: "₹" },
-    sales: { stroke: "#0d9488", fill: "rgba(13, 148, 136, 0.15)", unit: "" },
+    revenue: { stroke: "#18381b", fill: "rgba(24, 56, 27, 0.15)", unit: "₹" },
+    sales: { stroke: "#18381b", fill: "rgba(24, 56, 27, 0.15)", unit: "" },
     visitors: { stroke: "#2563eb", fill: "rgba(37, 99, 235, 0.12)", unit: "" },
     accounts: { stroke: "#d97706", fill: "rgba(217, 119, 6, 0.14)", unit: "" },
   };
@@ -166,7 +166,7 @@ export default function DashboardPanel({ active }) {
           role="button"
           tabIndex={0}
         >
-          <div className={styles.statIconWrap} style={{ background: "#eaf5ee", color: "#26784a" }}>
+          <div className={styles.statIconWrap} style={{ background: "#f7f3eb", color: "#18381b" }}>
             <FiDollarSign />
           </div>
           <div className={styles.statInfo}>
@@ -186,7 +186,7 @@ export default function DashboardPanel({ active }) {
           role="button"
           tabIndex={0}
         >
-          <div className={styles.statIconWrap} style={{ background: "#e6f8f6", color: "#0d9488" }}>
+          <div className={styles.statIconWrap} style={{ background: "#e6f8f6", color: "#18381b" }}>
             <FiShoppingBag />
           </div>
           <div className={styles.statInfo}>
@@ -298,7 +298,7 @@ export default function DashboardPanel({ active }) {
                       y1={y}
                       x2={chartWidth - paddingX}
                       y2={y}
-                      stroke="#e8efe9"
+                      stroke="#f7f3eb"
                       strokeDasharray="4 4"
                     />
                     <text
@@ -306,7 +306,7 @@ export default function DashboardPanel({ active }) {
                       y={y + 4}
                       textAnchor="end"
                       fontSize="10"
-                      fill="#899a8e"
+                      fill="#666158"
                     >
                       {activeColor.unit ? `${activeColor.unit}${labelVal}` : labelVal}
                     </text>
@@ -405,7 +405,7 @@ export default function DashboardPanel({ active }) {
               { status: "Selection", label: "Selection", color: "#8b5cf6" },
               { status: "Packaging", label: "Packaging", color: "#f59e0b" },
               { status: "Dispatched", label: "Dispatched", color: "#06b6d4" },
-              { status: "Delivered", label: "Delivered", color: "#10b981" },
+              { status: "Delivered", label: "Delivered", color: "#18381b" },
             ].map(({ status, label, color }) => {
               const count = data.fulfillmentBreakdown[status] || 0;
               return (

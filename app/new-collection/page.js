@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { FaLeaf } from "react-icons/fa";
 import { FiChevronRight, FiPackage } from "react-icons/fi";
 import ProductCard from "../components/ProductCard";
+import { SparkleIcon } from "../components/AyurvedicIcons";
 import { useCart } from "../context/CartContext";
 import { useStoreSettings } from "../context/StoreSettingsContext";
 import styles from "./page.module.css";
@@ -17,7 +17,7 @@ export default function NewCollectionPage() {
     return (
       navbarSettings?.items?.find((i) => i.id === "new-collection") || {
         label: "New Collection",
-        description: "Fresh arrivals, exotic varieties, and newly potted nursery selections.",
+        description: "Explore freshly released Doctor Noon Ayurvedic blends and new store arrivals.",
         productIds: [],
       }
     );
@@ -48,13 +48,13 @@ export default function NewCollectionPage() {
         {/* Hero Banner */}
         <header className={styles.hero}>
           <div className={styles.badge}>
-            <FaLeaf aria-hidden="true" />
+            <SparkleIcon size={14} aria-hidden="true" />
             <span>Latest Arrivals</span>
           </div>
           <h1 className={styles.title}>{config.label || "New Collection"}</h1>
           <p className={styles.description}>
             {config.description ||
-              "Discover our newest botanical additions, rare graftings, and fresh nursery arrivals."}
+              "Explore freshly released Doctor Noon Ayurvedic blends and new store arrivals."}
           </p>
         </header>
 
@@ -69,16 +69,16 @@ export default function NewCollectionPage() {
 
         {/* Product Grid */}
         {productsLoading ? (
-          <p style={{ textAlign: "center", padding: "40px 0", color: "#6a7c71" }}>
+          <p style={{ textAlign: "center", padding: "40px 0", color: "#666158" }}>
             Loading new collection...
           </p>
         ) : displayProducts.length === 0 ? (
           <div className={styles.empty}>
-            <FiPackage style={{ width: 44, height: 44, color: "#8da595" }} />
+            <FiPackage style={{ width: 44, height: 44, color: "#666158" }} />
             <h3>No Products Available</h3>
             <p>New botanical arrivals will be listed soon. In the meantime, browse our main catalogue.</p>
             <Link href="/collection" className={styles.ctaBtn}>
-              Browse All Plants
+              Browse All Products
             </Link>
           </div>
         ) : (

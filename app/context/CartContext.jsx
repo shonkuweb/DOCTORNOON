@@ -58,20 +58,29 @@ export function CartProvider({ children }) {
     localStorage.setItem("blooming-partners-cart", JSON.stringify(items));
   }, [items]);
 
-  const addItem = (slug, qty = 1, variant = null) => {
-    const product = products.find(product => product.slug === slug);
+  const addItem = (slug, qty = 1, variant = null, fallbackProduct = null) => {
+    const product = products.find(p => p.slug === slug) || fallbackProduct;
     if (!product || product.inStock === false || !Number.isInteger(qty) || qty < 1) return;
     setItems((prev) => {
       const found = prev.find((i) => i.slug === slug && i.variant === variant);
       if (found) {
         return prev.map((i) => (i.slug === slug && i.variant === variant ? { ...i, qty: i.qty + qty } : i));
       }
-      return [...prev, { slug, qty, variant }];
+      const snapshot = fallbackProduct && !products.some(p => p.slug === slug)
+        ? {
+            title: fallbackProduct.title,
+            subtitle: fallbackProduct.subtitle || "",
+            price: fallbackProduct.price,
+            oldPrice: fallbackProduct.oldPrice || "",
+            image: fallbackProduct.image || "",
+          }
+        : null;
+      return [...prev, { slug, qty, variant, ...(snapshot ? { snapshot } : {}) }];
     });
   };
 
   const showCartAfterAdd = () => {
-    if (window.matchMedia('(min-width: 768px)').matches) setIsSidebarOpen(true);
+    setIsSidebarOpen(true);
   };
 
   const updateQty = (slug, variant, qty) => {
@@ -101,12 +110,25 @@ export function CartProvider({ children }) {
       items
         .map((item) => {
           const product = products.find((p) => p.slug === item.slug);
-          if (!product || product.inStock === false) return null;
-          let price = product.price;
-          if (item.variant && product.adeniumOptions && product.adeniumOptions[item.variant]) {
-            price = product.adeniumOptions[item.variant];
+          if (product) {
+            if (product.inStock === false) return null;
+            let price = product.price;
+            if (item.variant && product.adeniumOptions && product.adeniumOptions[item.variant]) {
+              price = product.adeniumOptions[item.variant];
+            }
+            return { ...product, qty: item.qty, variant: item.variant, price };
           }
-          return { ...product, qty: item.qty, variant: item.variant, price };
+          if (item.snapshot) {
+            return {
+              id: item.slug,
+              slug: item.slug,
+              ...item.snapshot,
+              qty: item.qty,
+              variant: item.variant,
+              isPreviewOnly: true,
+            };
+          }
+          return null;
         })
         .filter(Boolean),
     [items, products]

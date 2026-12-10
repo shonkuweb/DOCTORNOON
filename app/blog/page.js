@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { FaLeaf } from "react-icons/fa";
 import { FiArrowRight, FiCalendar, FiChevronRight, FiClock, FiFileText } from "react-icons/fi";
 import styles from "./page.module.css";
 
-const CATEGORIES = ["All", "Plant Care", "Fertilizers", "Gardening Tips"];
+const CATEGORIES = ["All", "Product Care", "Oral Detox", "Wellness Tips"];
 
 export default function BlogListingPage() {
   const [blogs, setBlogs] = useState([]);
@@ -42,18 +41,18 @@ export default function BlogListingPage() {
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <FiChevronRight aria-hidden="true" />
-          <span>Gardening Blog</span>
+          <span>Blogs</span>
         </nav>
 
         {/* Hero Header */}
         <header className={styles.hero}>
           <div className={styles.badge}>
-            <FaLeaf aria-hidden="true" />
-            <span>Nursery Knowledge & Guides</span>
+            <FiFileText aria-hidden="true" />
+            <span>Product Knowledge &amp; Guides</span>
           </div>
-          <h1 className={styles.title}>SabujKuthi Plant Care Blog</h1>
+          <h1 className={styles.title}>Doctor Noon Product Care Blog</h1>
           <p className={styles.subtitle}>
-            Practical growing advice, organic fertilizer recipes, and seasonal plant protection tips directly from our nursery grounds.
+            Practical usage advice, natural ingredient guides, and Ayurvedic oral care tips directly from Doctor Noon.
           </p>
         </header>
 
@@ -73,18 +72,18 @@ export default function BlogListingPage() {
 
         {/* Blog Posts Grid */}
         {loading ? (
-          <p style={{ textAlign: "center", padding: "60px 0", color: "#6a7d71" }}>
+          <p style={{ textAlign: "center", padding: "60px 0", color: "#666158" }}>
             Loading blog articles...
           </p>
         ) : filteredBlogs.length === 0 ? (
           <div className={styles.emptyState}>
-            <FiFileText style={{ width: 44, height: 44, color: "#8da595", marginBottom: 12 }} />
+            <FiFileText style={{ width: 44, height: 44, color: "#666158", marginBottom: 12 }} />
             <h3>No articles in this category</h3>
             <p>Check back soon for new guides or browse all articles.</p>
             <button
               type="button"
               className={styles.filterPill}
-              style={{ background: "#26784a", color: "#fff", borderColor: "#26784a" }}
+              style={{ background: "#18381b", color: "#fff", borderColor: "#18381b" }}
               onClick={() => setActiveCategory("All")}
             >
               View All Articles
@@ -98,8 +97,8 @@ export default function BlogListingPage() {
                   {post.coverImage ? (
                     <img src={post.coverImage} alt={post.title} loading="lazy" />
                   ) : (
-                    <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", color: "#8aa293" }}>
-                      <FaLeaf style={{ width: 36, height: 36 }} />
+                    <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", color: "#666158" }}>
+                      <FiFileText style={{ width: 36, height: 36 }} />
                     </div>
                   )}
                   {post.category && <span className={styles.categoryTag}>{post.category}</span>}

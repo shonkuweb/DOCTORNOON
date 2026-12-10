@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaLeaf } from "react-icons/fa";
-import { FiArrowLeft, FiCalendar, FiChevronRight, FiClock, FiShare2, FiUser } from "react-icons/fi";
+import { FiArrowLeft, FiCalendar, FiChevronRight, FiClock, FiFileText, FiShare2, FiUser } from "react-icons/fi";
 import { prisma } from "../../../lib/prisma";
 import styles from "./page.module.css";
 
@@ -10,9 +9,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = await prisma.blogPost.findUnique({ where: { slug } });
-  if (!blog || !blog.isPublished) return { title: "Blog Post | SabujKuthi Nursery" };
+  if (!blog || !blog.isPublished) return { title: "Blog Post | Doctor Noon" };
   return {
-    title: `${blog.title} | SabujKuthi Nursery`,
+    title: `${blog.title} | Doctor Noon`,
     description: blog.excerpt || blog.title,
   };
 }
@@ -49,7 +48,7 @@ export default async function BlogPostPage({ params }) {
         <header className={styles.header}>
           {blog.category && (
             <span className={styles.categoryBadge}>
-              <FaLeaf aria-hidden="true" />
+              <FiFileText aria-hidden="true" />
               <span>{blog.category}</span>
             </span>
           )}
@@ -59,7 +58,7 @@ export default async function BlogPostPage({ params }) {
           <div className={styles.metaRow}>
             <span className={styles.metaItem}>
               <FiUser aria-hidden="true" />
-              <span>{blog.author || "SabujKuthi Nursery"}</span>
+              <span>{blog.author || "Doctor Noon"}</span>
             </span>
             <span>·</span>
             <span className={styles.metaItem}>
@@ -121,7 +120,7 @@ export default async function BlogPostPage({ params }) {
           </div>
           <a
             href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-              `${blog.title} - SabujKuthi Nursery`
+              `${blog.title} - Doctor Noon`
             )}`}
             target="_blank"
             rel="noopener noreferrer"

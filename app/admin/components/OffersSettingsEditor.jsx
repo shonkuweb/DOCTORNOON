@@ -128,7 +128,7 @@ export default function OffersSettingsEditor({ onSavingChange }) {
             maxLength={250}
             className={styles.input}
             value={settings.announcementText || ""}
-            placeholder="e.g. Festival Offer: Flat 10% OFF on all orders above ₹999! 🌿"
+            placeholder="e.g. Festival Offer: Flat 10% OFF on all orders above ₹999!"
             onChange={(e) => updateField("announcementText", e.target.value)}
           />
           <span className={styles.helper}>Displayed prominently at the very top of the store.</span>
@@ -282,7 +282,7 @@ export default function OffersSettingsEditor({ onSavingChange }) {
             </div>
             <div className={styles.nudgeFooter}>
               <span>65% completed</span>
-              <span className={styles.previewCtaBtn}>{rule.bannerCtaText || "Add More Plants"} →</span>
+              <span className={styles.previewCtaBtn}>{rule.bannerCtaText || "Add More Products"} →</span>
             </div>
           </div>
         </div>

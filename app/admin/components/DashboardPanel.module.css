@@ -16,14 +16,14 @@
   margin: 0 0 4px;
   font-size: 24px;
   font-weight: 700;
-  color: #1e3328;
+  color: #18381b;
   letter-spacing: -0.5px;
 }
 
 .subtitle {
   margin: 0;
   font-size: 13.5px;
-  color: #64756b;
+  color: #666158;
 }
 
 .controls {
@@ -35,7 +35,7 @@
 .periodTabs {
   display: inline-flex;
   padding: 3px;
-  background: #e9f0ec;
+  background: #f7f3eb;
   border-radius: 9px;
   gap: 2px;
 }
@@ -45,7 +45,7 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #52665a;
+  color: #666158;
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 500;
@@ -54,12 +54,12 @@
 }
 
 .periodBtn:hover {
-  color: #1b4b32;
+  color: #18381b;
 }
 
 .periodBtnActive {
   background: #ffffff;
-  color: #1b4b32;
+  color: #18381b;
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
@@ -69,17 +69,17 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid #d9e3dd;
+  border: 1px solid #efe9dc;
   border-radius: 8px;
   background: #ffffff;
-  color: #4b6255;
+  color: #18381b;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .refreshBtn:hover {
-  background: #f0f6f2;
-  color: #1a4d32;
+  background: #f7f3eb;
+  color: #18381b;
 }
 
 .spinning {
@@ -126,7 +126,7 @@
   gap: 16px;
   padding: 20px 18px;
   background: #ffffff;
-  border: 1.5px solid #e3ebe5;
+  border: 1.5px solid #efe9dc;
   border-radius: 14px;
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -134,14 +134,14 @@
 
 .statCard:hover {
   transform: translateY(-2px);
-  border-color: #b8d4c3;
-  box-shadow: 0 4px 12px rgba(38, 120, 74, 0.08);
+  border-color: #dfd6c5;
+  box-shadow: 0 4px 12px rgba(24, 56, 27, 0.08);
 }
 
 .statCardActive {
-  border-color: #26784a;
+  border-color: #18381b;
   background: #fcfefc;
-  box-shadow: 0 4px 14px rgba(38, 120, 74, 0.12);
+  box-shadow: 0 4px 14px rgba(24, 56, 27, 0.12);
 }
 
 .statIconWrap {
@@ -163,25 +163,25 @@
 .statLabel {
   font-size: 12px;
   font-weight: 500;
-  color: #6a7c72;
+  color: #666158;
 }
 
 .statValue {
   font-size: 22px;
   font-weight: 700;
-  color: #173123;
+  color: #18381b;
   letter-spacing: -0.5px;
 }
 
 .statSub {
   font-size: 11px;
-  color: #8fa096;
+  color: #666158;
 }
 
 /* Main Chart Card */
 .chartCard {
   background: #ffffff;
-  border: 1px solid #e3eae6;
+  border: 1px solid #efe9dc;
   border-radius: 16px;
   padding: 24px;
   display: flex;
@@ -207,14 +207,14 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.4px;
-  color: #829489;
+  color: #666158;
 }
 
 .chartHeader h3 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
-  color: #1c3327;
+  color: #18381b;
 }
 
 .chartMetricToggles {
@@ -224,10 +224,10 @@
 
 .metricTab {
   padding: 6px 12px;
-  border: 1px solid #e0e8e2;
+  border: 1px solid #efe9dc;
   border-radius: 8px;
   background: #ffffff;
-  color: #55695d;
+  color: #666158;
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
@@ -236,14 +236,14 @@
 }
 
 .metricTab:hover {
-  background: #f2f7f4;
-  color: #194830;
+  background: #f7f3eb;
+  color: #18381b;
 }
 
 .metricTabActive {
-  background: #e9f4ed;
-  border-color: #bad9c5;
-  color: #1b5335;
+  background: #f7f3eb;
+  border-color: #dfd6c5;
+  color: #18381b;
   font-weight: 600;
 }
 
@@ -267,7 +267,7 @@
   position: absolute;
   transform: translate(-50%, -125%);
   padding: 6px 10px;
-  background: #1c3327;
+  background: #18381b;
   color: #ffffff;
   border-radius: 7px;
   font-size: 11.5px;
@@ -278,7 +278,7 @@
 }
 
 .tooltipValue {
-  color: #72e09b;
+  color: #18381b;
   font-weight: 600;
   margin-top: 2px;
 }
@@ -288,21 +288,21 @@
   justify-content: space-between;
   padding: 0 10px;
   font-size: 11px;
-  color: #8c9d92;
+  color: #666158;
 }
 
 .emptyChart {
   display: grid;
   place-items: center;
   height: 100%;
-  color: #92a398;
+  color: #666158;
   font-size: 13px;
 }
 
 /* Fulfillment Breakdown */
 .fulfillmentCard {
   background: #ffffff;
-  border: 1px solid #e3eae6;
+  border: 1px solid #efe9dc;
   border-radius: 14px;
   padding: 20px 24px;
 }
@@ -318,12 +318,12 @@
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: #1d3327;
+  color: #18381b;
 }
 
 .fulfillmentHeader span {
   font-size: 12px;
-  color: #798b80;
+  color: #666158;
 }
 
 .fulfillmentList {
@@ -338,7 +338,7 @@
   gap: 10px;
   padding: 12px 14px;
   background: #f7faf8;
-  border: 1px solid #e7efe9;
+  border: 1px solid #f7f3eb;
   border-radius: 10px;
 }
 
@@ -351,14 +351,14 @@
 
 .fulfillmentItemLabel {
   font-size: 12.5px;
-  color: #4f6356;
+  color: #18381b;
   flex: 1;
 }
 
 .fulfillmentItemCount {
   font-size: 15px;
   font-weight: 700;
-  color: #1c3327;
+  color: #18381b;
 }
 
 @media (max-width: 1024px) {

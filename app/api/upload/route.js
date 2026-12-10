@@ -2,12 +2,12 @@ import { NextResponse } from 'next/server';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { uploadToR2, uploadDataUrlToR2 } from '../../../lib/r2.mjs';
+import { getWritableUploadDir } from '../../../lib/local-uploads.mjs';
 
 export const dynamic = 'force-dynamic';
 
 async function saveToLocalUploads(buffer, filename) {
-  const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-  await fs.mkdir(uploadsDir, { recursive: true });
+  const uploadsDir = await getWritableUploadDir();
   const safeName = `${Date.now()}_${filename.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
   const filePath = path.join(uploadsDir, safeName);
   await fs.writeFile(filePath, buffer);

@@ -34,7 +34,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
-COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
 # Set the correct permission for prerender cache
 RUN mkdir .next && chown nextjs:nodejs .next
@@ -57,7 +57,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/scripts/initialize-categories.cjs
 COPY --from=builder --chown=nextjs:nodejs /app/app/data/categories.json ./app/data/categories.json
 
 # Ensure persistent data folder exists with correct permissions
-RUN mkdir -p /data && chown -R nextjs:nodejs /data
+RUN mkdir -p /data/uploads && chown -R nextjs:nodejs /data
 
 # Startup script
 COPY --chown=nextjs:nodejs start.sh ./

@@ -84,9 +84,11 @@ export default function HeroSettingsEditor({ onSavingChange }) {
           channel.postMessage("hero-updated");
           channel.close();
         }
+      } else {
+        setError(data?.error || "Unable to save hero banner settings.");
       }
     } catch (e) {
-      console.warn("Auto-save hero banner failed:", e);
+      setError(e?.message || "Unable to save hero banner settings.");
     }
   };
 

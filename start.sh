@@ -1,8 +1,8 @@
 #!/bin/sh
 set -e
 
-# Ensure persistent data directory exists
-mkdir -p /data 2>/dev/null || true
+# Ensure persistent data and upload directories exist
+mkdir -p /data /data/uploads 2>/dev/null || true
 
 # Ensure the SQLite database exists in the persistent volume
 if [ ! -f /data/dev.db ]; then

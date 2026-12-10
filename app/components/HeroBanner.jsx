@@ -11,7 +11,10 @@ export default function HeroBanner() {
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef(null);
 
-  const adminDesktop = (heroSettings?.desktopHeroImages || heroSettings?.heroImages || []).filter(Boolean);
+  const rawDesktop = Array.isArray(heroSettings?.desktopHeroImages) && heroSettings.desktopHeroImages.length > 0
+    ? heroSettings.desktopHeroImages
+    : (heroSettings?.heroImages || []);
+  const adminDesktop = rawDesktop.filter(Boolean);
   const adminMobile = (heroSettings?.mobileHeroImages || []).filter(Boolean);
   const slideCount = Math.max(adminDesktop.length, adminMobile.length);
 

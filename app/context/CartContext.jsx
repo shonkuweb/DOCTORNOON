@@ -12,6 +12,20 @@ export function CartProvider({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const refreshProducts = useCallback(async (signal) => {
+    try {
+      const response = await fetch("/api/products", { cache: "no-store", signal });
+      const data = await response.json();
+      if (!response.ok || !Array.isArray(data)) throw new Error("Unable to load products");
+      setProducts(data);
+      setProductsError(false);
+    } catch (error) {
+      if (error.name !== "AbortError") setProductsError(true);
+    } finally {
+      if (!signal?.aborted) setProductsLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     let active = true;
     let controller;
@@ -19,16 +33,7 @@ export function CartProvider({ children }) {
       controller?.abort();
       const requestController = new AbortController();
       controller = requestController;
-      try {
-        const response = await fetch("/api/products", { cache: "no-store", signal: requestController.signal });
-        const data = await response.json();
-        if (!response.ok || !Array.isArray(data)) throw new Error("Unable to load products");
-        if (active) { setProducts(data); setProductsError(false); }
-      } catch (error) {
-        if (active && error.name !== "AbortError") setProductsError(true);
-      } finally {
-        if (active && !requestController.signal.aborted) setProductsLoading(false);
-      }
+      if (active) await refreshProducts(requestController.signal);
     };
     const onVisible = () => { if (document.visibilityState === "visible") refresh(); };
     refresh();
@@ -41,7 +46,7 @@ export function CartProvider({ children }) {
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, []);
+  }, [refreshProducts]);
 
   useEffect(() => {
     const saved = localStorage.getItem("blooming-partners-cart");
@@ -135,7 +140,7 @@ export function CartProvider({ children }) {
   );
 
   return (
-    <CartContext.Provider value={{ items: detailedItems, addItem, showCartAfterAdd, updateQty, removeItem, clear, removePurchased, products, productsLoading, productsError, isSidebarOpen, setIsSidebarOpen, isMenuOpen, setIsMenuOpen }}>
+    <CartContext.Provider value={{ items: detailedItems, addItem, showCartAfterAdd, updateQty, removeItem, clear, removePurchased, refreshProducts, products, productsLoading, productsError, isSidebarOpen, setIsSidebarOpen, isMenuOpen, setIsMenuOpen }}>
       {children}
     </CartContext.Provider>
   );

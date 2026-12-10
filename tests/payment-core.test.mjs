@@ -4,6 +4,7 @@ import { createHmac } from 'node:crypto';
 import { completePayment, paise, prepareCheckout, validSignature } from '../lib/payment-core.mjs';
 import { deliveryPaise } from '../lib/shipping.mjs';
 import { createAdminSession, verifyAdminSession } from '../lib/admin-session.mjs';
+import { getStoredOffersSettings } from '../lib/discounts.mjs';
 
 const product = { id: 'p1', slug: 'plant', title: 'Plant', price: '99.99', inStock: true, isPublished: true, category: { isVisible: true } };
 const customer = { name: 'Test Customer', phone: '9999999999', address: '10 Test Road, Test City', pincode: '721152' };
@@ -102,4 +103,15 @@ test('a concurrent capture is recovered without duplicating an order', async () 
     markPaid: async () => { writes++; return { ...order, status: 'paid' }; },
   });
   assert.equal(result.status, 'paid'); assert.equal(writes, 1); assert.equal(reads, 2);
+});
+test('getStoredOffersSettings defaults match checkout discount totals when DB row is absent', async () => {
+  const emptyPrisma = { settings: { findUnique: async () => null } };
+  const offers = await getStoredOffersSettings(emptyPrisma);
+  assert.equal(offers.discountRule.enabled, true);
+  const item999 = { ...product, price: '999' };
+  const quote = prepareCheckout({ customer, items: [{ slug: 'plant', qty: 1 }] }, [item999], {}, offers.discountRule);
+  assert.equal(quote.subtotal, 99900);
+  assert.equal(quote.discount, 10000);
+  assert.equal(quote.shipping, 4000);
+  assert.equal(quote.total, 93900);
 });

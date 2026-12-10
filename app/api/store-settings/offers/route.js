@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../../lib/prisma';
 import { isAdminRequest } from '../../../../lib/admin-session.mjs';
-import { DEFAULT_OFFERS_SETTINGS, validateOffersSettings } from '../../../../lib/discounts.mjs';
+import { DEFAULT_OFFERS_SETTINGS, getStoredOffersSettings, validateOffersSettings } from '../../../../lib/discounts.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,13 +11,7 @@ const json = (data, status = 200) =>
 
 export async function GET() {
   try {
-    const record = await prisma.settings.findUnique({ where: { key: OFFERS_SETTINGS_KEY } });
-    if (!record?.value) {
-      return json(DEFAULT_OFFERS_SETTINGS);
-    }
-    const parsed = JSON.parse(record.value);
-    const { settings } = validateOffersSettings(parsed);
-    return json(settings || DEFAULT_OFFERS_SETTINGS);
+    return json(await getStoredOffersSettings(prisma));
   } catch {
     return json(DEFAULT_OFFERS_SETTINGS);
   }

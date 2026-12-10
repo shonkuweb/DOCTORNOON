@@ -12,7 +12,7 @@ import { deliveryPaise, getEffectiveShippingConfig, FREE_DELIVERY_THRESHOLD } fr
 import { checkoutPost, loadRazorpay } from "../../lib/razorpay-checkout";
 import { calculateDiscount } from "../../lib/discounts.mjs";
 import { getStateFromPincode } from "../../lib/indian-regions.mjs";
-import { getProductPriceInfo, normalizeGstPercent, calculateItemGstPaise } from "../../lib/product-pricing.mjs";
+import { getProductPriceInfo, normalizeGstPercent, calculateItemGstPaise, toPaise } from "../../lib/product-pricing.mjs";
 import DiscountNudgeBanner from "../components/DiscountNudgeBanner";
 import styles from "./page.module.css";
 
@@ -20,9 +20,9 @@ const money = paise => (paise / 100).toLocaleString('en-IN', { minimumFractionDi
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, productsLoading, productsError, removePurchased } = useCart();
+  const { items, productsLoading, productsError, removePurchased, refreshProducts } = useCart();
   const { customer } = useCustomer();
-  const { deliverySettings, offersSettings } = useStoreSettings();
+  const { deliverySettings, offersSettings, loading: settingsLoading, refresh: refreshSettings } = useStoreSettings();
   const [form, setForm] = useState({ name: '', phone: '', email: '', pincode: '', address: '' });
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function CheckoutPage() {
 
   const effectiveItems = items.map(item => {
     const priceInfo = getProductPriceInfo(item, { state: customerState, variant: item.variant });
-    const unitAmount = Math.round(Number(priceInfo.price) * 100);
+    const unitAmount = toPaise(priceInfo.price);
     const gstPercent = normalizeGstPercent(item.gstPercent);
     const gstAmount = calculateItemGstPaise(unitAmount, item.qty, gstPercent);
     return {
@@ -196,6 +196,10 @@ export default function CheckoutPage() {
       checkout.open();
     } catch (error) {
       if (error.code === 'restart_checkout' || error.status === 502) attempt.current = attempt.current ? { ...attempt.current, token: `${crypto.randomUUID()}${crypto.randomUUID()}` } : null;
+      if (error.status === 409) {
+        refreshProducts?.();
+        refreshSettings?.();
+      }
       setMessage(error.message || 'Unable to start payment. Please try again.'); setBusy(false);
     }
   };
@@ -293,7 +297,7 @@ export default function CheckoutPage() {
                         <span className={styles.statePriceBadge}>Special rate for {item.matchedState}</span>
                       )}
                     </div>
-                    <strong>₹{money(Math.round(Number(item.effectivePrice) * 100) * item.qty)}</strong>
+                    <strong>₹{money(item.unitAmount * item.qty)}</strong>
                   </div>
                 ))}
                 <div className={styles.totals}>
@@ -309,7 +313,7 @@ export default function CheckoutPage() {
                 </div>
                 <p className={styles.hint}>Free delivery on orders ₹{(deliverySettings?.freeDeliveryThreshold ?? FREE_DELIVERY_THRESHOLD).toLocaleString('en-IN')} and above. Prices are checked again before payment.</p>
               </section>
-              <button className={styles.pay} type="submit" disabled={!items.length || busy}><FiCreditCard aria-hidden="true" />{busy ? 'Processing…' : `Pay ₹${money(total)} with Razorpay`}</button>
+              <button className={styles.pay} type="submit" disabled={!items.length || busy || settingsLoading}><FiCreditCard aria-hidden="true" />{busy ? 'Processing…' : settingsLoading ? 'Updating totals…' : `Pay ₹${money(total)} with Razorpay`}</button>
             </div>
           </div>
         </fieldset>

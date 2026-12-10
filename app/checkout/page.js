@@ -4,7 +4,7 @@ import Link from "next/link";
 import { business } from "../../lib/business.mjs";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiCreditCard, FiLock, FiShield } from "react-icons/fi";
+import { FiCreditCard, FiInfo, FiLock, FiShield, FiX } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
 import { useCustomer } from "../context/CustomerContext";
 import { useStoreSettings } from "../context/StoreSettingsContext";
@@ -39,6 +39,8 @@ export default function CheckoutPage() {
   const [message, setMessage] = useState('');
   const [pending, setPending] = useState(null);
   const [testMode, setTestMode] = useState(false);
+  const [demoPopupOpen, setDemoPopupOpen] = useState(false);
+  const demoDialogRef = useRef(null);
   const attempt = useRef(null);
   const [courier, setCourier] = useState('dtdc');
   const customerState = customer?.state || getStateFromPincode(form.pincode) || null;
@@ -142,66 +144,20 @@ export default function CheckoutPage() {
     finally { setBusy(false); }
   };
 
+  useEffect(() => {
+    const dialog = demoDialogRef.current;
+    if (!dialog) return;
+    if (demoPopupOpen) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [demoPopupOpen]);
+
   const pay = async event => {
     event.preventDefault();
-    if (busy || !items.length) return;
-    setBusy(true); setMessage('Preparing secure checkout…');
-    try {
-      if (pending) {
-        const existing = await checkoutPost('/api/checkout/status', pending);
-        if (existing.status === 'paid') { finish(existing.order, pending.token); return; }
-      }
-      const payload = {
-        customer: { ...form, state: customerState || undefined },
-        items: items.map(item => ({ slug: item.slug, qty: item.qty, variant: item.variant || null })),
-        courier,
-        expectedTotal: total,
-        couponCode: appliedCoupon?.couponCode || undefined
-      };
-      const fingerprint = JSON.stringify(payload);
-      if (!attempt.current || attempt.current.fingerprint !== fingerprint) attempt.current = { fingerprint, token: !attempt.current && pending ? pending.token : `${crypto.randomUUID()}${crypto.randomUUID()}` };
-      const token = attempt.current.token;
-      // Check browser storage before opening a payment so the receipt can be recovered.
-      sessionStorage.setItem('checkout-storage-check', 'ok'); sessionStorage.removeItem('checkout-storage-check');
-      const Razorpay = await loadRazorpay();
-      const result = await checkoutPost('/api/checkout/create', { ...payload, token });
-      if (result.status === 'paid') { finish(result.order, token); return; }
-      const session = { orderId: result.orderId, token };
-      sessionStorage.setItem('pending-checkout', JSON.stringify(session));
-      setPending(session); setTestMode(result.paymentMode === 'test');
-      const checkout = new Razorpay({
-        key: result.keyId, amount: result.amount, currency: result.currency,
-        order_id: result.razorpayOrderId, name: business.name, description: `Order ${result.receipt}`,
-        prefill: result.customer, theme: { color: '#18381b' },
-        handler: async payment => {
-          setMessage('Confirming your payment with Razorpay…');
-          try {
-            const verified = await checkoutPost('/api/checkout/verify', { ...session, ...payment });
-            if (verified.status === 'paid') finish(verified.order, token);
-            else setMessage('Payment is awaiting capture. Use “Check payment status” before retrying.');
-          } catch (error) { setMessage(`${error.message} Check payment status before paying again.`); }
-          finally { setBusy(false); }
-        },
-        modal: { ondismiss: async () => {
-          try {
-            const status = await checkoutPost('/api/checkout/status', session);
-            if (status.status === 'paid') { finish(status.order, token); return; }
-            setMessage('Payment checkout was closed. Your cart is saved; retry when you are ready.');
-          } catch { setMessage('Checkout closed. Check payment status before retrying.'); }
-          finally { setBusy(false); }
-        } },
-      });
-      checkout.on('payment.failed', () => setMessage('Payment failed. You can retry in Razorpay or close checkout. Your cart has been kept.'));
-      setMessage(result.paymentMode === 'test' ? 'Razorpay test checkout is open. No real money will be charged.' : 'Complete your payment in Razorpay.');
-      checkout.open();
-    } catch (error) {
-      if (error.code === 'restart_checkout' || error.status === 502) attempt.current = attempt.current ? { ...attempt.current, token: `${crypto.randomUUID()}${crypto.randomUUID()}` } : null;
-      if (error.status === 409) {
-        refreshProducts?.();
-        refreshSettings?.();
-      }
-      setMessage(error.message || 'Unable to start payment. Please try again.'); setBusy(false);
-    }
+    if (!items.length) return;
+    setDemoPopupOpen(true);
   };
 
   return (
@@ -322,6 +278,45 @@ export default function CheckoutPage() {
       {pending && <button type="button" className={styles.statusButton} disabled={busy} onClick={checkStatus}>Check payment status</button>}
       {testMode && <p className={styles.test}>Test mode · no real money is charged</p>}
       <p className={styles.secure}><FiShield aria-hidden="true" />Orders are confirmed only after payment verification.</p>
+      <dialog
+        ref={demoDialogRef}
+        className={styles.demoDialog}
+        aria-labelledby="demo-payment-title"
+        onCancel={(e) => { e.preventDefault(); setDemoPopupOpen(false); }}
+        onClick={(e) => { if (e.target === demoDialogRef.current) setDemoPopupOpen(false); }}
+      >
+        <div className={styles.demoCard}>
+          <button
+            type="button"
+            className={styles.demoCloseBtn}
+            aria-label="Close notice"
+            onClick={() => setDemoPopupOpen(false)}
+          >
+            <FiX aria-hidden="true" />
+          </button>
+          <div className={styles.demoIconWrap} aria-hidden="true">
+            <FiInfo />
+          </div>
+          <span className={styles.demoEyebrow}>Demo Storefront</span>
+          <h2 id="demo-payment-title" className={styles.demoTitle}>
+            Payments Temporarily Disabled
+          </h2>
+          <p className={styles.demoText}>
+            This is a demo version of the website and doesn&apos;t accept payment at this moment, Contact ShonkuWEB for more details.
+          </p>
+          <div className={styles.demoTotalPill}>
+            <span>Estimated Order Total</span>
+            <strong>₹{money(total)}</strong>
+          </div>
+          <button
+            type="button"
+            className={styles.demoPrimaryBtn}
+            onClick={() => setDemoPopupOpen(false)}
+          >
+            Okay, Got It
+          </button>
+        </div>
+      </dialog>
     </main>
   );
 }

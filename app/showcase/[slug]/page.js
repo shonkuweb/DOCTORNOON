@@ -28,7 +28,7 @@ export default function ShowcasePage({ params }) {
     return {
       id: slug,
       label: formattedTitle || "Collection Showcase",
-      description: "Explore our specially curated nursery selections, fresh saplings, and essentials.",
+      description: "Explore our specially curated Doctor Noon selections and daily essentials.",
       productIds: [],
     };
   }, [navbarSettings, slug]);
@@ -84,7 +84,7 @@ export default function ShowcasePage({ params }) {
           <div className={styles.empty}>
             <FiPackage style={{ width: 44, height: 44, color: "#666158" }} />
             <h3>No Products in this Showcase Yet</h3>
-            <p>Products are being added to this showcase. Explore our complete nursery inventory below.</p>
+            <p>Products are being added to this showcase. Explore our complete Doctor Noon catalog below.</p>
             <Link href="/collection" className={styles.ctaBtn}>
               Browse All Products
             </Link>

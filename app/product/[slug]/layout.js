@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
       keywords: [
         product.title,
         `buy ${product.title} online`,
-        `${product.title} wholesale nursery`,
+        `${product.title} wholesale store`,
         `${product.title} price`,
         business.name,
         "ayurvedic product",

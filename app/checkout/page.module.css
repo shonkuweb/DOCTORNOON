@@ -247,3 +247,121 @@
   font-size: 10px;
   font-weight: 600;
 }
+
+.demoDialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 430px;
+  width: calc(100% - 32px);
+  border-radius: 24px;
+}
+
+.demoDialog::backdrop {
+  background: rgba(24, 56, 27, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.demoCard {
+  position: relative;
+  background: #fbf7f0;
+  border: 1.5px solid #dfd6c5;
+  border-radius: 24px;
+  padding: 32px 26px 26px;
+  text-align: center;
+  box-shadow: 0 24px 56px rgba(24, 56, 27, 0.22);
+}
+
+.demoCloseBtn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e5ddd0;
+  background: #ffffff;
+  color: #18381b;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.demoCloseBtn:hover {
+  background: #f4efe6;
+}
+
+.demoIconWrap {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: #18381b;
+  color: #fbf7f0;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+}
+
+.demoEyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #666158;
+  margin-bottom: 6px;
+}
+
+.demoTitle {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #18381b;
+}
+
+.demoText {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #18381b;
+}
+
+.demoTotalPill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f4efe6;
+  border: 1px solid #dfd6c5;
+  border-radius: 12px;
+  padding: 11px 16px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: #666158;
+}
+
+.demoTotalPill strong {
+  color: #18381b;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.demoPrimaryBtn {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: #18381b;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.demoPrimaryBtn:hover {
+  opacity: 0.92;
+}

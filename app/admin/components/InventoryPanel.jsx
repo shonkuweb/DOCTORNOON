@@ -1130,7 +1130,7 @@ export default function InventoryPanel() {
                   rows={3}
                   maxLength={10000}
                   value={form.reviewText || ""}
-                  placeholder="e.g. Actual nursery batch photo from our greenhouse showing healthy rootstock and double blooms."
+                  placeholder="e.g. Actual batch photo from our Doctor Noon store."
                   onChange={event => change("reviewText", event.target.value)}
                 />
               </div>

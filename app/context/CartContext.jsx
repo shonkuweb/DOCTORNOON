@@ -101,13 +101,13 @@ export function CartProvider({ children }) {
 
   const removePurchased = useCallback((orderId, purchased) => {
     let processed = [];
-    try { processed = JSON.parse(localStorage.getItem('nursery-confirmed-cart-orders') || '[]'); } catch {}
+    try { processed = JSON.parse(localStorage.getItem('doctornoon-confirmed-cart-orders') || '[]'); } catch {}
     if (processed.includes(orderId)) return;
     setItems(current => current.map(item => {
       const paid = purchased.find(line => line.slug === item.slug && (line.variant || null) === (item.variant || null));
       return paid ? { ...item, qty: Math.max(0, item.qty - paid.qty) } : item;
     }).filter(item => item.qty > 0));
-    try { localStorage.setItem('nursery-confirmed-cart-orders', JSON.stringify([...processed, orderId].slice(-100))); } catch {}
+    try { localStorage.setItem('doctornoon-confirmed-cart-orders', JSON.stringify([...processed, orderId].slice(-100))); } catch {}
   }, []);
 
   const detailedItems = useMemo(

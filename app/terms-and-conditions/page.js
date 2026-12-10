@@ -27,7 +27,7 @@ export default function TermsPage() {
         <h2>3. Pricing, GST &amp; Variable Delivery Charges</h2>
         <ul>
           <li>All product prices are listed in Indian Rupees (INR / ₹) and are validated on the server before payment.</li>
-          <li>Prices may vary by delivery state where state-wise nursery rates apply, and applicable product GST percentages are calculated transparently per item at checkout.</li>
+          <li>Prices may vary by delivery state where state-wise pricing applies, and applicable product GST percentages are calculated transparently per item at checkout.</li>
           <li><strong>Delivery Charges:</strong> Shipping fees are variable and depend on delivery location (state/pincode), parcel weight/size, distance from {business.locality}, and your selected courier (DTDC Standard or Blue Dart Express). The final payable total including GST and delivery is displayed prior to payment authorization.</li>
         </ul>
       </section>

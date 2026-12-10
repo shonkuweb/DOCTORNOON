@@ -375,7 +375,7 @@ function TrackOrderContent() {
               className={styles.whatsappBtn}
             >
               <FaWhatsapp />
-              <span>WhatsApp Nursery</span>
+              <span>WhatsApp Support</span>
             </a>
           </div>
         </article>

@@ -311,7 +311,7 @@ export default function AffiliatePanel({ active }) {
       minOrderValue: 0,
       startDate: new Date().toISOString().slice(0, 10),
       endDate: "",
-      terms: "Valid on all nursery orders. Payouts processed monthly.",
+      terms: "Valid on all store orders. Payouts processed monthly.",
       status: "active",
       partnerIds: approvedPartners.map((p) => p.id) // Default: enroll all approved partners
     });

@@ -37,7 +37,7 @@ export default function RefundPolicyPage() {
       <section>
         <h2>3. Refund &amp; Replacement Resolution</h2>
         <ul>
-          <li>Once our nursery team verifies the claim, we will offer either a <strong>free replacement</strong> (subject to stock availability) or a <strong>full/partial refund</strong> to your original payment method.</li>
+          <li>Once our support team verifies the claim, we will offer either a <strong>free replacement</strong> (subject to stock availability) or a <strong>full/partial refund</strong> to your original payment method.</li>
           <li>Approved refunds are initiated within <strong>2–3 business days</strong> and credited back to the original payment method (UPI, card, wallet, or bank account via Razorpay) within <strong>5–7 business days</strong>, depending on your bank&apos;s processing cycle.</li>
           <li>Failed deliveries due to incorrect address, unreachable phone number, or refusal to accept a shipment are not eligible for full refunds.</li>
         </ul>

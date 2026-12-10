@@ -41,7 +41,7 @@ export default function ProductPage() {
     setQty(1); setVariantQtys({}); setPurchaseError('');
     setActiveImageIndex(0);
     setShareUrl(window.location.href);
-    try { setFavorite(JSON.parse(localStorage.getItem('nursery-wishlist') || '[]').includes(slug)); }
+    try { setFavorite(JSON.parse(localStorage.getItem('doctornoon-wishlist') || '[]').includes(slug)); }
     catch { setFavorite(false); }
   }, [slug]);
 
@@ -107,8 +107,8 @@ export default function ProductPage() {
     const next = !favorite;
     setFavorite(next);
     try {
-      const saved = JSON.parse(localStorage.getItem('nursery-wishlist') || '[]');
-      localStorage.setItem('nursery-wishlist', JSON.stringify(next ? [...new Set([...saved, slug])] : saved.filter(item => item !== slug)));
+      const saved = JSON.parse(localStorage.getItem('doctornoon-wishlist') || '[]');
+      localStorage.setItem('doctornoon-wishlist', JSON.stringify(next ? [...new Set([...saved, slug])] : saved.filter(item => item !== slug)));
     } catch {}
   };
 
@@ -313,7 +313,7 @@ export default function ProductPage() {
           )}
           {product.reviewText ? (
             <div className={styles.reviewTextCard}>
-              <h3>Nursery / Customer Verification Note</h3>
+              <h3>Store / Customer Verification Note</h3>
               <p>{product.reviewText}</p>
             </div>
           ) : (

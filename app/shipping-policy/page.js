@@ -11,7 +11,7 @@ export default function ShippingPolicyPage() {
   return (
     <PolicyPage title="Shipping & Delivery Policy" eyebrow="Delivery Policy" currentPath="/shipping-policy">
       <div className={styles.highlightBox}>
-        <strong>Important Notice on Delivery Charges:</strong> Delivery charges are <strong>variable</strong> and are calculated dynamically based on your <strong>delivery location (state/pincode), parcel weight and size, shipping distance</strong> from our nursery in {business.locality}, {business.region}, and your selected courier partner. The exact shipping fee is clearly calculated and displayed at checkout before you pay.
+        <strong>Important Notice on Delivery Charges:</strong> Delivery charges are <strong>variable</strong> and are calculated dynamically based on your <strong>delivery location (state/pincode), parcel weight and size, shipping distance</strong> from our dispatch facility in {business.locality}, {business.region}, and your selected courier partner. The exact shipping fee is clearly calculated and displayed at checkout before you pay.
       </div>
 
       <section>

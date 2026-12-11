@@ -52,8 +52,10 @@ COPY --from=builder --chown=nextjs:nodejs /app/node_modules/.prisma ./node_modul
 COPY --from=builder --chown=nextjs:nodejs /app/dev.db ./dev.db
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 
-# Additive migration scripts
+# Additive migration scripts and R2 helper
+COPY --from=builder --chown=nextjs:nodejs /app/lib/r2.mjs ./lib/r2.mjs
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/initialize-categories.cjs ./scripts/initialize-categories.cjs
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/migrate-images-to-r2.mjs ./scripts/migrate-images-to-r2.mjs
 COPY --from=builder --chown=nextjs:nodejs /app/app/data/categories.json ./app/data/categories.json
 
 # Ensure persistent data folder exists with correct permissions

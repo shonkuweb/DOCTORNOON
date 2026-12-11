@@ -20,11 +20,11 @@ const isValidImageValue = val => {
 async function persistImageValue(val, baseSlug, suffix = '') {
   if (!val) return null;
   if (val.startsWith('data:image/')) {
-    try {
-      return await uploadDataUrlToR2(val, 'SabujKuthi/products', suffix ? `${baseSlug}-${suffix}` : baseSlug);
-    } catch (err) {
-      console.warn(`R2 upload failed (${suffix || 'primary'}), preserving provided image:`, err);
+    const uploadedUrl = await uploadDataUrlToR2(val, 'DoctorNoon/products', suffix ? `${baseSlug}-${suffix}` : baseSlug);
+    if (!uploadedUrl || uploadedUrl.startsWith('data:')) {
+      throw new Error('Image upload to Cloudflare R2 failed. Images cannot be stored directly in the database.');
     }
+    return uploadedUrl;
   }
   return val;
 }
@@ -236,7 +236,10 @@ async function save(request, update) {
       data: categoryIds.map(catId => ({ productId: id, categoryId: catId })),
     });
     return NextResponse.json({ product: publicProduct(product) }, { status: update ? 200 : 201 });
-  } catch {
+  } catch (err) {
+    if (err?.message?.includes('Cloudflare R2')) {
+      return NextResponse.json({ error: err.message }, { status: 502 });
+    }
     return NextResponse.json({ error: 'Unable to save product. Please try again.' }, { status: 500 });
   }
 }

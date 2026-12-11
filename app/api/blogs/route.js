@@ -63,9 +63,12 @@ export async function POST(request) {
   let coverImage = typeof data.coverImage === 'string' ? data.coverImage.trim() : null;
   if (coverImage && coverImage.startsWith('data:image/')) {
     try {
-      coverImage = await uploadDataUrlToR2(coverImage, 'SabujKuthi/blogs', finalSlug);
-    } catch (err) {
-      console.warn('R2 upload failed for blog cover image:', err);
+      coverImage = await uploadDataUrlToR2(coverImage, 'DoctorNoon/blogs', finalSlug);
+    } catch {
+      return json({ error: 'Blog cover image upload to Cloudflare R2 failed. Images cannot be stored directly in the database.' }, 502);
+    }
+    if (!coverImage || coverImage.startsWith('data:')) {
+      return json({ error: 'Blog cover image must be uploaded to Cloudflare R2 before saving.' }, 502);
     }
   }
 
@@ -134,9 +137,12 @@ export async function PUT(request) {
   let coverImage = typeof data.coverImage === 'string' ? data.coverImage.trim() : existing.coverImage;
   if (coverImage && coverImage.startsWith('data:image/')) {
     try {
-      coverImage = await uploadDataUrlToR2(coverImage, 'SabujKuthi/blogs', existing.slug);
-    } catch (err) {
-      console.warn('R2 upload failed for blog cover image:', err);
+      coverImage = await uploadDataUrlToR2(coverImage, 'DoctorNoon/blogs', existing.slug);
+    } catch {
+      return json({ error: 'Blog cover image upload to Cloudflare R2 failed. Images cannot be stored directly in the database.' }, 502);
+    }
+    if (!coverImage || coverImage.startsWith('data:')) {
+      return json({ error: 'Blog cover image must be uploaded to Cloudflare R2 before saving.' }, 502);
     }
   }
 

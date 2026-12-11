@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import imageCompression from "browser-image-compression";
+import { uploadImageFileToR2 } from "./uploadImageToR2";
 import {
   FiArrowLeft,
   FiCheck,
@@ -251,19 +251,16 @@ export default function NavbarSettingsEditor({ onSavingChange }) {
   const handleProductImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setError("");
     try {
-      const compressed = await imageCompression(file, {
+      const uploadedUrl = await uploadImageFileToR2(file, {
+        folder: "products",
         maxSizeMB: 0.8,
         maxWidthOrHeight: 1200,
-        useWebWorker: true,
       });
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setEditingProduct((prev) => ({ ...prev, image: event.target.result }));
-      };
-      reader.readAsDataURL(compressed);
-    } catch {
-      setError("Failed to process image.");
+      setEditingProduct((prev) => ({ ...prev, image: uploadedUrl }));
+    } catch (err) {
+      setError(err?.message || "Failed to upload image to R2.");
     }
   };
 

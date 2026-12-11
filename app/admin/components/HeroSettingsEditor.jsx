@@ -137,6 +137,7 @@ export default function HeroSettingsEditor({ onSavingChange }) {
           body: JSON.stringify({
             dataUrl,
             filename: file.name || `${type}_hero_banner.jpg`,
+            folder: "hero",
           }),
         });
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import imageCompression from "browser-image-compression";
+import { uploadImageFileToR2 } from "./uploadImageToR2";
 import {
   FiCheck,
   FiChevronDown,
@@ -102,22 +102,17 @@ export default function CategoriesPanel() {
   const handleFile = async (file) => {
     if (!file) return;
     setError("");
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      setError("Choose a JPG, PNG or WebP image.");
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      setError("Choose an image smaller than 10 MB.");
-      return;
-    }
     const version = ++imageVersion.current;
     setProcessing(true);
     try {
-      const thumbnail = await imageCompression(file, { maxSizeMB: 0.35, maxWidthOrHeight: 600, useWebWorker: true });
-      const image = await imageCompression.getDataUrlFromFile(thumbnail);
+      const image = await uploadImageFileToR2(file, {
+        folder: "categories",
+        maxSizeMB: 0.35,
+        maxWidthOrHeight: 600,
+      });
       if (version === imageVersion.current) setForm(current => current ? { ...current, image } : null);
-    } catch {
-      if (version === imageVersion.current) setError("This image could not be read. Please choose another.");
+    } catch (err) {
+      if (version === imageVersion.current) setError(err?.message || "This image could not be uploaded to R2. Please choose another.");
     } finally {
       if (version === imageVersion.current) setProcessing(false);
     }

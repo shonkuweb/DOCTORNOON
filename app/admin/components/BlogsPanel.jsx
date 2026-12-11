@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import imageCompression from "browser-image-compression";
+import { uploadImageFileToR2 } from "./uploadImageToR2";
 import {
   FiCheck,
   FiEdit2,
@@ -115,19 +115,16 @@ export default function BlogsPanel({ active }) {
   const handleImageFile = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setError("");
     try {
-      const compressed = await imageCompression(file, {
+      const uploadedUrl = await uploadImageFileToR2(file, {
+        folder: "blogs",
         maxSizeMB: 0.8,
         maxWidthOrHeight: 1400,
-        useWebWorker: true,
       });
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setForm((prev) => ({ ...prev, coverImage: event.target.result }));
-      };
-      reader.readAsDataURL(compressed);
+      setForm((prev) => ({ ...prev, coverImage: uploadedUrl }));
     } catch (err) {
-      setError("Unable to process cover photo. Please try another image.");
+      setError(err?.message || "Unable to upload cover photo to R2. Please try another image.");
     }
   };
 

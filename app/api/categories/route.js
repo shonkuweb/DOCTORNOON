@@ -100,9 +100,18 @@ async function saveCategory(request, isUpdate) {
     let imageUrl = data.image || '';
     if (imageUrl && imageUrl.startsWith('data:image/')) {
       try {
-        imageUrl = await uploadDataUrlToR2(imageUrl, 'SabujKuthi/categories', baseSlug);
+        imageUrl = await uploadDataUrlToR2(imageUrl, 'DoctorNoon/categories', baseSlug);
       } catch (err) {
-        console.warn('R2 upload failed, preserving provided image:', err);
+        return NextResponse.json(
+          { error: 'Category image upload to Cloudflare R2 failed. Images cannot be stored directly in the database.' },
+          { status: 502 }
+        );
+      }
+      if (!imageUrl || imageUrl.startsWith('data:')) {
+        return NextResponse.json(
+          { error: 'Category image must be uploaded to Cloudflare R2 before saving.' },
+          { status: 502 }
+        );
       }
     }
     const isVisibleInNav = data.isVisibleInNav !== undefined ? Boolean(data.isVisibleInNav) : (isUpdate && categories[index].isVisibleInNav !== undefined ? categories[index].isVisibleInNav : true);

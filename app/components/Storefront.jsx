@@ -10,27 +10,36 @@ import { useStoreSearch } from "./StoreShell";
 import { useCategoryCatalog } from "../hooks/useCategories";
 import { useCart } from "../context/CartContext";
 
-export default function Storefront({ categorySlug = null }) {
+export default function Storefront({
+  categorySlug = null,
+  initialHeroSettings = null,
+  initialCategories = null,
+  initialProducts = null,
+}) {
   const { searchQuery, setSearchQuery } = useStoreSearch();
-  const { categories, loading, error } = useCategoryCatalog();
+  const { categories, loading, error } = useCategoryCatalog(initialCategories);
   const { products, productsLoading, productsError } = useCart();
 
   useEffect(() => {
     if (categorySlug) setSearchQuery("");
   }, [categorySlug, setSearchQuery]);
 
+  const hasInitialProducts = Array.isArray(initialProducts);
+  const displayProducts = !productsLoading ? products : (hasInitialProducts ? initialProducts : products);
+  const showProductsLoading = (productsLoading && !hasInitialProducts) || (loading && !Array.isArray(initialCategories));
+
   return (
     <main className="dn-main">
       {!categorySlug && !searchQuery && (
         <>
-          <HeroBanner />
-          <FormulaShowcase />
+          <HeroBanner initialHeroSettings={initialHeroSettings} />
+          <FormulaShowcase initialCategories={initialCategories} />
         </>
       )}
       <CategoryCatalog
         categories={categories}
-        products={products}
-        loading={productsLoading || loading}
+        products={displayProducts}
+        loading={showProductsLoading}
         error={productsError || error}
         categorySlug={categorySlug}
         searchQuery={searchQuery}

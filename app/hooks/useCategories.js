@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-export function useCategoryCatalog() {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+export function useCategoryCatalog(initialCategories = null) {
+  const hasInitial = Array.isArray(initialCategories);
+  const [categories, setCategories] = useState(hasInitial ? initialCategories : []);
+  const [loading, setLoading] = useState(!hasInitial);
   const [error, setError] = useState(false);
 
   useEffect(() => {

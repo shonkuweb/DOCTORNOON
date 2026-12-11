@@ -5,8 +5,8 @@ import { useCategoryCatalog } from "../hooks/useCategories";
 import { LeafIcon } from "./AyurvedicIcons";
 import styles from "./FormulaShowcase.module.css";
 
-export default function FormulaShowcase() {
-  const { categories, loading } = useCategoryCatalog();
+export default function FormulaShowcase({ initialCategories = null }) {
+  const { categories, loading } = useCategoryCatalog(initialCategories);
 
   const visibleAll = categories.filter((c) => c.isVisible !== false);
   const topLevel = visibleAll.filter((c) => !c.parentId);
@@ -39,7 +39,8 @@ export default function FormulaShowcase() {
                       src={category.image}
                       alt={category.name}
                       className={styles.catImage}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                     />
                   ) : (
                     <LeafIcon size={26} />

@@ -4,18 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { useStoreSettings } from "../context/StoreSettingsContext";
 import styles from "./HeroBanner.module.css";
 
-export default function HeroBanner() {
-  const { heroSettings } = useStoreSettings();
+export default function HeroBanner({ initialHeroSettings = null }) {
+  const { heroSettings, loading: settingsLoading } = useStoreSettings();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef(null);
 
-  const rawDesktop = Array.isArray(heroSettings?.desktopHeroImages) && heroSettings.desktopHeroImages.length > 0
-    ? heroSettings.desktopHeroImages
-    : (heroSettings?.heroImages || []);
+  const activeHero = !settingsLoading ? heroSettings : (initialHeroSettings || heroSettings);
+
+  const rawDesktop = Array.isArray(activeHero?.desktopHeroImages) && activeHero.desktopHeroImages.length > 0
+    ? activeHero.desktopHeroImages
+    : (activeHero?.heroImages || []);
   const adminDesktop = rawDesktop.filter(Boolean);
-  const adminMobile = (heroSettings?.mobileHeroImages || []).filter(Boolean);
+  const adminMobile = (activeHero?.mobileHeroImages || []).filter(Boolean);
   const slideCount = Math.max(adminDesktop.length, adminMobile.length);
 
   const slides = Array.from({ length: slideCount }, (_, idx) => ({
@@ -84,6 +86,8 @@ export default function HeroBanner() {
                     alt={`Doctor Noon featured banner ${idx + 1}`}
                     className={styles.bgImage}
                     loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : "low"}
+                    decoding={idx === 0 ? "sync" : "async"}
                   />
                 </picture>
               </article>
